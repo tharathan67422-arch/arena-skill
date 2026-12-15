@@ -1,0 +1,37 @@
+section{padding:128px;background:#F6F1E7;color:#4A4458;font-family:'Sarabun',Tahoma,sans-serif;font-size:28px;display:flex;flex-direction:column}
+section.alt{background:#ECE4D3}
+section.dark{background:#1E1633;color:#D6CCE6}
+section.gold{background:#E2A93B;color:#1E1633}
+section.foot{padding:128px 128px 160px}
+h1{font-family:'Prompt',Tahoma,sans-serif;font-size:96px;font-weight:700;line-height:1.15;color:#F6F1E7;margin:0}
+h2{font-family:'Prompt',Tahoma,sans-serif;font-size:60px;font-weight:600;line-height:1.2;color:#1E1633;margin:0 0 40px}
+h3{font-family:'Prompt',Tahoma,sans-serif;font-size:32px;font-weight:600;line-height:1.3;color:#1E1633;margin:0 0 12px}
+.dark h2,.dark h3{color:#F6F1E7}
+.gold h2,.gold h3{color:#1E1633}
+p{font-size:28px;line-height:1.5;margin:0 0 16px}
+li{font-size:28px;line-height:1.5;margin:0 0 10px}
+ul,ol{margin:0;padding-left:40px}
+.eyebrow{font-family:'Prompt',Tahoma,sans-serif;font-size:24px;font-weight:600;letter-spacing:2px;color:#9A6A12;margin:0 0 12px}
+.dark .eyebrow{color:#E2A93B}
+.lead{font-size:36px;line-height:1.45;color:#D6CCE6;margin:0}
+table{width:100%;border-collapse:collapse}
+th{font-family:'Prompt',Tahoma,sans-serif;font-size:26px;font-weight:600;background:#1E1633;color:#F6F1E7;text-align:left;padding:14px 18px;vertical-align:top}
+td{font-size:25px;line-height:1.4;padding:12px 18px;border-bottom:1px solid #D2C6AF;vertical-align:top;color:#3E3850}
+td b{color:#1E1633}
+.prop{color:#9A6A12;font-weight:600}
+.cards{display:flex;gap:32px}
+.card{flex:1;background:#FBF8F2;border-radius:16px;padding:32px 36px;border-top:6px solid #E2A93B}
+.dark .card{background:#2C2346;border-top-color:#E2A93B}
+.dark .card p{color:#D6CCE6}
+.card p{font-size:26px;margin:0}
+.card .num{font-family:'Prompt',Tahoma,sans-serif;font-size:72px;font-weight:700;color:#9A6A12;line-height:1;margin:0 0 12px}
+.dark .card .num{color:#E2A93B}
+.shot{width:1664px;border-radius:12px;object-fit:contain;background:#E3DCCD}
+.note{font-size:24px;color:#6B6478;margin:20px 0 0}
+.dark .note{color:#B8AECB}
+.footer{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B6478;margin:0}
+.dark .footer{color:#B8AECB}
+.big{font-family:'Prompt',Tahoma,sans-serif;font-size:60px;font-weight:600;line-height:1.3;color:#1E1633;margin:0}
+.win{background:#F3DFB3}
+.card,.shot{animation:rise .6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}

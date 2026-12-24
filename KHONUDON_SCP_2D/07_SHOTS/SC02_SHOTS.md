@@ -1,5 +1,5 @@
-<!-- สร้างโดย tools/build.py — แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
-# SC02 — ก่อนเกิดเหตุ: Shot-by-Shot
+<!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
+# SC02: ก่อนเกิดเหตุ: Shot-by-Shot
 
 9 ช็อต · 63.5 วินาที · **ทุกเวลาเป็นค่าประเมินจากจำนวนตัวอักษร ยังไม่มีเสียงจริง**
 
@@ -10,12 +10,12 @@
 
 ---
 
-## EP01_SC02_SH01 — นาฬิกาบนคอนโซล 21:47
+## EP01_SC02_SH01: นาฬิกาบนคอนโซล 21:47
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC02 — ก่อนเกิดเหตุ |
-| **TIME** | 00:54.0–00:59.0 |
+| **SCENE** | SC02: ก่อนเกิดเหตุ |
+| **TIME** | 00:54.0-00:59.0 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC02_N01_001#1 |
 | **SCRIPT** | นาฬิกาบนคอนโซล 21:47 |
@@ -26,7 +26,7 @@
 | **COSTUME STATE** | ไม่มี |
 | **PROP ID** | P012_CLOCK, P002_RADIO |
 | **PROP POSITION** | นาฬิกาดิจิทัลกลางคอนโซล วิทยุมือถือเสียบแท่นขวาของนาฬิกา |
-| **ENVIRONMENT ID** | E002 — ห้องคนขับรถพยาบาล |
+| **ENVIRONMENT ID** | E002: ห้องคนขับรถพยาบาล |
 | **CREATURE LEVEL** | L0 |
 | **ASSET TYPE** | NEW |
 | **REFERENCE ASSET** | P012_MASTER + P002_MASTER + BG_E002 |
@@ -74,12 +74,12 @@ random digits, left-hand drive, rain on the windshield, brand logos, photorealis
 
 ---
 
-## EP01_SC02_SH02 — แนะนำมีน
+## EP01_SC02_SH02: แนะนำมีน
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC02 — ก่อนเกิดเหตุ |
-| **TIME** | 00:59.0–01:04.5 |
+| **SCENE** | SC02: ก่อนเกิดเหตุ |
+| **TIME** | 00:59.0-01:04.5 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC02_N01_001#2 |
 | **SCRIPT** | แนะนำมีน |
@@ -138,12 +138,12 @@ phone screen facing the camera, driving, wet hair, glamorous makeup, seat belt d
 
 ---
 
-## EP01_SC02_SH03 — รถติดเหมือนทุกวัน
+## EP01_SC02_SH03: รถติดเหมือนทุกวัน
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC02 — ก่อนเกิดเหตุ |
-| **TIME** | 01:04.5–01:10.5 |
+| **SCENE** | SC02: ก่อนเกิดเหตุ |
+| **TIME** | 01:04.5-01:10.5 |
 | **TARGET DURATION** | 6.0 วินาที |
 | **AUDIO ID** | SC02_N01_001#3 |
 | **SCRIPT** | รถติดเหมือนทุกวัน |
@@ -202,12 +202,12 @@ rain, wet road, blackout, readable signs, photorealistic, 3d render, plastic ski
 
 ---
 
-## EP01_SC02_SH04 — มีนกับพี่ชัย
+## EP01_SC02_SH04: มีนกับพี่ชัย
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC02 — ก่อนเกิดเหตุ |
-| **TIME** | 01:10.5–01:17.5 |
+| **SCENE** | SC02: ก่อนเกิดเหตุ |
+| **TIME** | 01:10.5-01:17.5 |
 | **TARGET DURATION** | 7.0 วินาที |
 | **AUDIO ID** | SC02_V09_001, SC02_V02_001 |
 | **SCRIPT** | มีนกับพี่ชัย |
@@ -266,12 +266,12 @@ driver on the right side of the frame, swapped seats, extra passengers, laughing
 
 ---
 
-## EP01_SC02_SH05 — วิทยุดัง
+## EP01_SC02_SH05: วิทยุดัง
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC02 — ก่อนเกิดเหตุ |
-| **TIME** | 01:17.5–01:27.0 |
+| **SCENE** | SC02: ก่อนเกิดเหตุ |
+| **TIME** | 01:17.5-01:27.0 |
 | **TARGET DURATION** | 9.5 วินาที |
 | **AUDIO ID** | SC02_N01_002, SC02_V06_001#1 |
 | **SCRIPT** | วิทยุดัง |
@@ -330,12 +330,12 @@ right hand, readable screen text, extra fingers, second radio, photorealistic, 3
 
 ---
 
-## EP01_SC02_SH06 — มีนรับแจ้งเหตุ
+## EP01_SC02_SH06: มีนรับแจ้งเหตุ
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC02 — ก่อนเกิดเหตุ |
-| **TIME** | 01:27.0–01:35.5 |
+| **SCENE** | SC02: ก่อนเกิดเหตุ |
+| **TIME** | 01:27.0-01:35.5 |
 | **TARGET DURATION** | 8.5 วินาที |
 | **AUDIO ID** | SC02_V06_001#2, SC02_V02_002 |
 | **SCRIPT** | มีนรับแจ้งเหตุ |
@@ -394,12 +394,12 @@ radio in the right hand, wet hair, phone, shouting, photorealistic, 3d render, p
 
 ---
 
-## EP01_SC02_SH07 — พี่ชัยเหลือบมองกระจก
+## EP01_SC02_SH07: พี่ชัยเหลือบมองกระจก
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC02 — ก่อนเกิดเหตุ |
-| **TIME** | 01:35.5–01:43.5 |
+| **SCENE** | SC02: ก่อนเกิดเหตุ |
+| **TIME** | 01:35.5-01:43.5 |
 | **TARGET DURATION** | 8.0 วินาที |
 | **AUDIO ID** | SC02_V06_002#1, SC02_V06_002#2 |
 | **SCRIPT** | พี่ชัยเหลือบมองกระจก |
@@ -458,12 +458,12 @@ figure in the back seat, second face in the mirror, creature, text on the mirror
 
 ---
 
-## EP01_SC02_SH08 — ฝนหยดแรก
+## EP01_SC02_SH08: ฝนหยดแรก
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC02 — ก่อนเกิดเหตุ |
-| **TIME** | 01:43.5–01:49.5 |
+| **SCENE** | SC02: ก่อนเกิดเหตุ |
+| **TIME** | 01:43.5-01:49.5 |
 | **TARGET DURATION** | 6.0 วินาที |
 | **AUDIO ID** | SC02_N01_003#1 |
 | **SCRIPT** | ฝนหยดแรก |
@@ -522,12 +522,12 @@ heavy rain, tears, wet hair, handprint on the glass, reflection of a stranger, p
 
 ---
 
-## EP01_SC02_SH09 — เลี้ยวเข้าถนนสายเก่า
+## EP01_SC02_SH09: เลี้ยวเข้าถนนสายเก่า
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC02 — ก่อนเกิดเหตุ |
-| **TIME** | 01:49.5–01:57.5 |
+| **SCENE** | SC02: ก่อนเกิดเหตุ |
+| **TIME** | 01:49.5-01:57.5 |
 | **TARGET DURATION** | 8.0 วินาที |
 | **AUDIO ID** | SC02_N01_003#2 |
 | **SCRIPT** | เลี้ยวเข้าถนนสายเก่า |
@@ -562,7 +562,7 @@ heavy rain, tears, wet hair, handprint on the glass, reflection of a stranger, p
 | **CUT IN** | T09 |
 | **CUT OUT** | T11 เสียงเมืองหาย เข้า SC03 |
 | **MOTION METHOD** | ตัดต่อเอง: เลื่อน Layer รถ P008 บน BG_E001B; ใช้ AI Motion เฉพาะเมื่อล้อดูลอย |
-| **CONTINUITY CHECK** | ทิศซ้าย→ขวา ใช้ต่อทั้ง SC03–SC06; ไฟถนนสายเก่ายังติด จะดับใน SC05; ฝนเริ่มแล้ว |
+| **CONTINUITY CHECK** | ทิศซ้าย→ขวา ใช้ต่อทั้ง SC03-SC06; ไฟถนนสายเก่ายังติด จะดับใน SC05; ฝนเริ่มแล้ว |
 | **PURPOSE** | ข้ามเส้นจากโลกปกติเข้าสู่พื้นที่ผิดปกติ |
 
 IMAGE PROMPT:

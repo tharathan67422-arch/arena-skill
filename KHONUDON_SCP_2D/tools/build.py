@@ -61,20 +61,20 @@ END = T
 measured = [x["id"] for x in L if wav(x["id"])]
 basis = f"ใช้เสียงจริง {len(measured)} ไฟล์ ที่เหลือเป็นค่าประเมิน" if measured else "**ทุกเวลาเป็นค่าประเมินจากจำนวนตัวอักษร ยังไม่มีเสียงจริง**"
 bounds = lambda i: (start[SCENES[i][0]], start[SCENES[i+1][0]] if i+1 < len(SCENES) else END)
-HEAD = "<!-- สร้างโดย tools/build.py — แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->\n"
+HEAD = "<!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->\n"
 def w(p, s): (R/p).parent.mkdir(parents=True, exist_ok=True); (R/p).write_text(s, encoding="utf-8")
 
 # ---------- บทเต็ม ----------
-o = [HEAD, "# EP01 — บทเต็ม (Full Script)\n", f"ความยาวรวมประมาณ {tc(END)} · {basis}\n"]
+o = [HEAD, "# EP01: บทเต็ม (Full Script)\n", f"ความยาวรวมประมาณ {tc(END)} · {basis}\n"]
 for i, (sc, name, air, act) in enumerate(SCENES):
-    a, b = bounds(i); o.append(f"\n## {sc} — {name}  ({tc(a)}–{tc(b)})\n\n*{act}*\n")
+    a, b = bounds(i); o.append(f"\n## {sc}: {name}  ({tc(a)}-{tc(b)})\n\n*{act}*\n")
     for x in (x for x in L if x["sc"] == sc):
         o.append(f"\n**{BASE[x['v']][0]}** · {x['v']} · {x['emo']}\n\n" + "\n\n".join("> "+s.replace("\n", "  \n> ") for s in x["seg"]) + f"\n\n[หยุด {x['pause']} วินาที]\n")
 w("01_SCRIPT/EP01_FULL_SCRIPT.md", "".join(o))
 
 # ---------- บทเสียง AI Studio ----------
 new = [x for x in L if not x["reuse"]]
-o = [HEAD, f"""# EP01 — บทเสียงสำหรับ Google AI Studio
+o = [HEAD, f"""# EP01: บทเสียงสำหรับ Google AI Studio
 
 ต้องอัด **{len(new)} ไฟล์** · ใช้ซ้ำ {len(L)-len(new)} จุด · {basis}
 
@@ -89,7 +89,7 @@ o = [HEAD, f"""# EP01 — บทเสียงสำหรับ Google AI Stud
 """]
 for v, (n, _) in BASE.items(): o.append(f"| {v} | {n} | {sum(x['v']==v for x in new)} | |\n")
 for sc, name, *_ in SCENES:
-    o.append(f"\n---\n\n# {sc} — {name}\n")
+    o.append(f"\n---\n\n# {sc}: {name}\n")
     for x in (x for x in L if x["sc"] == sc):
         o.append(f"\n## {x['id']}\n\nVOICE: {x['v']} {BASE[x['v']][0]} · EMOTION: {x['emo']}\n\n")
         if x["reuse"]:
@@ -102,31 +102,31 @@ w("01_SCRIPT/EP01_VOICE_PROMPTS.md", "".join(o))
 def shot(s):
     A = [ref(a) for a in s["audio"]]
     say = lambda f: " / ".join(f"{BASE[x['v']][0]}: "+" ".join(flat(x["seg"][i]) for i in ix) for x, ix in A if f(x["v"])) or "ไม่มี"
-    rows = [("SCENE", s["id"][:4]+" — "+dict((c[0], c[1]) for c in SCENES)[s["id"][:4]]), ("TIME", f"{tc(s['t'])}–{tc(s['t']+s['dur'])}"), ("TARGET DURATION", f"{s['dur']} วินาที"),
+    rows = [("SCENE", s["id"][:4]+": "+dict((c[0], c[1]) for c in SCENES)[s["id"][:4]]), ("TIME", f"{tc(s['t'])}-{tc(s['t']+s['dur'])}"), ("TARGET DURATION", f"{s['dur']} วินาที"),
      ("AUDIO ID", ", ".join(s["audio"]) or "ไม่มีเสียงพูด"), ("SCRIPT", s["note"]), ("NARRATION", say(lambda v: v == "N01")), ("DIALOGUE", say(lambda v: v != "N01")),
      ("EMOTION", s["emo"]), ("CHARACTER ID", s["chars"]), ("COSTUME STATE", s["cost"]), ("PROP ID", s["props"]), ("PROP POSITION", s["prop_pos"]), ("ENVIRONMENT ID", s["env"]), ("CREATURE LEVEL", s["cre"]),
      ("ASSET TYPE", s["asset"]), ("REFERENCE ASSET", s["ref"]), ("SHOT SIZE", s["size"]), ("CAMERA ANGLE", s["angle"]), ("CAMERA MOVEMENT", s["move"]), ("COMPOSITION", s["comp"]), ("CHARACTER POSITION", s["pos"]),
      ("CHARACTER ACTION", s["act"]), ("BODY LANGUAGE", s["body"]), ("FACE EXPRESSION", s["face"]), ("EYE DIRECTION", s["eye"]), ("LIP SYNC", s["lip"]), ("LIGHTING", s["light"]), ("COLOR", s["color"]), ("VFX", s["vfx"]),
      ("SFX", s["sfx"]), ("MUSIC", s["music"]), ("AMBIENCE", s["amb"]), ("MIX PRIORITY", s["mix"]), ("CUT IN", s["cin"]), ("CUT OUT", s["cout"]), ("MOTION METHOD", s["meth"]), ("CONTINUITY CHECK", s["cont"]), ("PURPOSE", s["purpose"])]
-    t = f"\n---\n\n## EP01_{s['id']} — {s['note']}\n\n| หัวข้อ | รายละเอียด |\n|---|---|\n" + "".join(f"| **{k}** | {v} |\n" for k, v in rows)
+    t = f"\n---\n\n## EP01_{s['id']}: {s['note']}\n\n| หัวข้อ | รายละเอียด |\n|---|---|\n" + "".join(f"| **{k}** | {v} |\n" for k, v in rows)
     return t + f"\nIMAGE PROMPT:\n```text\n{s['img']}, {STYLE}.\n```\nMOTION PROMPT:\n```text\n{KEEP}\n\n{s['mot']}\n\nCamera: {s['cam']}\nDuration: {s['dur']} seconds.\nSTYLE_CODE KHONUDON_SCP_2D_V1.\n```\nNEGATIVE PROMPT:\n```text\n{s['neg']}, {NEG}.\n```\n"
 isnew = lambda s: s["asset"].split()[0] in ("NEW", "NEW_ANGLE") and "กราฟิก" not in s["asset"]
 isai = lambda s: s["meth"].startswith("AI Motion")
 for sc in ("SC01", "SC02"):
     q = [s for s in SHOTS if s["id"].startswith(sc)]; nm = [c[1] for c in SCENES if c[0] == sc][0]
-    o = [HEAD, f"# {sc} — {nm}: Shot-by-Shot\n\n{len(q)} ช็อต · {sum(s['dur'] for s in q):.1f} วินาที · {basis}\n\n- ภาพ AI ใหม่ {sum(map(isnew,q))} · ช็อตที่ใช้ภาพเดิม {sum(s['asset'].startswith('REUSE') for s in q)} · กราฟิกตัวอักษร {sum('กราฟิก' in s['asset'] for s in q)}\n- ช็อตที่ใช้ AI Motion {sum(map(isai,q))} · ช็อตที่ขยับในโปรแกรมตัดต่อ {len(q)-sum(map(isai,q))}\n- ถ้าเครื่องมือวิดีโอให้ความยาวตายตัว ให้สร้างยาวกว่าเป้าแล้วตัดออก ห้ามยืดภาพ\n- ช็อตที่ใช้ภาพเดิมมี IMAGE PROMPT ไว้สำรองเท่านั้น ลองใช้ภาพเดิมก่อน\n"]
+    o = [HEAD, f"# {sc}: {nm}: Shot-by-Shot\n\n{len(q)} ช็อต · {sum(s['dur'] for s in q):.1f} วินาที · {basis}\n\n- ภาพ AI ใหม่ {sum(map(isnew,q))} · ช็อตที่ใช้ภาพเดิม {sum(s['asset'].startswith('REUSE') for s in q)} · กราฟิกตัวอักษร {sum('กราฟิก' in s['asset'] for s in q)}\n- ช็อตที่ใช้ AI Motion {sum(map(isai,q))} · ช็อตที่ขยับในโปรแกรมตัดต่อ {len(q)-sum(map(isai,q))}\n- ถ้าเครื่องมือวิดีโอให้ความยาวตายตัว ให้สร้างยาวกว่าเป้าแล้วตัดออก ห้ามยืดภาพ\n- ช็อตที่ใช้ภาพเดิมมี IMAGE PROMPT ไว้สำรองเท่านั้น ลองใช้ภาพเดิมก่อน\n"]
     w(f"07_SHOTS/{sc}_SHOTS.md", "".join(o + [shot(s) for s in q]))
 
 # ---------- Timeline ----------
-o = [HEAD, f"# EP01 — Timeline ตัดต่อ\n\nความยาวรวม **{tc(END)}** · {basis}\n\n| ฉาก | ชื่อ | เริ่ม | จบ | ความยาว (วิ) |\n|---|---|---|---|---|\n"]
+o = [HEAD, f"# EP01: Timeline ตัดต่อ\n\nความยาวรวม **{tc(END)}** · {basis}\n\n| ฉาก | ชื่อ | เริ่ม | จบ | ความยาว (วิ) |\n|---|---|---|---|---|\n"]
 for i, c in enumerate(SCENES):
     a, b = bounds(i); o.append(f"| {c[0]} | {c[1]} | {tc(a)} | {tc(b)} | {b-a:.1f} |\n")
-o.append("\nSC01–SC02 ลงรายช็อต ส่วน SC03–SC11 ลงรายเสียง เพราะยังไม่ได้แตกช็อต (BATCH 07–15)\n")
+o.append("\nSC01-SC02 ลงรายช็อต ส่วน SC03-SC11 ลงรายเสียง เพราะยังไม่ได้แตกช็อต (BATCH 07-15)\n")
 rows = []
 for sc in ("SC01", "SC02"):
     o.append(f"\n## {sc}\n\n| เวลา | Shot | Audio | Visual | Motion | SFX | Cut ออก |\n|---|---|---|---|---|---|---|\n")
     for s in (s for s in SHOTS if s["id"].startswith(sc)):
-        r = [f"{tc(s['t'])}–{tc(s['t']+s['dur'])}", s["id"][5:], "<br>".join(s["audio"]) or "—", f"{s['size']}: {s['note']}", s["move"], s["sfx"], s["cout"]]
+        r = [f"{tc(s['t'])}-{tc(s['t']+s['dur'])}", s["id"][5:], "<br>".join(s["audio"]) or "-", f"{s['size']}: {s['note']}", s["move"], s["sfx"], s["cout"]]
         o.append("| "+" | ".join(r)+" |\n"); rows.append([s["id"], round(s["t"], 2), round(s["t"]+s["dur"], 2), " ".join(s["audio"]), s["note"], s["move"], s["sfx"], s["cout"]])
 srt = []
 def cue(t, d, x, i):

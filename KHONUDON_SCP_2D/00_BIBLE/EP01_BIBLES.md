@@ -1,10 +1,10 @@
-# EP01 — Bible ตัวละคร พร็อพ สิ่งมีชีวิต และฉาก
+# EP01: Bible ตัวละคร พร็อพ สิ่งมีชีวิต และฉาก
 
 ใช้เฉพาะ EP01 · Prompt ทุกบล็อกคัดลอกไปใช้ได้ทันที · รหัสที่เพิ่มจาก Master: C05, C06, V09, P026, P027 และแยก E001 เป็น A/B
 
 # A. CHARACTER BIBLE
 
-## C02_MEEN — มีน
+## C02_MEEN: มีน
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -12,9 +12,9 @@
 | ชุด | เสื้อกู้ชีพแดงหม่น กางเกงเทาเข้ม บูตดำ ผมหางม้าต่ำ |
 | มือและตำแหน่งของ | มือขวา = ไฟฉาย · มือซ้าย = วิทยุหรือคนเจ็บ · กระเป๋าพยาบาลสะพายไหล่ขวาพาดไปสะโพกซ้าย |
 | นิสัยและการแสดง | กลัวการตัดสินใจที่ทำให้คนตาย ยิ่งกลัวยิ่งพูดเบา |
-| COSTUME STATE | SC02 = 0 แห้ง · SC01, SC03–06 = 1 เปียก · SC07–11 = 1 + เปื้อนที่เข่า (2) |
+| COSTUME STATE | SC02 = 0 แห้ง · SC01, SC03-06 = 1 เปียก · SC07-11 = 1 + เปื้อนที่เข่า (2) |
 
-### C02_MEEN_TURNAROUND — สร้างเป็นภาพแรก
+### C02_MEEN_TURNAROUND: สร้างเป็นภาพแรก
 
 IMAGE PROMPT:
 ```text
@@ -58,7 +58,7 @@ NEGATIVE PROMPT:
 swapped jacket color, loose hair, glamorous makeup, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## C05_CHAI — พี่ชัย คนขับรถพยาบาล
+## C05_CHAI: พี่ชัย คนขับรถพยาบาล
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -66,9 +66,9 @@ swapped jacket color, loose hair, glamorous makeup, photorealistic, 3d render, p
 | ชุด | เสื้อโปโลกรมท่า เสื้อกั๊กแดงหม่น หนวดบาง |
 | มือและตำแหน่งของ | สองมือบนพวงมาลัย ไม่มีพร็อพประจำตัว |
 | นิสัยและการแสดง | ใจดี ขี้บ่น ห่วงมีนแบบพี่ |
-| COSTUME STATE | SC02 = 0 · SC04–06 = 0 เพราะอยู่ในรถ · หลัง SC06 ไม่ปรากฏตัว |
+| COSTUME STATE | SC02 = 0 · SC04-06 = 0 เพราะอยู่ในรถ · หลัง SC06 ไม่ปรากฏตัว |
 
-### C05_CHAI_TURNAROUND — สร้างเป็นภาพแรก
+### C05_CHAI_TURNAROUND: สร้างเป็นภาพแรก
 
 IMAGE PROMPT:
 ```text
@@ -112,7 +112,7 @@ NEGATIVE PROMPT:
 young face, slim body, police uniform, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## C06_INJURED — ชายบาดเจ็บ (ยังไม่เปิดชื่อ)
+## C06_INJURED: ชายบาดเจ็บ (ยังไม่เปิดชื่อ)
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -122,7 +122,7 @@ young face, slim body, police uniform, photorealistic, 3d render, plastic skin, 
 | นิสัยและการแสดง | พูดน้อย หลบตาเมื่อถูกถามว่าเป็นใคร ปิดบังแต่ไม่ใช่ตัวร้ายชัดเจน |
 | COSTUME STATE | STATE 4 ตั้งแต่ SC04 · มีผ้าพันข้อเท้าซ้ายหลัง SC07 |
 
-### C06_INJURED_TURNAROUND — สร้างเป็นภาพแรก
+### C06_INJURED_TURNAROUND: สร้างเป็นภาพแรก
 
 IMAGE PROMPT:
 ```text
@@ -157,11 +157,11 @@ open wound, gore, both shoes on, glasses, photorealistic, 3d render, plastic ski
 
 C06 ยังไม่ต้องทำ Mouth Sheet เพราะบทพูดส่วนใหญ่อยู่ในที่มืด ใช้มุมหลังหรือหน้าในเงาแทน ให้ตัดสินใจอีกครั้งเมื่อแตก SC04 และ SC10
 
-C01, C03 และ C04 ปรากฏเป็น **เงา** ใน SC11 เท่านั้น ใช้ Master Turnaround ของตัวเองเมื่อถึง EP02–04 ตอนนี้ยังไม่ต้องสร้าง
+C01, C03 และ C04 ปรากฏเป็น **เงา** ใน SC11 เท่านั้น ใช้ Master Turnaround ของตัวเองเมื่อถึง EP02-04 ตอนนี้ยังไม่ต้องสร้าง
 
 # B. PROP BIBLE
 
-## P001_FLASHLIGHT — ไฟฉาย
+## P001_FLASHLIGHT: ไฟฉาย
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -169,7 +169,7 @@ C01, C03 และ C04 ปรากฏเป็น **เงา** ใน SC11 เ
 | สี / ขนาดสัมพัทธ์ | เทาเข้ม / ยาวเท่าฝ่ามือ |
 | สภาพต้นตอน | ขีดข่วน ยางจับสึก |
 | มือที่ถือ / ที่เก็บ | มือขวา |
-| ใช้ครั้งแรก / ใช้ซ้ำ | SC01_SH07 / SC03–SC11 |
+| ใช้ครั้งแรก / ใช้ซ้ำ | SC01_SH07 / SC03-SC11 |
 | สถานะท้ายตอน | แบต 38% เลนส์ร้าว |
 
 IMAGE PROMPT:
@@ -181,7 +181,7 @@ NEGATIVE PROMPT:
 brand logo, readable text, hands holding the object, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## P002_RADIO — วิทยุมือถือ
+## P002_RADIO: วิทยุมือถือ
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -201,7 +201,7 @@ NEGATIVE PROMPT:
 brand logo, readable text, hands holding the object, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## P003_PHONE — โทรศัพท์
+## P003_PHONE: โทรศัพท์
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -221,7 +221,7 @@ NEGATIVE PROMPT:
 brand logo, readable text, hands holding the object, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## P004_MEDKIT — กระเป๋าปฐมพยาบาล
+## P004_MEDKIT: กระเป๋าปฐมพยาบาล
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -241,7 +241,7 @@ NEGATIVE PROMPT:
 brand logo, readable text, hands holding the object, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## P005_CARD03 — บัตรผ่านหมายเลข 03
+## P005_CARD03: บัตรผ่านหมายเลข 03
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -261,7 +261,7 @@ NEGATIVE PROMPT:
 brand logo, readable text, hands holding the object, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## P008_AMBULANCE — รถพยาบาล
+## P008_AMBULANCE: รถพยาบาล
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -269,7 +269,7 @@ brand logo, readable text, hands holding the object, photorealistic, 3d render, 
 | สี / ขนาดสัมพัทธ์ | ขาว แถบแดงหม่น / รถตู้หลังคาสูง |
 | สภาพต้นตอน | ปกติ |
 | มือที่ถือ / ที่เก็บ | หันหน้าขวาเสมอใน E001B |
-| ใช้ครั้งแรก / ใช้ซ้ำ | SC01_SH06 / SC02–SC07, SC09 (เสียง) |
+| ใช้ครั้งแรก / ใช้ซ้ำ | SC01_SH06 / SC02-SC07, SC09 (เสียง) |
 | สถานะท้ายตอน | จอดที่เดิม เครื่องดับ ประตูคนขับเปิด |
 
 IMAGE PROMPT:
@@ -281,7 +281,7 @@ NEGATIVE PROMPT:
 brand logo, readable text, hands holding the object, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## P012_CLOCK — นาฬิกาดิจิทัลบนคอนโซล
+## P012_CLOCK: นาฬิกาดิจิทัลบนคอนโซล
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -301,7 +301,7 @@ NEGATIVE PROMPT:
 brand logo, readable text, hands holding the object, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## P026_SHOE — รองเท้าผ้าใบข้างซ้าย
+## P026_SHOE: รองเท้าผ้าใบข้างซ้าย
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -321,7 +321,7 @@ NEGATIVE PROMPT:
 brand logo, readable text, hands holding the object, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## P027_WRECK — รถเก๋งร้าง
+## P027_WRECK: รถเก๋งร้าง
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -329,7 +329,7 @@ brand logo, readable text, hands holding the object, photorealistic, 3d render, 
 | สี / ขนาดสัมพัทธ์ | น้ำเงินหม่น / รถเก๋งเล็ก |
 | สภาพต้นตอน | ประตูขวาเปิด ไฟหน้าติด |
 | มือที่ถือ / ที่เก็บ | หน้ารถพยาบาล หันขวา |
-| ใช้ครั้งแรก / ใช้ซ้ำ | SC03 / SC03–SC05 |
+| ใช้ครั้งแรก / ใช้ซ้ำ | SC03 / SC03-SC05 |
 | สถานะท้ายตอน | ไฟหน้าดับตอน 22:47 |
 
 IMAGE PROMPT:
@@ -345,18 +345,18 @@ brand logo, readable text, hands holding the object, photorealistic, 3d render, 
 
 | PROP ID | เจ้าของ | ต้นตอน | ใช้ฉาก | ท้ายตอน |
 |---|---|---|---|---|
-| P001 | มีน | 52% | SC01, SC03–SC11 | 38% เลนส์ร้าว |
+| P001 | มีน | 52% | SC01, SC03-SC11 | 38% เลนส์ร้าว |
 | P002 | มีน | ปกติ | SC02, SC03, SC08, SC10 | สวิตช์ OFF แต่ยังดัง |
 | P003 | มีน | 62% | SC02, SC11 | 41% ไม่มีสัญญาณ |
 | P004 | มีน | ครบ | SC02, SC04, SC07, SC10 | ใช้ผ้าพันแผล 1 ม้วน |
 | P005 | ไม่ทราบ | ซ่อนใต้เสื้อคนเจ็บ | SC10 | กระเป๋าเสื้อซ้ายมีน |
-| P008 | หน่วยกู้ชีพ | ใช้งานได้ | SC01–SC07 | จอดที่เดิม เครื่องดับ |
+| P008 | หน่วยกู้ชีพ | ใช้งานได้ | SC01-SC07 | จอดที่เดิม เครื่องดับ |
 
 P018 กล่องปฐมพยาบาลใน Master ซ้ำหน้าที่กับ P004 จึงไม่สร้างใน EP01
 
 # C. CREATURE BIBLE
 
-## S01 — THE UNDERCAR / เสียงใต้รถ
+## S01: THE UNDERCAR / เสียงใต้รถ
 
 | หัวข้อ | รายละเอียด |
 |---|---|
@@ -375,13 +375,13 @@ P018 กล่องปฐมพยาบาลใน Master ซ้ำหน้�
 
 | ฉาก | LEVEL | สิ่งที่เห็นหรือได้ยิน |
 |---|---|---|
-| SC01 | 1–2 | ปฏิกิริยาฝูงชน และรูปคล้ายมือลึกในเงา |
+| SC01 | 1-2 | ปฏิกิริยาฝูงชน และรูปคล้ายมือลึกในเงา |
 | SC05 | 0 | เสียงครูด |
 | SC06 | 2 | มือและแขนท่อนล่าง |
 | SC07 | 0 | รอยนิ้วบนข้อเท้า |
 | SC08 | 0 | เสียงจากวิทยุ |
 | SC09 | 3 | เงาบนกำแพงและโครงร่างบนบันได ไม่เห็นหน้า |
-| SC10–11 | 0 | ไม่มี |
+| SC10-11 | 0 | ไม่มี |
 
 ### S01_SILHOUETTE (อ้างอิงของทีม ห้ามใช้ภาพนี้ในตอน)
 
@@ -418,7 +418,7 @@ glowing eyes, fangs, claws, gore, visible face, animal head, tentacles, comedy, 
 
 # D. ENVIRONMENT BIBLE
 
-## E001A — ถนนใหญ่กรุงเทพฯ
+## E001A: ถนนใหญ่กรุงเทพฯ
 
 | หัวข้อ | ล็อก |
 |---|---|
@@ -430,14 +430,14 @@ glowing eyes, fangs, claws, gore, visible face, animal head, tentacles, comedy, 
 | เสียงประจำ | AMB_CITY_01 |
 | ทางเข้าออกและตำแหน่ง | ใช้ภาพ EP01_SC01_SH01 เป็นภาพแม่ ไม่ต้องสร้างแยก |
 
-## E001B — ถนนสายเก่า
+## E001B: ถนนสายเก่า
 
 | หัวข้อ | ล็อก |
 |---|---|
-| เวลา / อากาศ | 22:35–22:50 ฝนเบา |
+| เวลา / อากาศ | 22:35-22:50 ฝนเบา |
 | สีหลัก | น้ำเงินเทา ปลายถนนเขียวหม่น |
 | ทิศทางแสง | ไฟถนนจากบนจนถึง SC05 หลังจากนั้นแดงจากรถและไฟฉาย |
-| ใช้ในฉาก | SC01, SC02, SC03–SC07 |
+| ใช้ในฉาก | SC01, SC02, SC03-SC07 |
 | จุดซ่อนและจุดบังสายตา | ใต้รถ ช่องระหว่างตึก |
 | เสียงประจำ | AMB_RAIN_01 น้ำไหลลงท่อ |
 | ทางเข้าออกและตำแหน่ง | ทางเข้าอยู่ซ้าย ปลายถนนอยู่ขวา ประตูตึกอยู่ซ้ายของรถพยาบาล |
@@ -451,11 +451,11 @@ NEGATIVE PROMPT:
 people, animals, readable signs, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## E002 — ห้องคนขับรถพยาบาล
+## E002: ห้องคนขับรถพยาบาล
 
 | หัวข้อ | ล็อก |
 |---|---|
-| เวลา / อากาศ | 21:47–22:35 |
+| เวลา / อากาศ | 21:47-22:35 |
 | สีหลัก | อุ่นตอนต้น เย็นขึ้นเรื่อย ๆ |
 | ทิศทางแสง | ไฟเมืองผ่านกระจก |
 | ใช้ในฉาก | SC02, SC03 |
@@ -472,11 +472,11 @@ NEGATIVE PROMPT:
 people, animals, readable signs, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## E003 — ข้างรถเก๋งร้าง
+## E003: ข้างรถเก๋งร้าง
 
 | หัวข้อ | ล็อก |
 |---|---|
-| เวลา / อากาศ | 22:35–22:50 |
+| เวลา / อากาศ | 22:35-22:50 |
 | สีหลัก | น้ำเงินเทา + ไฟหน้ารถเหลือง |
 | ทิศทางแสง | ไฟหน้ารถเก๋งส่องไปขวา |
 | ใช้ในฉาก | SC03, SC04 |
@@ -493,11 +493,11 @@ NEGATIVE PROMPT:
 people, animals, readable signs, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## E004 — ใต้รถพยาบาล
+## E004: ใต้รถพยาบาล
 
 | หัวข้อ | ล็อก |
 |---|---|
-| เวลา / อากาศ | 22:47–22:50 |
+| เวลา / อากาศ | 22:47-22:50 |
 | สีหลัก | ดำ + แดงสะท้อน |
 | ทิศทางแสง | แดงกะพริบจากบน |
 | ใช้ในฉาก | SC01, SC06 |
@@ -505,14 +505,14 @@ people, animals, readable signs, photorealistic, 3d render, plastic skin, chibi,
 | เสียงประจำ | ฝนอู้ |
 | ทางเข้าออกและตำแหน่ง | ใช้ภาพ EP01_SC01_SH08 เป็นภาพแม่ |
 
-## E005 — โถงตึกเก่า
+## E005: โถงตึกเก่า
 
 | หัวข้อ | ล็อก |
 |---|---|
-| เวลา / อากาศ | 22:50–23:05 |
+| เวลา / อากาศ | 22:50-23:05 |
 | สีหลัก | น้ำเงินเทาเข้ม เขียวหม่นที่มุม |
 | ทิศทางแสง | ไฟฉาย + แสงถนนจากประตูซ้าย |
-| ใช้ในฉาก | SC07–SC11 |
+| ใช้ในฉาก | SC07-SC11 |
 | จุดซ่อนและจุดบังสายตา | ปากบันไดขวา หลังเคาน์เตอร์ |
 | เสียงประจำ | AMB_ROOM_01 น้ำหยด |
 | ทางเข้าออกและตำแหน่ง | ประตูถนนอยู่ซ้าย บันไดอยู่ขวาหลัง ม้านั่งอยู่กลาง |
@@ -526,11 +526,11 @@ NEGATIVE PROMPT:
 people, animals, readable signs, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-## E006 — บันได
+## E006: บันได
 
 | หัวข้อ | ล็อก |
 |---|---|
-| เวลา / อากาศ | 22:58–23:02 |
+| เวลา / อากาศ | 22:58-23:02 |
 | สีหลัก | ดำ + เหลืองจากไฟฉาย |
 | ทิศทางแสง | จากพื้นขึ้นบน |
 | ใช้ในฉาก | SC09 |

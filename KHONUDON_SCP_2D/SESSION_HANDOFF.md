@@ -2,8 +2,8 @@
 
 | หัวข้อ | สถานะ |
 |---|---|
-| CURRENT EPISODE | EP01 — กรุงเทพฯ คืนที่ไฟดับ |
-| CURRENT BATCH | จบ BATCH 01–06 (Timeline และตรวจงานทำเฉพาะขอบเขตที่มี) |
+| CURRENT EPISODE | EP01: กรุงเทพฯ คืนที่ไฟดับ |
+| CURRENT BATCH | จบ BATCH 01-06 (Timeline และตรวจงานทำเฉพาะขอบเขตที่มี) |
 | LAST COMPLETED SHOT | EP01_SC02_SH09 |
 | NEXT SHOT | EP01_SC03_SH01 (BATCH 07) |
 | CHARACTERS PRESENT | C02 มีน, C05 พี่ชัย อยู่ในรถ |

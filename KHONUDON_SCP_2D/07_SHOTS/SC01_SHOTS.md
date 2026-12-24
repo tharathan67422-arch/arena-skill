@@ -1,5 +1,5 @@
-<!-- สร้างโดย tools/build.py — แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
-# SC01 — Cold Open: Shot-by-Shot
+<!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
+# SC01: Cold Open: Shot-by-Shot
 
 11 ช็อต · 54.0 วินาที · **ทุกเวลาเป็นค่าประเมินจากจำนวนตัวอักษร ยังไม่มีเสียงจริง**
 
@@ -10,12 +10,12 @@
 
 ---
 
-## EP01_SC01_SH01 — กรุงเทพฯ ตอนกลางคืน ก่อนไฟดับหนึ่งอึดใจ
+## EP01_SC01_SH01: กรุงเทพฯ ตอนกลางคืน ก่อนไฟดับหนึ่งอึดใจ
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC01 — Cold Open |
-| **TIME** | 00:00.0–00:06.5 |
+| **SCENE** | SC01: Cold Open |
+| **TIME** | 00:00.0-00:06.5 |
 | **TARGET DURATION** | 6.5 วินาที |
 | **AUDIO ID** | SC01_N01_001#1 |
 | **SCRIPT** | กรุงเทพฯ ตอนกลางคืน ก่อนไฟดับหนึ่งอึดใจ |
@@ -26,10 +26,10 @@
 | **COSTUME STATE** | ไม่มี |
 | **PROP ID** | ไม่มี |
 | **PROP POSITION** | ไม่มีพร็อพหลัก |
-| **ENVIRONMENT ID** | E001A — ถนนใหญ่กรุงเทพฯ 22:47 น. ฝนเบา |
+| **ENVIRONMENT ID** | E001A: ถนนใหญ่กรุงเทพฯ 22:47 น. ฝนเบา |
 | **CREATURE LEVEL** | L0 |
 | **ASSET TYPE** | NEW |
-| **REFERENCE ASSET** | ไม่มี — ภาพนี้เป็นภาพแม่ของ E001A |
+| **REFERENCE ASSET** | ไม่มี: ภาพนี้เป็นภาพแม่ของ E001A |
 | **SHOT SIZE** | EWS |
 | **CAMERA ANGLE** | มุมสูงเล็กน้อย ระดับสะพานลอย |
 | **CAMERA MOVEMENT** | C02 Slow Push-In 4% |
@@ -74,12 +74,12 @@ famous landmarks, readable shop signs, daylight, empty street, photorealistic, 3
 
 ---
 
-## EP01_SC01_SH02 — ไฟดับไล่เป็นแนว
+## EP01_SC01_SH02: ไฟดับไล่เป็นแนว
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC01 — Cold Open |
-| **TIME** | 00:06.5–00:11.0 |
+| **SCENE** | SC01: Cold Open |
+| **TIME** | 00:06.5-00:11.0 |
 | **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC01_N01_001#2 |
 | **SCRIPT** | ไฟดับไล่เป็นแนว |
@@ -138,12 +138,12 @@ lightning, explosion, fire, total black image, photorealistic, 3d render, plasti
 
 ---
 
-## EP01_SC01_SH03 — รถทุกคันหยุด
+## EP01_SC01_SH03: รถทุกคันหยุด
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC01 — Cold Open |
-| **TIME** | 00:11.0–00:15.5 |
+| **SCENE** | SC01: Cold Open |
+| **TIME** | 00:11.0-00:15.5 |
 | **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC01_N01_001#3 |
 | **SCRIPT** | รถทุกคันหยุด |
@@ -202,12 +202,12 @@ car brand logos, readable license plates, crash, moving cars, photorealistic, 3d
 
 ---
 
-## EP01_SC01_SH04 — ฝูงชนเงยหน้ามองตึก
+## EP01_SC01_SH04: ฝูงชนเงยหน้ามองตึก
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC01 — Cold Open |
-| **TIME** | 00:15.5–00:21.0 |
+| **SCENE** | SC01: Cold Open |
+| **TIME** | 00:15.5-00:21.0 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC01_N01_002#1 |
 | **SCRIPT** | ฝูงชนเงยหน้ามองตึก |
@@ -266,12 +266,12 @@ visible creature, screaming faces, identical faces, looking at the camera, photo
 
 ---
 
-## EP01_SC01_SH05 — คนเริ่มวิ่ง
+## EP01_SC01_SH05: คนเริ่มวิ่ง
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC01 — Cold Open |
-| **TIME** | 00:21.0–00:24.5 |
+| **SCENE** | SC01: Cold Open |
+| **TIME** | 00:21.0-00:24.5 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC01_N01_002#2 |
 | **SCRIPT** | คนเริ่มวิ่ง |
@@ -305,7 +305,7 @@ visible creature, screaming faces, identical faces, looking at the camera, photo
 | **MIX PRIORITY** | N01 > ฝีเท้า > ดนตรี |
 | **CUT IN** | T06 |
 | **CUT OUT** | T07 Smash Cut ฝีเท้าขาดกลางจังหวะ |
-| **MOTION METHOD** | AI Motion ระดับ 5 — ช็อตเดียวใน SC01 ที่คุ้มเครดิตเต็ม |
+| **MOTION METHOD** | AI Motion ระดับ 5: ช็อตเดียวใน SC01 ที่คุ้มเครดิตเต็ม |
 | **CONTINUITY CHECK** | ทิศวิ่งขวา→ซ้าย ตรงข้ามกับทิศที่รถพยาบาลเข้าถนน (ซ้าย→ขวา) เพื่อสื่อว่ามีนกำลังไปทางที่คนอื่นหนี |
 | **PURPOSE** | เพิ่มแรงกดดัน ให้จังหวะเร็วก่อนตัดเงียบ |
 
@@ -330,12 +330,12 @@ visible creature, trampling, injury, people running in different directions, mer
 
 ---
 
-## EP01_SC01_SH06 — รถพยาบาลจอดตายบนถนนสายเก่า
+## EP01_SC01_SH06: รถพยาบาลจอดตายบนถนนสายเก่า
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC01 — Cold Open |
-| **TIME** | 00:24.5–00:31.0 |
+| **SCENE** | SC01: Cold Open |
+| **TIME** | 00:24.5-00:31.0 |
 | **TARGET DURATION** | 6.5 วินาที |
 | **AUDIO ID** | SC01_N01_002#3 |
 | **SCRIPT** | รถพยาบาลจอดตายบนถนนสายเก่า |
@@ -346,7 +346,7 @@ visible creature, trampling, injury, people running in different directions, mer
 | **COSTUME STATE** | STATE 1 เปียก |
 | **PROP ID** | P008_AMBULANCE |
 | **PROP POSITION** | รถหันหน้าไปขวา เห็นข้างขวาของรถ (ฝั่งคนขับ) ไฟฉุกเฉินยังกะพริบอ่อน |
-| **ENVIRONMENT ID** | E001B — ถนนสายเก่า |
+| **ENVIRONMENT ID** | E001B: ถนนสายเก่า |
 | **CREATURE LEVEL** | L0 |
 | **ASSET TYPE** | NEW |
 | **REFERENCE ASSET** | P008_MASTER + BG_E001B |
@@ -394,12 +394,12 @@ readable text on the ambulance, hospital logo, moving ambulance, bright street l
 
 ---
 
-## EP01_SC01_SH07 — มือมีนกำไฟฉาย
+## EP01_SC01_SH07: มือมีนกำไฟฉาย
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC01 — Cold Open |
-| **TIME** | 00:31.0–00:33.5 |
+| **SCENE** | SC01: Cold Open |
+| **TIME** | 00:31.0-00:33.5 |
 | **TARGET DURATION** | 2.5 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | มือมีนกำไฟฉาย |
@@ -458,12 +458,12 @@ left hand, extra fingers, modern tactical flashlight, painted nails, photorealis
 
 ---
 
-## EP01_SC01_SH08 — เงาใต้รถ
+## EP01_SC01_SH08: เงาใต้รถ
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC01 — Cold Open |
-| **TIME** | 00:33.5–00:38.0 |
+| **SCENE** | SC01: Cold Open |
+| **TIME** | 00:33.5-00:38.0 |
 | **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC01_V02_001 |
 | **SCRIPT** | เงาใต้รถ |
@@ -474,7 +474,7 @@ left hand, extra fingers, modern tactical flashlight, painted nails, photorealis
 | **COSTUME STATE** | STATE 1 เปียก |
 | **PROP ID** | P001_FLASHLIGHT, P008_AMBULANCE |
 | **PROP POSITION** | ไฟฉายอยู่นอกกรอบซ้าย ในมือขวามีน แสงแตะแค่ขอบเงา |
-| **ENVIRONMENT ID** | E004 — ใต้รถพยาบาล |
+| **ENVIRONMENT ID** | E004: ใต้รถพยาบาล |
 | **CREATURE LEVEL** | L2 |
 | **ASSET TYPE** | NEW |
 | **REFERENCE ASSET** | S01_PARTIAL_HAND + P008_MASTER |
@@ -522,12 +522,12 @@ full creature reveal, creature face, glowing eyes, claws, creature leaving the s
 
 ---
 
-## EP01_SC01_SH09 — หน้ามีนรอคำตอบ
+## EP01_SC01_SH09: หน้ามีนรอคำตอบ
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC01 — Cold Open |
-| **TIME** | 00:38.0–00:41.0 |
+| **SCENE** | SC01: Cold Open |
+| **TIME** | 00:38.0-00:41.0 |
 | **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | หน้ามีนรอคำตอบ |
@@ -586,12 +586,12 @@ screaming, open mouth, tears, loose hair, makeup, different jacket color, photor
 
 ---
 
-## EP01_SC01_SH10 — ความมืดตอบกลับ
+## EP01_SC01_SH10: ความมืดตอบกลับ
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC01 — Cold Open |
-| **TIME** | 00:41.0–00:46.0 |
+| **SCENE** | SC01: Cold Open |
+| **TIME** | 00:41.0-00:46.0 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC01_V05_001#1, SC01_V05_001#2 |
 | **SCRIPT** | ความมืดตอบกลับ |
@@ -603,7 +603,7 @@ screaming, open mouth, tears, loose hair, makeup, different jacket color, photor
 | **PROP ID** | P008_AMBULANCE |
 | **PROP POSITION** | ขอบล่างของรถอยู่บนสุดของภาพ |
 | **ENVIRONMENT ID** | E004 |
-| **CREATURE LEVEL** | L0–L1 |
+| **CREATURE LEVEL** | L0-L1 |
 | **ASSET TYPE** | REUSE_CROP + REUSE_SHADOW |
 | **REFERENCE ASSET** | EP01_SC01_SH08_KEY |
 | **SHOT SIZE** | ECU ของความมืด |
@@ -626,7 +626,7 @@ screaming, open mouth, tears, loose hair, makeup, different jacket color, photor
 | **CUT IN** | T11 |
 | **CUT OUT** | T01 ตัดดำ |
 | **MOTION METHOD** | ตัดต่อเอง: ครอป + ลบ Layer มือ (0 เครดิต) |
-| **CONTINUITY CHECK** | รูปมือจาก SH08 ต้องหายไป — ให้คนดูที่สังเกตรู้เอง |
+| **CONTINUITY CHECK** | รูปมือจาก SH08 ต้องหายไป: ให้คนดูที่สังเกตรู้เอง |
 | **PURPOSE** | ความกลัวจากสิ่งที่ไม่เห็น และเสียงที่อยู่ผิดตำแหน่ง |
 
 IMAGE PROMPT:
@@ -650,12 +650,12 @@ eyes in the dark, face, hand, creature, pure black frame, photorealistic, 3d ren
 
 ---
 
-## EP01_SC01_SH11 — ตัดดำและชื่อเรื่อง
+## EP01_SC01_SH11: ตัดดำและชื่อเรื่อง
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| **SCENE** | SC01 — Cold Open |
-| **TIME** | 00:46.0–00:54.0 |
+| **SCENE** | SC01: Cold Open |
+| **TIME** | 00:46.0-00:54.0 |
 | **TARGET DURATION** | 8.0 วินาที |
 | **AUDIO ID** | SC01_N01_003 |
 | **SCRIPT** | ตัดดำและชื่อเรื่อง |

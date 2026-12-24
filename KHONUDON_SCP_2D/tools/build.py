@@ -63,7 +63,7 @@ for sc, name, air, _ in SCENES:
     else: T += round(sum(sum(segs(x)) for x in L if x["sc"] == sc) + air)
 END = T
 measured = [x["id"] for x in L if wav(x["id"])]
-basis = f"ใช้เสียงจริง {len(measured)} ไฟล์ ที่เหลือเป็นค่าประเมิน" if measured else "**ทุกเวลาเป็นค่าประเมินจากจำนวนตัวอักษร ยังไม่มีเสียงจริง**"
+basis = "ใช้ความยาวจากเสียงจริงทุกไฟล์" if len(measured) == sum(not x["reuse"] for x in L) else f"ใช้เสียงจริง {len(measured)} ไฟล์ ที่เหลือเป็นค่าประเมิน" if measured else "**ทุกเวลาเป็นค่าประเมินจากจำนวนตัวอักษร ยังไม่มีเสียงจริง**"
 bounds = lambda i: (start[SCENES[i][0]], start[SCENES[i+1][0]] if i+1 < len(SCENES) else END)
 HEAD = "<!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->\n"
 def w(p, s): (R/p).parent.mkdir(parents=True, exist_ok=True); (R/p).write_text(s, encoding="utf-8")
@@ -146,7 +146,7 @@ for sc in DETAILED:
 o = [HEAD, f"# EP01: Timeline ตัดต่อ\n\nความยาวรวม **{tc(END)}** · {basis}\n\n| ฉาก | ชื่อ | เริ่ม | จบ | ความยาว (วิ) |\n|---|---|---|---|---|\n"]
 for i, c in enumerate(SCENES):
     a, b = bounds(i); o.append(f"| {c[0]} | {c[1]} | {tc(a)} | {tc(b)} | {b-a:.1f} |\n")
-o.append(f"\nลงรายช็อตแล้ว: {', '.join(DETAILED)} · ฉากที่เหลือลงรายเสียง เพราะยังไม่ได้แตกช็อต\n")
+o.append(f"\nลงรายช็อตแล้ว: {', '.join(DETAILED)}{'' if len(DETAILED) == len(SCENES) else ' · ฉากที่เหลือลงรายเสียง เพราะยังไม่ได้แตกช็อต'}\n")
 rows = []
 for sc in DETAILED:
     o.append(f"\n## {sc}\n\n| เวลา | Shot | Audio | Visual | Motion | SFX | Cut ออก |\n|---|---|---|---|---|---|---|\n")

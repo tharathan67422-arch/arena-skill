@@ -94,7 +94,7 @@ for sc, name, *_ in SCENES:
     for x in (x for x in L if x["sc"] == sc):
         o.append(f"\n## {x['id']}\n\nVOICE: {x['v']} {BASE[x['v']][0]} · EMOTION: {x['emo']}\n\n")
         if x["reuse"]:
-            o.append(f"**ไม่ต้องอัดใหม่** ใช้ `EP01_{SRC(x)}.wav` ท่อน #{x['reuse'].split('#')[1] if '#' in x['reuse'] else 'ทั้งหมด'} · บท: {flat(x['seg'][0])} · PAUSE AFTER {x['pause']} วินาที\n"); continue
+            o.append(f"**ไม่ต้องอัดใหม่** ใช้ `EP01_{SRC(x)}.wav` {'ท่อน #'+x['reuse'].split('#')[1] if '#' in x['reuse'] else 'ทั้งไฟล์'} · บท: {flat(x['seg'][0])} · PAUSE AFTER {x['pause']} วินาที\n"); continue
         d = sum(segs(x))-x["pause"]
         o.append(f"STYLE / DELIVERY:\n```text\n{BASE[x['v']][1]} {EMO[x['emo']]} {x['dir']}\n```\nTEXT TO SPEAK:\n```text\n" + "\n\n".join(x["seg"]) + f"\n```\nTARGET DURATION: ประมาณ {d:.1f} วินาที · PAUSE AFTER: {x['pause']} วินาที\nFILE NAME: `EP01_{x['id']}.wav`\n")
 w("01_SCRIPT/EP01_VOICE_PROMPTS.md", "".join(o))

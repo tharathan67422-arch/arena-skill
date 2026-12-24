@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # EP01: ชุดก๊อปวางสำหรับ Google AI Studio
 
-ทั้งหมด 22 ชุด · เสร็จแล้ว 21 · เหลือ 1
+ทั้งหมด 22 ชุด · เสร็จแล้ว 22 · เหลือ 0
 
 1. แต่ละชุดมี 2 กล่อง: กล่องแรกวางใน **Style** กล่องที่สองวางใน **ช่องข้อความ** แล้วกด **Run**
 2. หนึ่งชุดได้หนึ่งไฟล์ ส่งไฟล์กลับมาพร้อมบอกเลขชุด ไม่ต้องตัดเอง
@@ -73,26 +73,7 @@
 
 ## ชุด 15: มีน กระซิบ
 
-Style:
-```text
-Speak Thai naturally. A Thai adult female paramedic, 26. Clear, grounded, professional, medium pitch, controlled breathing. When frightened her voice becomes quieter. No cartoonish screaming. Whispering, breath held, terrified of being heard. Pause clearly for about one second at every blank line.
-```
-ข้อความ:
-```text
-ปิดมัน...
-ปิดวิทยุเดี๋ยวนี้
-
-อย่าขยับนะคะ
-
-ยังค่ะ...
-แล้วคุณเห็นมันได้ยังไง?
-
-เมื่อกี้ยังบอกให้รอคำยืนยันอยู่เลย...
-ศูนย์สามมันอยู่ที่ไหนกันแน่
-
-อะไรนะ?
-```
-ไฟล์นี้จะถูกตัดเป็น: SC08_V02_002, SC09_V02_001, SC09_V02_002, SC10_V02_001, SC11_V02_001
+เสร็จแล้ว ใช้เสียงเดียวกับไฟล์นี้ต่อทุกชุดของตัวละครนี้
 
 ---
 

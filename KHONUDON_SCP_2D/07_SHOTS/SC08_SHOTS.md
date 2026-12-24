@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC08: ประกาศฉุกเฉิน: Shot-by-Shot
 
-12 ช็อต · 51.5 วินาที · ใช้เสียงจริง 71 ไฟล์ ที่เหลือเป็นค่าประเมิน
+12 ช็อต · 51.0 วินาที · ใช้เสียงจริง 76 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 5 · ช็อตที่ใช้ภาพเดิม 7 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 3 · ช็อตที่ขยับในโปรแกรมตัดต่อ 9
@@ -535,8 +535,8 @@ possessed eyes, evil grin, open screaming mouth, black tears, creature, radio in
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:46.5-06:50.0 |
-| **TARGET DURATION** | 3.5 วินาที |
+| **TIME** | 06:46.5-06:49.5 |
+| **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | SC08_V02_002 |
 | **SCRIPT** | ปิดวิทยุเดี๋ยวนี้ |
 | **NARRATION** | ไม่มี |
@@ -585,7 +585,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 She whispers with small natural mouth movement, eyes locked on the radio, arm stiff, moving back slightly.
 
 Camera: Very light nervous shake.
-Duration: 3.5 seconds.
+Duration: 3.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -600,7 +600,7 @@ screaming, throwing the radio, crying, looking at the camera, photorealistic, 3d
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:50.0-06:55.5 |
+| **TIME** | 06:49.5-06:55.0 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC08_N01_002#1 |
 | **SCRIPT** | ยังไม่ทันแตะปุ่ม |
@@ -665,7 +665,7 @@ fingers touching the radio, extra fingers, fused hands, letters on the knob, spa
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:55.5-07:00.5 |
+| **TIME** | 06:55.0-07:00.0 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC08_N01_002#2 |
 | **SCRIPT** | บิดสวิตช์ปิดอีกรอบ |
@@ -730,7 +730,7 @@ green light on, readable letters, two hands, broken knob, photorealistic, 3d ren
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 07:00.5-07:02.5 |
+| **TIME** | 07:00.0-07:02.0 |
 | **TARGET DURATION** | 2.0 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | เงียบ แล้วมีเสียงจากอีกทาง |

@@ -187,14 +187,14 @@ brand logo, readable text, hands holding the object, photorealistic, 3d render, 
 |---|---|
 | เจ้าของ | มีน |
 | สี / ขนาดสัมพัทธ์ | ดำ / สูงเท่าฝ่ามือครึ่ง |
-| สภาพต้นตอน | ปกติ ไฟสถานะเขียว |
+| สภาพต้นตอน | ปกติ ไฟสถานะเขียว ปุ่มหมุนด้านบนมีจุดขาวหนึ่งจุด เปิด = จุดชี้หน้า ปิด = จุดชี้ข้างสุดทาง |
 | มือที่ถือ / ที่เก็บ | มือซ้าย / คลิปอกซ้าย (ใน SC02 อยู่ในแท่น) |
 | ใช้ครั้งแรก / ใช้ซ้ำ | SC02_SH01 / SC02, SC03, SC08, SC10 |
 | สถานะท้ายตอน | ดังเองทั้งที่สวิตช์ OFF |
 
 IMAGE PROMPT:
 ```text
-production prop sheet of a black handheld two-way radio, short thick antenna, small round green status light, rotary power switch on top, belt clip on the back, original practical design, consistent shape and proportions, front view, side view, top view and one close-up detail, clean isolated layout, readable silhouette, plain neutral background, premium hand-drawn 2D cinematic horror anime, original mature character design, traditional 2D animation aesthetics, clean controlled dark line art, detailed hand-painted backgrounds, cinematic cel shading, deep atmospheric shadows, grounded Thai architecture, muted blue-gray and dark green palette, restrained emergency red highlights, subtle warm skin tones, dramatic rim lighting, painted atmospheric fog, controlled film grain, layered 2D environments, consistent anatomy, consistent character identity, mature psychological survival horror, high-quality cinematic composition, limited but intentional anime animation, 16:9 framing, no photorealistic skin, no plastic CGI appearance, no childish comedy proportions, no watermark, no random text. STYLE_CODE KHONUDON_SCP_2D_V1.
+production prop sheet of a black handheld two-way radio, short thick antenna, small round green status light, rotary power knob on top marked with a single white dot, no letters, belt clip on the back, original practical design, consistent shape and proportions, front view, side view, top view and one close-up detail, clean isolated layout, readable silhouette, plain neutral background, premium hand-drawn 2D cinematic horror anime, original mature character design, traditional 2D animation aesthetics, clean controlled dark line art, detailed hand-painted backgrounds, cinematic cel shading, deep atmospheric shadows, grounded Thai architecture, muted blue-gray and dark green palette, restrained emergency red highlights, subtle warm skin tones, dramatic rim lighting, painted atmospheric fog, controlled film grain, layered 2D environments, consistent anatomy, consistent character identity, mature psychological survival horror, high-quality cinematic composition, limited but intentional anime animation, 16:9 framing, no photorealistic skin, no plastic CGI appearance, no childish comedy proportions, no watermark, no random text. STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
 ```text

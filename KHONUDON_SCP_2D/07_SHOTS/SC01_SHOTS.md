@@ -498,12 +498,12 @@ left hand, extra fingers, modern tactical flashlight, painted nails, photorealis
 | **CUT IN** | T04 |
 | **CUT OUT** | T05 ไปหน้ามีน |
 | **MOTION METHOD** | AI Motion ระดับ 3 หรือเลื่อน Layer เงา 1 ครั้ง |
-| **CONTINUITY CHECK** | ใช้ภาพนี้ซ้ำใน SC06; เงาอยู่ลึก ห้ามพ้นขอบรถ; รถหันขวา |
+| **CONTINUITY CHECK** | ใช้ภาพนี้ซ้ำใน SC06; เงาอยู่ลึก ห้ามพ้นขอบรถ; กล้องอยู่ฝั่งทางเท้า หน้ารถจึงอยู่ซ้าย ล้อหลังอยู่ขวาภาพ |
 | **PURPOSE** | ทำให้คนดูเห็นก่อนมีน โดยไม่เฉลย |
 
 IMAGE PROMPT:
 ```text
-ground-level view beside a stopped ambulance on a wet Bangkok street at night, the dark space beneath the vehicle dominates the frame, one front tire on the right edge, only a faint elongated hand-like silhouette visible deep in the shadow slightly right of center, the edge of a flashlight beam touches the wet asphalt from the left, soft red emergency reflection, rain ripples, premium hand-drawn 2D cinematic horror anime, original mature character design, traditional 2D animation aesthetics, clean controlled dark line art, detailed hand-painted backgrounds, cinematic cel shading, deep atmospheric shadows, grounded Thai architecture, muted blue-gray and dark green palette, restrained emergency red highlights, subtle warm skin tones, dramatic rim lighting, painted atmospheric fog, controlled film grain, layered 2D environments, consistent anatomy, consistent character identity, mature psychological survival horror, high-quality cinematic composition, limited but intentional anime animation, 16:9 framing, no photorealistic skin, no plastic CGI appearance, no childish comedy proportions, no watermark, no random text. STYLE_CODE KHONUDON_SCP_2D_V1.
+ground-level view beside a stopped ambulance on a wet Bangkok street at night, the dark space beneath the vehicle dominates the frame, one rear tire on the right edge, only a faint elongated hand-like silhouette visible deep in the shadow slightly right of center, the edge of a flashlight beam touches the wet asphalt from the left, soft red emergency reflection, rain ripples, premium hand-drawn 2D cinematic horror anime, original mature character design, traditional 2D animation aesthetics, clean controlled dark line art, detailed hand-painted backgrounds, cinematic cel shading, deep atmospheric shadows, grounded Thai architecture, muted blue-gray and dark green palette, restrained emergency red highlights, subtle warm skin tones, dramatic rim lighting, painted atmospheric fog, controlled film grain, layered 2D environments, consistent anatomy, consistent character identity, mature psychological survival horror, high-quality cinematic composition, limited but intentional anime animation, 16:9 framing, no photorealistic skin, no plastic CGI appearance, no childish comedy proportions, no watermark, no random text. STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 MOTION PROMPT:
 ```text

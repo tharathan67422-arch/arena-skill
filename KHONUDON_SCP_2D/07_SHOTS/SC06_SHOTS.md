@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC06: เสียงใต้รถ: Shot-by-Shot
 
-12 ช็อต · 52.5 วินาที · **ทุกเวลาเป็นค่าประเมินจากจำนวนตัวอักษร ยังไม่มีเสียงจริง**
+12 ช็อต · 52.5 วินาที · ใช้เสียงจริง 3 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 6 · ช็อตที่ใช้ภาพเดิม 6 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 3 · ช็อตที่ขยับในโปรแกรมตัดต่อ 9
@@ -15,7 +15,7 @@
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:14.0-04:20.5 |
+| **TIME** | 04:14.5-04:21.0 |
 | **TARGET DURATION** | 6.5 วินาที |
 | **AUDIO ID** | SC06_N01_001#1 |
 | **SCRIPT** | พาคนเจ็บอ้อมไปอีกฝั่ง |
@@ -80,7 +80,7 @@ woman on the wrong side, right foot limping, two shoes on the man, flashlight in
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:20.5-04:26.0 |
+| **TIME** | 04:21.0-04:26.5 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC06_N01_001#2 |
 | **SCRIPT** | เสียงหยุดใต้รถ |
@@ -145,7 +145,7 @@ creature, hand, eyes, extra legs, shoe on the left foot, moving vehicle, photore
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:26.0-04:29.5 |
+| **TIME** | 04:26.5-04:30.0 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC06_V02_001 |
 | **SCRIPT** | ใครอยู่ใต้รถคะ |
@@ -210,7 +210,7 @@ full creature reveal, creature face, glowing eyes, claws, creature leaving the s
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:29.5-04:32.5 |
+| **TIME** | 04:30.0-04:33.0 |
 | **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | SC06_V05_001 |
 | **SCRIPT** | เสียงตอบว่า พี่ครับ |
@@ -275,7 +275,7 @@ screaming, smile, tears, loose hair, makeup, photorealistic, 3d render, plastic 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:32.5-04:37.5 |
+| **TIME** | 04:33.0-04:38.0 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC06_V02_002 |
 | **SCRIPT** | มีนตอบ คนเจ็บหลับตา |
@@ -340,7 +340,7 @@ swapped positions, man's eyes open, both looking at the camera, flashlight in th
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:37.5-04:41.0 |
+| **TIME** | 04:38.0-04:41.5 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC06_V05_002 |
 | **SCRIPT** | อย่ามองลงมา |
@@ -405,7 +405,7 @@ eyes in the dark, face, hand, creature, pure black frame, photorealistic, 3d ren
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:41.0-04:49.5 |
+| **TIME** | 04:41.5-04:50.0 |
 | **TARGET DURATION** | 8.5 วินาที |
 | **AUDIO ID** | SC06_N01_002 |
 | **SCRIPT** | เสียงอยู่ข้างหู |
@@ -470,7 +470,7 @@ creature behind her, second face, hand on her neck, mouth near the ear, earrings
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:49.5-04:51.5 |
+| **TIME** | 04:50.0-04:52.0 |
 | **TARGET DURATION** | 2.0 วินาที |
 | **AUDIO ID** | SC06_V09_001 |
 | **SCRIPT** | พี่ชัยตะโกนให้ขึ้นรถ |
@@ -535,7 +535,7 @@ creature, hand from below, driver's side door, two drivers, door fully open, bro
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:51.5-04:54.0 |
+| **TIME** | 04:52.0-04:54.5 |
 | **TARGET DURATION** | 2.5 วินาที |
 | **AUDIO ID** | SC06_V02_003 |
 | **SCRIPT** | แต่ข้างล่างเหมือนมีคน |
@@ -600,7 +600,7 @@ shouting, looking into the lens, creature, extra hands, photorealistic, 3d rende
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:54.0-04:57.5 |
+| **TIME** | 04:54.5-04:58.0 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC06_V09_002 |
 | **SCRIPT** | ไม่มีคนอยู่ข้างล่าง |
@@ -665,7 +665,7 @@ cartoonish scream, looking into the lens, creature, blood, photorealistic, 3d re
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:57.5-05:02.5 |
+| **TIME** | 04:58.0-05:03.0 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC06_N01_003#1 |
 | **SCRIPT** | มือยื่นออกมาจากเงา |
@@ -730,7 +730,7 @@ fast grabbing, claws, second hand, creature face, arm fully lit, gore, human ski
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 05:02.5-05:06.5 |
+| **TIME** | 05:03.0-05:07.0 |
 | **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC06_N01_003#2 |
 | **SCRIPT** | ยาวเกินกว่าจะเป็นมือคน |

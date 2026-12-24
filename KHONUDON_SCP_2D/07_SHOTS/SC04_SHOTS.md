@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC04: ผู้บาดเจ็บ: Shot-by-Shot
 
-9 ช็อต · 40.5 วินาที · **ทุกเวลาเป็นค่าประเมินจากจำนวนตัวอักษร ยังไม่มีเสียงจริง**
+9 ช็อต · 40.5 วินาที · ใช้เสียงจริง 3 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 6 · ช็อตที่ใช้ภาพเดิม 3 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 2 · ช็อตที่ขยับในโปรแกรมตัดต่อ 7
@@ -15,7 +15,7 @@
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 02:49.5-02:56.0 |
+| **TIME** | 02:50.0-02:56.5 |
 | **TARGET DURATION** | 6.5 วินาที |
 | **AUDIO ID** | SC04_N01_001#1 |
 | **SCRIPT** | แสงไฟฉายเจอคนเจ็บ |
@@ -80,7 +80,7 @@ open wound, blood, man looking at the camera, both shoes on, right foot bare, cr
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 02:56.0-03:02.5 |
+| **TIME** | 02:56.5-03:03.0 |
 | **TARGET DURATION** | 6.5 วินาที |
 | **AUDIO ID** | SC04_N01_001#2 |
 | **SCRIPT** | เขาไม่ได้มองมีน |
@@ -145,7 +145,7 @@ looking at the camera, crying, screaming, creature reflection in the eyes, glass
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:02.5-03:08.5 |
+| **TIME** | 03:03.0-03:09.0 |
 | **TARGET DURATION** | 6.0 วินาที |
 | **AUDIO ID** | SC04_V02_001 |
 | **SCRIPT** | มีนคุกเข่าดูอาการ |
@@ -210,7 +210,7 @@ something moving under the ambulance, hand under the vehicle, swapped positions,
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:08.5-03:12.5 |
+| **TIME** | 03:09.0-03:13.0 |
 | **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC04_V07_001 |
 | **SCRIPT** | อย่าเอารถมาจอดตรงนี้ |
@@ -275,7 +275,7 @@ shouting, angry face, left hand gripping, extra fingers, fully lit face, photore
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:12.5-03:16.5 |
+| **TIME** | 03:13.0-03:17.0 |
 | **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC04_V07_002 |
 | **SCRIPT** | มันตามเสียงเครื่องยนต์มา |
@@ -340,7 +340,7 @@ open mouth, creature behind her, headlights off, radio on the right chest, photo
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:16.5-03:21.0 |
+| **TIME** | 03:17.0-03:21.5 |
 | **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC04_N01_002 |
 | **SCRIPT** | รถพยาบาลที่ยังติดเครื่อง |
@@ -405,7 +405,7 @@ creature, hand, eyes under the vehicle, logo, readable plate, driver on the righ
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:21.0-03:23.5 |
+| **TIME** | 03:21.5-03:24.0 |
 | **TARGET DURATION** | 2.5 วินาที |
 | **AUDIO ID** | SC04_V02_002 |
 | **SCRIPT** | มีนตะโกนให้ดับเครื่อง |
@@ -470,7 +470,7 @@ woman facing right, moving vehicles, flashlight in the left hand, creature, phot
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:23.5-03:26.5 |
+| **TIME** | 03:24.0-03:27.0 |
 | **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | SC04_N01_003#1 |
 | **SCRIPT** | มือพี่ชัยกับกุญแจ |
@@ -535,7 +535,7 @@ fingers touching the key, key turning, left hand, extra fingers, brand logo, pho
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:26.5-03:30.0 |
+| **TIME** | 03:27.0-03:30.5 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC04_N01_003#2 |
 | **SCRIPT** | เครื่องยนต์ดับเอง |

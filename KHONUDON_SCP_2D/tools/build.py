@@ -4,7 +4,7 @@
 รัน: python3 build.py
 ถ้ามีไฟล์เสียงจริงใน 06_AUDIO/VOICE_EDIT/EP01_<LINE>.wav จะใช้ความยาวจริงแทนค่าประเมินให้อัตโนมัติ
 """
-import csv, re, wave
+import csv, json, re, wave
 from pathlib import Path
 from ep01_voice import SCENES, BASE, EMO, lines
 from ep01_shots import SHOTS
@@ -23,11 +23,13 @@ def wav(id):
     p = R/"06_AUDIO/VOICE_EDIT"/f"EP01_{id}.wav"
     if p.exists():
         with wave.open(str(p)) as w: return w.getnframes()/w.getframerate()
+CUE = json.loads(p.read_text()) if (p := R/"06_AUDIO/VOICE_EDIT/cues.json").exists() else {}  # ความยาวจริงของแต่ละท่อน วัดตอนตัดเสียง
 def segs(x):
     """ความยาวแต่ละท่อน: รวมช่องว่างระหว่างท่อนไว้ท้ายท่อน"""
     src = BY[SRC(x)]; e = [est(s) for s in x["seg"]]
     real = wav(src["id"])
-    if real:
+    if real and x["id"] in CUE and len(CUE[x["id"]]) == len(e): e = CUE[x["id"]]
+    elif real:
         full = [est(s) for s in src["seg"]]; e = [s*real/(sum(full)+GAP*(len(full)-1)) for s in e]
     return [d + (GAP if i < len(e)-1 else x["pause"]) for i, d in enumerate(e)]
 def ref(a):
@@ -98,6 +100,27 @@ for sc, name, *_ in SCENES:
         d = sum(segs(x))-x["pause"]
         o.append(f"STYLE / DELIVERY:\n```text\n{BASE[x['v']][1]} {EMO[x['emo']]} {x['dir']}\n```\nTEXT TO SPEAK:\n```text\n" + "\n\n".join(x["seg"]) + f"\n```\nTARGET DURATION: ประมาณ {d:.1f} วินาที · PAUSE AFTER: {x['pause']} วินาที\nFILE NAME: `EP01_{x['id']}.wav`\n")
 w("01_SCRIPT/EP01_VOICE_PROMPTS.md", "".join(o))
+
+# ---------- ชุดก๊อปวาง รวมหลายประโยคต่อไฟล์ ----------
+from ep01_copy import BLOCKS
+assert sorted(i for b in BLOCKS for i in b[3]) == sorted(x["id"] for x in new), "ชุดก๊อปวางไม่ครบทุกประโยค"
+done = set(measured); left = [b for b in BLOCKS if not set(b[3]) <= done]
+o = [HEAD, f"""# EP01: ชุดก๊อปวางสำหรับ Google AI Studio
+
+ทั้งหมด {len(BLOCKS)} ชุด · เสร็จแล้ว {len(BLOCKS)-len(left)} · เหลือ {len(left)}
+
+1. แต่ละชุดมี 2 กล่อง: กล่องแรกวางใน **Style** กล่องที่สองวางใน **ช่องข้อความ** แล้วกด **Run**
+2. หนึ่งชุดได้หนึ่งไฟล์ ส่งไฟล์กลับมาพร้อมบอกเลขชุด ไม่ต้องตัดเอง
+3. ตัวละครเดียวกันใช้เสียงเดิมทุกชุด และห้ามใช้เสียงซ้ำกันข้ามตัวละคร
+"""]
+for v, (n, _) in BASE.items():
+    o.append(f"\n---\n\n# {v} {n}\n")
+    for k, (t, bv, mood, ids) in enumerate(BLOCKS, 1):
+        if bv != v: continue
+        o.append(f"\n## ชุด {k}: {t}\n\n")
+        if set(ids) <= done: o.append("เสร็จแล้ว ใช้เสียงเดียวกับไฟล์นี้ต่อทุกชุดของตัวละครนี้\n"); continue
+        o.append(f"Style:\n```text\n{BASE[v][1]} {mood}\n```\nข้อความ:\n```text\n" + "\n\n".join(s for i in ids for s in BY[i]["seg"]) + "\n```\nไฟล์นี้จะถูกตัดเป็น: " + ", ".join(ids) + "\n")
+w("01_SCRIPT/EP01_AISTUDIO_COPY.md", "".join(o))
 
 # ---------- ช็อต ----------
 def shot(s):

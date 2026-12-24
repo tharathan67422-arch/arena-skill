@@ -464,6 +464,7 @@ Speak Thai naturally. A Thai male storyteller, aged 25 to 35, telling a frighten
 TEXT TO SPEAK:
 ```text
 แต่พี่ชัยยังไม่ทันแตะกุญแจ...
+
 เครื่องยนต์ก็ดับเอง
 ```
 TARGET DURATION: ประมาณ 4.3 วินาที · PAUSE AFTER: 1.5 วินาที

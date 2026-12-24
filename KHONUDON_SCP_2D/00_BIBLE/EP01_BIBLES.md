@@ -118,7 +118,7 @@ young face, slim body, police uniform, photorealistic, 3d render, plastic skin, 
 |---|---|
 | ข้อมูล | 41 ปี · 171 ซม. · V07 |
 | ชุด | เสื้อแขนยาวสีเบจ กางเกงน้ำตาลเข้ม รองเท้าผ้าใบเทาเฉพาะข้างขวา |
-| มือและตำแหน่งของ | เจ็บข้อเท้า **ซ้าย** มีนจึงประคองฝั่งซ้ายของเขา · บัตร P005 ซ่อนใต้เสื้อจนถึง SC10 |
+| มือและตำแหน่งของ | เจ็บข้อเท้า **ซ้าย** · มีนเดินอยู่ฝั่ง **ขวา** ของเขา ใช้แขนซ้ายโอบหลัง มือขวาจึงว่างถือไฟฉาย · บัตร P005 ซ่อนใต้เสื้อจนถึง SC10 |
 | นิสัยและการแสดง | พูดน้อย หลบตาเมื่อถูกถามว่าเป็นใคร ปิดบังแต่ไม่ใช่ตัวร้ายชัดเจน |
 | COSTUME STATE | STATE 4 ตั้งแต่ SC04 · มีผ้าพันข้อเท้าซ้ายหลัง SC07 |
 
@@ -155,7 +155,7 @@ NEGATIVE PROMPT:
 open wound, gore, both shoes on, glasses, photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective.
 ```
 
-C06 ยังไม่ต้องทำ Mouth Sheet เพราะบทพูดส่วนใหญ่อยู่ในที่มืด ใช้มุมหลังหรือหน้าในเงาแทน ให้ตัดสินใจอีกครั้งเมื่อแตก SC04 และ SC10
+C06 ไม่ต้องทำ Mouth Sheet สำหรับ SC04 เพราะเห็นปากพูดแค่ SC04_SH04 ซึ่งใช้ AI Motion ให้ตัดสินใจอีกครั้งเมื่อแตก SC10
 
 C01, C03 และ C04 ปรากฏเป็น **เงา** ใน SC11 เท่านั้น ใช้ Master Turnaround ของตัวเองเมื่อถึง EP02-04 ตอนนี้ยังไม่ต้องสร้าง
 
@@ -434,7 +434,7 @@ glowing eyes, fangs, claws, gore, visible face, animal head, tentacles, comedy, 
 
 | หัวข้อ | ล็อก |
 |---|---|
-| เวลา / อากาศ | 22:35-22:50 ฝนเบา |
+| เวลา / อากาศ | 22:44-22:50 ฝนเบา |
 | สีหลัก | น้ำเงินเทา ปลายถนนเขียวหม่น |
 | ทิศทางแสง | ไฟถนนจากบนจนถึง SC05 หลังจากนั้นแดงจากรถและไฟฉาย |
 | ใช้ในฉาก | SC01, SC02, SC03-SC07 |
@@ -455,7 +455,7 @@ people, animals, readable signs, photorealistic, 3d render, plastic skin, chibi,
 
 | หัวข้อ | ล็อก |
 |---|---|
-| เวลา / อากาศ | 21:47-22:35 |
+| เวลา / อากาศ | 21:47-22:44 |
 | สีหลัก | อุ่นตอนต้น เย็นขึ้นเรื่อย ๆ |
 | ทิศทางแสง | ไฟเมืองผ่านกระจก |
 | ใช้ในฉาก | SC02, SC03 |
@@ -476,7 +476,7 @@ people, animals, readable signs, photorealistic, 3d render, plastic skin, chibi,
 
 | หัวข้อ | ล็อก |
 |---|---|
-| เวลา / อากาศ | 22:35-22:50 |
+| เวลา / อากาศ | 22:44-22:50 |
 | สีหลัก | น้ำเงินเทา + ไฟหน้ารถเหลือง |
 | ทิศทางแสง | ไฟหน้ารถเก๋งส่องไปขวา |
 | ใช้ในฉาก | SC03, SC04 |

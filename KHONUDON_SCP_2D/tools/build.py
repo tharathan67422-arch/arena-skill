@@ -107,7 +107,7 @@ def shot(s):
      ("AUDIO ID", ", ".join(s["audio"]) or "ไม่มีเสียงพูด"), ("SCRIPT", s["note"]), ("NARRATION", say(lambda v: v == "N01")), ("DIALOGUE", say(lambda v: v != "N01")),
      ("EMOTION", s["emo"]), ("CHARACTER ID", s["chars"]), ("COSTUME STATE", s["cost"]), ("PROP ID", s["props"]), ("PROP POSITION", s["prop_pos"]), ("ENVIRONMENT ID", s["env"]), ("CREATURE LEVEL", s["cre"]),
      ("ASSET TYPE", s["asset"]), ("REFERENCE ASSET", s["ref"]), ("SHOT SIZE", s["size"]), ("CAMERA ANGLE", s["angle"]), ("CAMERA MOVEMENT", s["move"]), ("COMPOSITION", s["comp"]), ("CHARACTER POSITION", s["pos"]),
-     ("CHARACTER ACTION", s["act"]), ("BODY LANGUAGE", s["body"]), ("FACE EXPRESSION", s["face"]), ("EYE DIRECTION", s["eye"]), ("LIP SYNC", s["lip"]), ("LIGHTING", s["light"]), ("COLOR", s["color"]), ("VFX", s["vfx"]),
+     ("CHARACTER ACTION", s["act"]), *([("ACTING BEATS", s["beats"])] if "beats" in s else []), ("BODY LANGUAGE", s["body"]), ("FACE EXPRESSION", s["face"]), ("EYE DIRECTION", s["eye"]), ("LIP SYNC", s["lip"]), ("LIGHTING", s["light"]), ("COLOR", s["color"]), ("VFX", s["vfx"]),
      ("SFX", s["sfx"]), ("MUSIC", s["music"]), ("AMBIENCE", s["amb"]), ("MIX PRIORITY", s["mix"]), ("CUT IN", s["cin"]), ("CUT OUT", s["cout"]), ("MOTION METHOD", s["meth"]), ("CONTINUITY CHECK", s["cont"]), ("PURPOSE", s["purpose"])]
     t = f"\n---\n\n## EP01_{s['id']}: {s['note']}\n\n| หัวข้อ | รายละเอียด |\n|---|---|\n" + "".join(f"| **{k}** | {v} |\n" for k, v in rows)
     return t + f"\nIMAGE PROMPT:\n```text\n{s['img']}, {STYLE}.\n```\nMOTION PROMPT:\n```text\n{KEEP}\n\n{s['mot']}\n\nCamera: {s['cam']}\nDuration: {s['dur']} seconds.\nSTYLE_CODE KHONUDON_SCP_2D_V1.\n```\nNEGATIVE PROMPT:\n```text\n{s['neg']}, {NEG}.\n```\n"

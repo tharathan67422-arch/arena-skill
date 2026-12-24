@@ -26,7 +26,7 @@
 | **COSTUME STATE** | ไม่มี |
 | **PROP ID** | P008_AMBULANCE |
 | **PROP POSITION** | รถเคลื่อนจากซ้ายเข้ากลางภาพ หันขวา ไฟหน้าและไฟฉุกเฉินติด |
-| **ENVIRONMENT ID** | E001B: ถนนสายเก่า 22:35 น. ฝนเบา |
+| **ENVIRONMENT ID** | E001B: ถนนสายเก่า 22:44 น. ฝนเบา |
 | **CREATURE LEVEL** | L0 |
 | **ASSET TYPE** | REUSE + REUSE_MOTION |
 | **REFERENCE ASSET** | BG_E001B + P008_MASTER |

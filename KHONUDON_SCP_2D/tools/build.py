@@ -13,6 +13,7 @@ CPS, DOTS, BREAK, GAP = 13.0, .5, .3, .3   # ค่าประเมิน: อ
 STYLE = "premium hand-drawn 2D cinematic horror anime, original mature character design, traditional 2D animation aesthetics, clean controlled dark line art, detailed hand-painted backgrounds, cinematic cel shading, deep atmospheric shadows, grounded Thai architecture, muted blue-gray and dark green palette, restrained emergency red highlights, subtle warm skin tones, dramatic rim lighting, painted atmospheric fog, controlled film grain, layered 2D environments, consistent anatomy, consistent character identity, mature psychological survival horror, high-quality cinematic composition, limited but intentional anime animation, 16:9 framing, no photorealistic skin, no plastic CGI appearance, no childish comedy proportions, no watermark, no random text. STYLE_CODE KHONUDON_SCP_2D_V1"
 NEG = "photorealistic, 3d render, plastic skin, chibi, childish face, comedy deformation, oversaturated colors, extra fingers, extra limbs, duplicated characters, changing face, changing hairstyle, changing clothing, inconsistent anatomy, deformed hands, floating props, incorrect object placement, random letters, watermark, low quality, blurry face, excessive motion blur, camera distortion, unwanted morphing, identity change, uncontrolled flickering, background warping, rubber-like movement, broken perspective"
 KEEP = "Maintain the exact same character identity, face, hairstyle, outfit, props and proportions as the reference image. Restrained realistic anime acting. No facial redesign, no unwanted morphing, no duplicated limbs, no background warping, no new objects."
+DETAILED = [c[0] for c in SCENES if c[2] is None]  # ฉากที่แตกช็อตแล้ว
 L = lines(); BY = {x["id"]: x for x in L}
 SRC = lambda x: (x["reuse"] or x["id"]).split("#")[0]
 
@@ -45,7 +46,7 @@ for s in SHOTS:
     for a in s["audio"]:
         x, ix = ref(a); used += [(x["id"], i) for i in ix]; d += sum(segs(x)[i] for i in ix)
     s["dur"] = round((d + s["air"])*2)/2
-want = [(x["id"], i) for x in L if x["sc"] in ("SC01", "SC02") for i in range(len(x["seg"]))]
+want = [(x["id"], i) for x in L if x["sc"] in DETAILED for i in range(len(x["seg"]))]
 assert used == want, ("เสียงกับช็อตไม่ครบหรือไม่เรียง", set(want) ^ set(used))
 for x in L:
     if x["reuse"]:
@@ -112,7 +113,7 @@ def shot(s):
     return t + f"\nIMAGE PROMPT:\n```text\n{s['img']}, {STYLE}.\n```\nMOTION PROMPT:\n```text\n{KEEP}\n\n{s['mot']}\n\nCamera: {s['cam']}\nDuration: {s['dur']} seconds.\nSTYLE_CODE KHONUDON_SCP_2D_V1.\n```\nNEGATIVE PROMPT:\n```text\n{s['neg']}, {NEG}.\n```\n"
 isnew = lambda s: s["asset"].split()[0] in ("NEW", "NEW_ANGLE") and "กราฟิก" not in s["asset"]
 isai = lambda s: s["meth"].startswith("AI Motion")
-for sc in ("SC01", "SC02"):
+for sc in DETAILED:
     q = [s for s in SHOTS if s["id"].startswith(sc)]; nm = [c[1] for c in SCENES if c[0] == sc][0]
     o = [HEAD, f"# {sc}: {nm}: Shot-by-Shot\n\n{len(q)} ช็อต · {sum(s['dur'] for s in q):.1f} วินาที · {basis}\n\n- ภาพ AI ใหม่ {sum(map(isnew,q))} · ช็อตที่ใช้ภาพเดิม {sum(s['asset'].startswith('REUSE') for s in q)} · กราฟิกตัวอักษร {sum('กราฟิก' in s['asset'] for s in q)}\n- ช็อตที่ใช้ AI Motion {sum(map(isai,q))} · ช็อตที่ขยับในโปรแกรมตัดต่อ {len(q)-sum(map(isai,q))}\n- ถ้าเครื่องมือวิดีโอให้ความยาวตายตัว ให้สร้างยาวกว่าเป้าแล้วตัดออก ห้ามยืดภาพ\n- ช็อตที่ใช้ภาพเดิมมี IMAGE PROMPT ไว้สำรองเท่านั้น ลองใช้ภาพเดิมก่อน\n"]
     w(f"07_SHOTS/{sc}_SHOTS.md", "".join(o + [shot(s) for s in q]))
@@ -121,9 +122,9 @@ for sc in ("SC01", "SC02"):
 o = [HEAD, f"# EP01: Timeline ตัดต่อ\n\nความยาวรวม **{tc(END)}** · {basis}\n\n| ฉาก | ชื่อ | เริ่ม | จบ | ความยาว (วิ) |\n|---|---|---|---|---|\n"]
 for i, c in enumerate(SCENES):
     a, b = bounds(i); o.append(f"| {c[0]} | {c[1]} | {tc(a)} | {tc(b)} | {b-a:.1f} |\n")
-o.append("\nSC01-SC02 ลงรายช็อต ส่วน SC03-SC11 ลงรายเสียง เพราะยังไม่ได้แตกช็อต (BATCH 07-15)\n")
+o.append(f"\nลงรายช็อตแล้ว: {', '.join(DETAILED)} · ฉากที่เหลือลงรายเสียง เพราะยังไม่ได้แตกช็อต\n")
 rows = []
-for sc in ("SC01", "SC02"):
+for sc in DETAILED:
     o.append(f"\n## {sc}\n\n| เวลา | Shot | Audio | Visual | Motion | SFX | Cut ออก |\n|---|---|---|---|---|---|---|\n")
     for s in (s for s in SHOTS if s["id"].startswith(sc)):
         r = [f"{tc(s['t'])}-{tc(s['t']+s['dur'])}", s["id"][5:], "<br>".join(s["audio"]) or "-", f"{s['size']}: {s['note']}", s["move"], s["sfx"], s["cout"]]
@@ -151,6 +152,6 @@ with open(R/"09_EDIT/EP01_TIMELINE.csv", "w", newline="", encoding="utf-8-sig") 
 w("09_EDIT/EP01_DRAFT.srt", "".join(f"{i}\n{tc(a,1)} --> {tc(b,1)}\n{t}\n\n" for i, (a, b, t) in enumerate(srt, 1)))
 assert all(p[1] <= n[0]+.01 for p, n in zip(srt, srt[1:])), "ซับซ้อนกัน"
 
-print("รวม", tc(END), "| ไฟล์เสียงใหม่", len(new), "| ภาพใหม่ SC01-02", sum(map(isnew, SHOTS)), "| AI motion", sum(map(isai, SHOTS)))
+print("รวม", tc(END), "| ไฟล์เสียงใหม่", len(new), "| ภาพใหม่", DETAILED[0], "ถึง", DETAILED[-1], sum(map(isnew, SHOTS)), "| AI motion", sum(map(isai, SHOTS)))
 for i, c in enumerate(SCENES): print(c[0], tc(bounds(i)[0]), round(bounds(i)[1]-bounds(i)[0], 1))
 print({v: sum(x["v"] == v for x in new) for v in BASE})

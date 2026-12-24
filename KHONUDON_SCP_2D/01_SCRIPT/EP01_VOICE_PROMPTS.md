@@ -326,6 +326,7 @@ Speak Thai naturally. A Thai male storyteller, aged 25 to 35, telling a frighten
 TEXT TO SPEAK:
 ```text
 รถคันหนึ่งจอดอยู่ริมทาง ประตูฝั่งคนขับเปิดทิ้งไว้
+
 ไฟหน้ายังติดอยู่ แต่ไม่มีใครอยู่ในรถ
 
 แล้วข้างประตู...

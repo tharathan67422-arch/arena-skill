@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC06: เสียงใต้รถ: Shot-by-Shot
 
-12 ช็อต · 52.5 วินาที · ใช้เสียงจริง 3 ไฟล์ ที่เหลือเป็นค่าประเมิน
+12 ช็อต · 52.5 วินาที · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 6 · ช็อตที่ใช้ภาพเดิม 6 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 3 · ช็อตที่ขยับในโปรแกรมตัดต่อ 9
@@ -15,8 +15,8 @@
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:14.5-04:21.0 |
-| **TARGET DURATION** | 6.5 วินาที |
+| **TIME** | 04:21.0-04:28.0 |
+| **TARGET DURATION** | 7.0 วินาที |
 | **AUDIO ID** | SC06_N01_001#1 |
 | **SCRIPT** | พาคนเจ็บอ้อมไปอีกฝั่ง |
 | **NARRATION** | ผู้บรรยาย: มีนเลยพาคนเจ็บอ้อมมาอีกฝั่งของรถ มือขวาถือไฟฉาย แขนซ้ายประคองเขาไว้ |
@@ -65,7 +65,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The two figures limp slowly away from the camera along the side of the van with believable weight. He keeps his left foot off the ground. She glances once toward the windshield. The driver's silhouette does not move.
 
 Camera: Static.
-Duration: 6.5 seconds.
+Duration: 7.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -80,7 +80,7 @@ woman on the wrong side, right foot limping, two shoes on the man, flashlight in
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:21.0-04:26.5 |
+| **TIME** | 04:28.0-04:33.5 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC06_N01_001#2 |
 | **SCRIPT** | เสียงหยุดใต้รถ |
@@ -145,8 +145,8 @@ creature, hand, eyes, extra legs, shoe on the left foot, moving vehicle, photore
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:26.5-04:30.0 |
-| **TARGET DURATION** | 3.5 วินาที |
+| **TIME** | 04:33.5-04:37.5 |
+| **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC06_V02_001 |
 | **SCRIPT** | ใครอยู่ใต้รถคะ |
 | **NARRATION** | ไม่มี |
@@ -195,7 +195,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 Rain ripples gently. The red reflection pulses slowly. After a long stillness the elongated silhouette shifts once, very slightly. The ambulance does not move.
 
 Camera: Slow push toward the dark space, three percent.
-Duration: 3.5 seconds.
+Duration: 4.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -210,7 +210,7 @@ full creature reveal, creature face, glowing eyes, claws, creature leaving the s
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:30.0-04:33.0 |
+| **TIME** | 04:37.5-04:40.5 |
 | **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | SC06_V05_001 |
 | **SCRIPT** | เสียงตอบว่า พี่ครับ |
@@ -275,7 +275,7 @@ screaming, smile, tears, loose hair, makeup, photorealistic, 3d render, plastic 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:33.0-04:38.0 |
+| **TIME** | 04:40.5-04:45.5 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC06_V02_002 |
 | **SCRIPT** | มีนตอบ คนเจ็บหลับตา |
@@ -340,7 +340,7 @@ swapped positions, man's eyes open, both looking at the camera, flashlight in th
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:38.0-04:41.5 |
+| **TIME** | 04:45.5-04:49.0 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC06_V05_002 |
 | **SCRIPT** | อย่ามองลงมา |
@@ -405,8 +405,8 @@ eyes in the dark, face, hand, creature, pure black frame, photorealistic, 3d ren
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:41.5-04:50.0 |
-| **TARGET DURATION** | 8.5 วินาที |
+| **TIME** | 04:49.0-04:57.0 |
+| **TARGET DURATION** | 8.0 วินาที |
 | **AUDIO ID** | SC06_N01_002 |
 | **SCRIPT** | เสียงอยู่ข้างหู |
 | **NARRATION** | ผู้บรรยาย: แต่เสียงเมื่อกี้... มันฟังเหมือนอยู่ใต้รถ แล้วก็เหมือนอยู่ข้างหูเธอ... ในเวลาเดียวกัน |
@@ -455,7 +455,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 One wet strand of hair moves once as if touched by a faint breath. Her eyes shift sideways toward her ear. Her head does not turn.
 
 Camera: Slow zoom in, five percent.
-Duration: 8.5 seconds.
+Duration: 8.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -470,7 +470,7 @@ creature behind her, second face, hand on her neck, mouth near the ear, earrings
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:50.0-04:52.0 |
+| **TIME** | 04:57.0-04:59.0 |
 | **TARGET DURATION** | 2.0 วินาที |
 | **AUDIO ID** | SC06_V09_001 |
 | **SCRIPT** | พี่ชัยตะโกนให้ขึ้นรถ |
@@ -535,8 +535,8 @@ creature, hand from below, driver's side door, two drivers, door fully open, bro
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:52.0-04:54.5 |
-| **TARGET DURATION** | 2.5 วินาที |
+| **TIME** | 04:59.0-05:00.5 |
+| **TARGET DURATION** | 1.5 วินาที |
 | **AUDIO ID** | SC06_V02_003 |
 | **SCRIPT** | แต่ข้างล่างเหมือนมีคน |
 | **NARRATION** | ไม่มี |
@@ -585,7 +585,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 She looks up, speaks a short unfinished phrase with small mouth movement, and her eyes drop toward the ground. Her mouth stays slightly open when she is interrupted.
 
 Camera: Static.
-Duration: 2.5 seconds.
+Duration: 1.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -600,7 +600,7 @@ shouting, looking into the lens, creature, extra hands, photorealistic, 3d rende
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:54.5-04:58.0 |
+| **TIME** | 05:00.5-05:04.0 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC06_V09_002 |
 | **SCRIPT** | ไม่มีคนอยู่ข้างล่าง |
@@ -665,8 +665,8 @@ cartoonish scream, looking into the lens, creature, blood, photorealistic, 3d re
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 04:58.0-05:03.0 |
-| **TARGET DURATION** | 5.0 วินาที |
+| **TIME** | 05:04.0-05:09.5 |
+| **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC06_N01_003#1 |
 | **SCRIPT** | มือยื่นออกมาจากเงา |
 | **NARRATION** | ผู้บรรยาย: แล้วเธอก็เห็นมือข้างหนึ่ง ค่อย ๆ ยื่นออกมาจากเงา |
@@ -715,7 +715,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 One fingertip slides slowly out of the darkness into the light and stops. The other fingers follow one by one, unhurried. The palm settles flat on the wet ground and becomes completely still. The boot does not move.
 
 Camera: Locked frame.
-Duration: 5.0 seconds.
+Duration: 5.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -730,7 +730,7 @@ fast grabbing, claws, second hand, creature face, arm fully lit, gore, human ski
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC06: เสียงใต้รถ |
-| **TIME** | 05:03.0-05:07.0 |
+| **TIME** | 05:09.5-05:13.5 |
 | **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC06_N01_003#2 |
 | **SCRIPT** | ยาวเกินกว่าจะเป็นมือคน |

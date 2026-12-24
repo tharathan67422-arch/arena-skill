@@ -28,7 +28,8 @@ def segs(x):
     """ความยาวแต่ละท่อน: รวมช่องว่างระหว่างท่อนไว้ท้ายท่อน"""
     src = BY[SRC(x)]; e = [est(s) for s in x["seg"]]
     real = wav(src["id"])
-    if real and x["id"] in CUE and len(CUE[x["id"]]) == len(e): e = CUE[x["id"]]
+    cue = CUE.get(src["id"])
+    if real and cue: e = [cue[i] for i in ref(x["reuse"])[1]] if x["reuse"] else cue
     elif real:
         full = [est(s) for s in src["seg"]]; e = [s*real/(sum(full)+GAP*(len(full)-1)) for s in e]
     return [d + (GAP if i < len(e)-1 else x["pause"]) for i, d in enumerate(e)]

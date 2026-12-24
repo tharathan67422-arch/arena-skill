@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC08: ประกาศฉุกเฉิน: Shot-by-Shot
 
-12 ช็อต · 52.0 วินาที · ใช้เสียงจริง 3 ไฟล์ ที่เหลือเป็นค่าประเมิน
+12 ช็อต · 52.5 วินาที · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 5 · ช็อตที่ใช้ภาพเดิม 7 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 3 · ช็อตที่ขยับในโปรแกรมตัดต่อ 9
@@ -15,7 +15,7 @@
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:04.5-06:07.5 |
+| **TIME** | 06:11.5-06:14.5 |
 | **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | SC08_V08_001#1 |
 | **SCRIPT** | วิทยุดังขึ้นเอง |
@@ -80,7 +80,7 @@ readable display, brand logo, letters on the knob, smartphone, red light on the 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:07.5-06:14.0 |
+| **TIME** | 06:14.5-06:21.0 |
 | **TARGET DURATION** | 6.5 วินาที |
 | **AUDIO ID** | SC08_V08_001#2 |
 | **SCRIPT** | ห้ามตอบกลับเสียง |
@@ -145,7 +145,7 @@ figure on the stairs, radio in her right hand, both looking at camera, big smile
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:14.0-06:20.5 |
+| **TIME** | 06:21.0-06:27.5 |
 | **TARGET DURATION** | 6.5 วินาที |
 | **AUDIO ID** | SC08_V08_001#3 |
 | **SCRIPT** | จุดอพยพหมายเลขศูนย์สาม |
@@ -210,8 +210,8 @@ visible card, red object, necklace, talking, evil expression, photorealistic, 3d
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:20.5-06:24.5 |
-| **TARGET DURATION** | 4.0 วินาที |
+| **TIME** | 06:27.5-06:32.0 |
+| **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC08_V02_001 |
 | **SCRIPT** | ใครพูดคะ |
 | **NARRATION** | ไม่มี |
@@ -260,7 +260,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 She presses the button and speaks quickly with natural mouth movement. She releases the button and waits. Her hopeful expression slowly freezes.
 
 Camera: Very light handheld movement.
-Duration: 4.0 seconds.
+Duration: 4.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -275,8 +275,8 @@ radio in her right hand, phone, shouting, crying, looking at the camera, figure 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:24.5-06:29.0 |
-| **TARGET DURATION** | 4.5 วินาที |
+| **TIME** | 06:32.0-06:36.0 |
+| **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC08_N01_001#1 |
 | **SCRIPT** | มึงได้ยินใช่ไหม |
 | **NARRATION** | ผู้บรรยาย: มึงได้ยินใช่ไหม เขาเพิ่งบอกไปเองว่าห้ามตอบ |
@@ -325,7 +325,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 Nobody moves at first. The man slowly turns his head to look at her. Her eyes shift to him and stop.
 
 Camera: Locked frame.
-Duration: 4.5 seconds.
+Duration: 4.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -340,7 +340,7 @@ angry face, talking, figure on the stairs, sudden movement, photorealistic, 3d r
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:29.0-06:36.0 |
+| **TIME** | 06:36.0-06:43.0 |
 | **TARGET DURATION** | 7.0 วินาที |
 | **AUDIO ID** | SC08_N01_001#2 |
 | **SCRIPT** | เสียงหายใจจากวิทยุ |
@@ -405,7 +405,7 @@ eye inside the speaker, fingers, blood, readable text, photorealistic, 3d render
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:36.0-06:37.5 |
+| **TIME** | 06:43.0-06:44.5 |
 | **TARGET DURATION** | 1.5 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | ประตูที่ว่างอยู่ |
@@ -470,8 +470,8 @@ figure in the doorway, hand on the door frame, eyes, shadow of a creature, photo
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:37.5-06:40.5 |
-| **TARGET DURATION** | 3.0 วินาที |
+| **TIME** | 06:44.5-06:48.0 |
+| **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC08_V05_001 |
 | **SCRIPT** | เขาพูดตามก่อนเสียงจบ |
 | **NARRATION** | ไม่มี |
@@ -520,7 +520,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 Focus shifts from the radio to the man's face. His lips silently form a short sentence and close. Only his mouth and eyes move, very slightly.
 
 Camera: Locked frame with one slow rack focus.
-Duration: 3.0 seconds.
+Duration: 3.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -535,7 +535,7 @@ possessed eyes, evil grin, open screaming mouth, black tears, creature, radio in
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:40.5-06:44.0 |
+| **TIME** | 06:48.0-06:51.5 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC08_V02_002 |
 | **SCRIPT** | ปิดวิทยุเดี๋ยวนี้ |
@@ -600,8 +600,8 @@ screaming, throwing the radio, crying, looking at the camera, photorealistic, 3d
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:44.0-06:49.0 |
-| **TARGET DURATION** | 5.0 วินาที |
+| **TIME** | 06:51.5-06:57.0 |
+| **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC08_N01_002#1 |
 | **SCRIPT** | ยังไม่ทันแตะปุ่ม |
 | **NARRATION** | ผู้บรรยาย: คนเจ็บเอื้อมมือไป แต่ยังไม่ทันแตะปุ่ม วิทยุก็ดับเอง |
@@ -650,7 +650,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The man's hand reaches in from the right and stops just before touching the knob. The green light goes out by itself. Both hands stay frozen.
 
 Camera: Locked frame.
-Duration: 5.0 seconds.
+Duration: 5.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -665,8 +665,8 @@ fingers touching the radio, extra fingers, fused hands, letters on the knob, spa
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:49.0-06:54.5 |
-| **TARGET DURATION** | 5.5 วินาที |
+| **TIME** | 06:57.0-07:02.0 |
+| **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC08_N01_002#2 |
 | **SCRIPT** | บิดสวิตช์ปิดอีกรอบ |
 | **NARRATION** | ผู้บรรยาย: มีนบิดสวิตช์ไปที่ปิดซ้ำอีกรอบ เพื่อความแน่ใจ |
@@ -715,7 +715,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The thumb turns the knob until it stops, then presses it once more against the stop. The status light stays dark.
 
 Camera: Locked frame.
-Duration: 5.5 seconds.
+Duration: 5.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -730,7 +730,7 @@ green light on, readable letters, two hands, broken knob, photorealistic, 3d ren
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:54.5-06:56.5 |
+| **TIME** | 07:02.0-07:04.0 |
 | **TARGET DURATION** | 2.0 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | เงียบ แล้วมีเสียงจากอีกทาง |

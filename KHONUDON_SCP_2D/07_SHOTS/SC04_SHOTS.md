@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC04: ผู้บาดเจ็บ: Shot-by-Shot
 
-9 ช็อต · 40.5 วินาที · ใช้เสียงจริง 3 ไฟล์ ที่เหลือเป็นค่าประเมิน
+9 ช็อต · 42.0 วินาที · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 6 · ช็อตที่ใช้ภาพเดิม 3 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 2 · ช็อตที่ขยับในโปรแกรมตัดต่อ 7
@@ -15,8 +15,8 @@
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 02:50.0-02:56.5 |
-| **TARGET DURATION** | 6.5 วินาที |
+| **TIME** | 02:52.5-03:01.5 |
+| **TARGET DURATION** | 9.0 วินาที |
 | **AUDIO ID** | SC04_N01_001#1 |
 | **SCRIPT** | แสงไฟฉายเจอคนเจ็บ |
 | **NARRATION** | ผู้บรรยาย: หลังรถคันนั้น มีผู้ชายคนหนึ่งนั่งพิงกำแพงอยู่ เสื้อเปียกทั้งตัว แต่ยังหายใจ |
@@ -65,7 +65,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The flashlight beam slides past the pole, touches his bare left foot first, then rises to his face. She lowers the beam slightly and stops. He breathes shallowly and does not look at the light.
 
 Camera: Slow reveal following the flashlight beam.
-Duration: 6.5 seconds.
+Duration: 9.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -80,8 +80,8 @@ open wound, blood, man looking at the camera, both shoes on, right foot bare, cr
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 02:56.5-03:03.0 |
-| **TARGET DURATION** | 6.5 วินาที |
+| **TIME** | 03:01.5-03:08.5 |
+| **TARGET DURATION** | 7.0 วินาที |
 | **AUDIO ID** | SC04_N01_001#2 |
 | **SCRIPT** | เขาไม่ได้มองมีน |
 | **NARRATION** | ผู้บรรยาย: สายตาเขาไม่ได้มองมีนเลย เขามองไปที่พื้น... ใต้รถพยาบาล |
@@ -130,7 +130,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 His eyes stay fixed and do not blink. Red light passes over his face once. His lips move almost imperceptibly without sound. Shallow breathing.
 
 Camera: Slow push-in, five percent.
-Duration: 6.5 seconds.
+Duration: 7.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -145,8 +145,8 @@ looking at the camera, crying, screaming, creature reflection in the eyes, glass
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:03.0-03:09.0 |
-| **TARGET DURATION** | 6.0 วินาที |
+| **TIME** | 03:08.5-03:15.0 |
+| **TARGET DURATION** | 6.5 วินาที |
 | **AUDIO ID** | SC04_V02_001 |
 | **SCRIPT** | มีนคุกเข่าดูอาการ |
 | **NARRATION** | ไม่มี |
@@ -195,7 +195,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 She settles on her knee, holds his wrist and speaks calmly with small natural mouth movement. He keeps staring past her shoulder. The dark area under the ambulance stays completely still.
 
 Camera: Static.
-Duration: 6.0 seconds.
+Duration: 6.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -210,7 +210,7 @@ something moving under the ambulance, hand under the vehicle, swapped positions,
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:09.0-03:13.0 |
+| **TIME** | 03:15.0-03:19.0 |
 | **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC04_V07_001 |
 | **SCRIPT** | อย่าเอารถมาจอดตรงนี้ |
@@ -275,7 +275,7 @@ shouting, angry face, left hand gripping, extra fingers, fully lit face, photore
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:13.0-03:17.0 |
+| **TIME** | 03:19.0-03:23.0 |
 | **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC04_V07_002 |
 | **SCRIPT** | มันตามเสียงเครื่องยนต์มา |
@@ -340,8 +340,8 @@ open mouth, creature behind her, headlights off, radio on the right chest, photo
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:17.0-03:21.5 |
-| **TARGET DURATION** | 4.5 วินาที |
+| **TIME** | 03:23.0-03:27.0 |
+| **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC04_N01_002 |
 | **SCRIPT** | รถพยาบาลที่ยังติดเครื่อง |
 | **NARRATION** | ผู้บรรยาย: มีนหันกลับไปมองรถพยาบาล เครื่องยังติดอยู่ |
@@ -390,7 +390,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The van vibrates almost imperceptibly from its engine. Thin exhaust drifts. The driver's silhouette taps the wheel. Red reflections pulse on the wet ground. The darkness beneath the bumper does not change.
 
 Camera: Slow push-in and slightly downward, four percent.
-Duration: 4.5 seconds.
+Duration: 4.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -405,7 +405,7 @@ creature, hand, eyes under the vehicle, logo, readable plate, driver on the righ
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:21.5-03:24.0 |
+| **TIME** | 03:27.0-03:29.5 |
 | **TARGET DURATION** | 2.5 วินาที |
 | **AUDIO ID** | SC04_V02_002 |
 | **SCRIPT** | มีนตะโกนให้ดับเครื่อง |
@@ -470,8 +470,8 @@ woman facing right, moving vehicles, flashlight in the left hand, creature, phot
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:24.0-03:27.0 |
-| **TARGET DURATION** | 3.0 วินาที |
+| **TIME** | 03:29.5-03:31.5 |
+| **TARGET DURATION** | 2.0 วินาที |
 | **AUDIO ID** | SC04_N01_003#1 |
 | **SCRIPT** | มือพี่ชัยกับกุญแจ |
 | **NARRATION** | ผู้บรรยาย: แต่พี่ชัยยังไม่ทันแตะกุญแจ... |
@@ -520,7 +520,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The hand reaches in from the right and stops just before touching the key. The hanging keys tremble with the engine, then become completely still. The key never turns.
 
 Camera: Locked frame.
-Duration: 3.0 seconds.
+Duration: 2.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -535,8 +535,8 @@ fingers touching the key, key turning, left hand, extra fingers, brand logo, pho
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC04: ผู้บาดเจ็บ |
-| **TIME** | 03:27.0-03:30.5 |
-| **TARGET DURATION** | 3.5 วินาที |
+| **TIME** | 03:31.5-03:34.5 |
+| **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | SC04_N01_003#2 |
 | **SCRIPT** | เครื่องยนต์ดับเอง |
 | **NARRATION** | ผู้บรรยาย: เครื่องยนต์ก็ดับเอง |
@@ -585,7 +585,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The van shudders once and becomes still. The headlights fade out. The last exhaust thins away. The red beacon pulses one more time. Nothing under the vehicle moves.
 
 Camera: Locked frame.
-Duration: 3.5 seconds.
+Duration: 3.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:

@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # EP01: บทเสียงสำหรับ Google AI Studio
 
-ต้องอัด **76 ไฟล์** · ใช้ซ้ำ 4 จุด · ใช้เสียงจริง 3 ไฟล์ ที่เหลือเป็นค่าประเมิน
+ต้องอัด **76 ไฟล์** · ใช้ซ้ำ 4 จุด · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 1. ใช้โหมดพูดคนเดียว เลือกเสียงหนึ่งเสียงต่อหนึ่ง VOICE ID แล้วจดชื่อเสียงไว้ในตารางข้างล่าง ใช้เสียงเดิมทั้งตอน
 2. วาง **STYLE** ในช่องกำกับเสียง และวาง **TEXT TO SPEAK** ในช่องบท ไม่ต้องวางรหัสไฟล์
@@ -42,7 +42,7 @@ TEXT TO SPEAK:
 รถทุกคันหยุด
 โทรศัพท์ไม่มีสัญญาณ
 ```
-TARGET DURATION: ประมาณ 11.3 วินาที · PAUSE AFTER: 0.6 วินาที
+TARGET DURATION: ประมาณ 10.6 วินาที · PAUSE AFTER: 0.6 วินาที
 FILE NAME: `EP01_SC01_N01_001.wav`
 
 ## SC01_N01_002
@@ -63,7 +63,7 @@ TEXT TO SPEAK:
 แต่ไม่มีใครบอกมึงเลยว่า...
 พวกเขากำลังหนีอะไร
 ```
-TARGET DURATION: ประมาณ 10.2 วินาที · PAUSE AFTER: 1.0 วินาที
+TARGET DURATION: ประมาณ 10.1 วินาที · PAUSE AFTER: 1.0 วินาที
 FILE NAME: `EP01_SC01_N01_002.wav`
 
 ## SC01_V02_001
@@ -78,7 +78,7 @@ TEXT TO SPEAK:
 ```text
 ใครอยู่ใต้รถคะ?
 ```
-TARGET DURATION: ประมาณ 1.1 วินาที · PAUSE AFTER: 1.5 วินาที
+TARGET DURATION: ประมาณ 1.4 วินาที · PAUSE AFTER: 1.5 วินาที
 FILE NAME: `EP01_SC01_V02_001.wav`
 
 ## SC01_V05_001
@@ -111,7 +111,7 @@ TEXT TO SPEAK:
 และนั่นคือคืนแรก...
 ที่กรุงเทพฯ หยุดหายใจ
 ```
-TARGET DURATION: ประมาณ 3.6 วินาที · PAUSE AFTER: 1.0 วินาที
+TARGET DURATION: ประมาณ 3.5 วินาที · PAUSE AFTER: 1.0 วินาที
 FILE NAME: `EP01_SC01_N01_003.wav`
 
 ---
@@ -136,7 +136,7 @@ TEXT TO SPEAK:
 คืนนั้นเธอเข้าเวรตามปกติ
 ฝนกำลังจะตก รถก็ติดเหมือนทุกวัน
 ```
-TARGET DURATION: ประมาณ 11.2 วินาที · PAUSE AFTER: 0.5 วินาที
+TARGET DURATION: ประมาณ 12.4 วินาที · PAUSE AFTER: 0.5 วินาที
 FILE NAME: `EP01_SC02_N01_001.wav`
 
 ## SC02_V09_001
@@ -167,7 +167,7 @@ TEXT TO SPEAK:
 ```text
 พี่ชัยพูดแบบนี้ทุกคืนเลยค่ะ
 ```
-TARGET DURATION: ประมาณ 2.1 วินาที · PAUSE AFTER: 0.6 วินาที
+TARGET DURATION: ประมาณ 1.8 วินาที · PAUSE AFTER: 0.6 วินาที
 FILE NAME: `EP01_SC02_V02_001.wav`
 
 ## SC02_N01_002
@@ -182,7 +182,7 @@ TEXT TO SPEAK:
 ```text
 แล้ววิทยุก็ดังขึ้น
 ```
-TARGET DURATION: ประมาณ 1.4 วินาที · PAUSE AFTER: 0.4 วินาที
+TARGET DURATION: ประมาณ 1.3 วินาที · PAUSE AFTER: 0.4 วินาที
 FILE NAME: `EP01_SC02_N01_002.wav`
 
 ## SC02_V06_001
@@ -200,7 +200,7 @@ TEXT TO SPEAK:
 
 ย้ำ... หนึ่งราย
 ```
-TARGET DURATION: ประมาณ 8.2 วินาที · PAUSE AFTER: 0.4 วินาที
+TARGET DURATION: ประมาณ 8.9 วินาที · PAUSE AFTER: 0.4 วินาที
 FILE NAME: `EP01_SC02_V06_001.wav`
 
 ## SC02_V02_002
@@ -216,7 +216,7 @@ TEXT TO SPEAK:
 รับทราบค่ะ กำลังเข้าพื้นที่
 ขอรายละเอียดอาการเพิ่มเติมได้ไหมคะ?
 ```
-TARGET DURATION: ประมาณ 4.9 วินาที · PAUSE AFTER: 1.0 วินาที
+TARGET DURATION: ประมาณ 4.6 วินาที · PAUSE AFTER: 1.0 วินาที
 FILE NAME: `EP01_SC02_V02_002.wav`
 
 ## SC02_V06_002
@@ -234,7 +234,7 @@ TEXT TO SPEAK:
 
 ขอให้ระวังขณะเข้าพื้นที่
 ```
-TARGET DURATION: ประมาณ 6.2 วินาที · PAUSE AFTER: 0.8 วินาที
+TARGET DURATION: ประมาณ 6.1 วินาที · PAUSE AFTER: 0.8 วินาที
 FILE NAME: `EP01_SC02_V06_002.wav`
 
 ## SC02_N01_003
@@ -254,7 +254,7 @@ TEXT TO SPEAK:
 เหมือนคนแจ้งไม่อยากพูดถึง
 สิ่งที่ตัวเองเห็น
 ```
-TARGET DURATION: ประมาณ 9.7 วินาที · PAUSE AFTER: 1.0 วินาที
+TARGET DURATION: ประมาณ 11.5 วินาที · PAUSE AFTER: 1.0 วินาที
 FILE NAME: `EP01_SC02_N01_003.wav`
 
 ---
@@ -296,7 +296,7 @@ TEXT TO SPEAK:
 ตรงนี้แน่เหรอคะพี่ชัย?
 ทำไมไม่มีใครอยู่เลย
 ```
-TARGET DURATION: ประมาณ 3.4 วินาที · PAUSE AFTER: 0.4 วินาที
+TARGET DURATION: ประมาณ 3.3 วินาที · PAUSE AFTER: 0.4 วินาที
 FILE NAME: `EP01_SC03_V02_001.wav`
 
 ## SC03_V09_001
@@ -332,7 +332,7 @@ TEXT TO SPEAK:
 แล้วข้างประตู...
 เธอเห็นรองเท้าหนึ่งข้าง
 ```
-TARGET DURATION: ประมาณ 10.6 วินาที · PAUSE AFTER: 0.8 วินาที
+TARGET DURATION: ประมาณ 10.4 วินาที · PAUSE AFTER: 0.8 วินาที
 FILE NAME: `EP01_SC03_N01_002.wav`
 
 ## SC03_V02_002
@@ -348,7 +348,7 @@ TEXT TO SPEAK:
 สวัสดีค่ะ หน่วยกู้ชีพค่ะ!
 มีใครได้ยินไหมคะ?
 ```
-TARGET DURATION: ประมาณ 3.3 วินาที · PAUSE AFTER: 1.5 วินาที
+TARGET DURATION: ประมาณ 3.5 วินาที · PAUSE AFTER: 1.5 วินาที
 FILE NAME: `EP01_SC03_V02_002.wav`
 
 ---
@@ -372,7 +372,7 @@ TEXT TO SPEAK:
 เขามองไปที่พื้น...
 ใต้รถพยาบาล
 ```
-TARGET DURATION: ประมาณ 11.0 วินาที · PAUSE AFTER: 0.8 วินาที
+TARGET DURATION: ประมาณ 13.8 วินาที · PAUSE AFTER: 0.8 วินาที
 FILE NAME: `EP01_SC04_N01_001.wav`
 
 ## SC04_V02_001
@@ -388,7 +388,7 @@ TEXT TO SPEAK:
 คุณคะ ได้ยินไหมคะ?
 ฉันเป็นเจ้าหน้าที่กู้ชีพ เจ็บตรงไหนหรือเปล่า?
 ```
-TARGET DURATION: ประมาณ 4.8 วินาที · PAUSE AFTER: 0.8 วินาที
+TARGET DURATION: ประมาณ 5.0 วินาที · PAUSE AFTER: 0.8 วินาที
 FILE NAME: `EP01_SC04_V02_001.wav`
 
 ## SC04_V07_001
@@ -404,7 +404,7 @@ TEXT TO SPEAK:
 อย่า...
 อย่าเอารถมาจอดตรงนี้
 ```
-TARGET DURATION: ประมาณ 2.6 วินาที · PAUSE AFTER: 1.0 วินาที
+TARGET DURATION: ประมาณ 2.5 วินาที · PAUSE AFTER: 1.0 วินาที
 FILE NAME: `EP01_SC04_V07_001.wav`
 
 ## SC04_V07_002
@@ -435,7 +435,7 @@ TEXT TO SPEAK:
 มีนหันกลับไปมองรถพยาบาล
 เครื่องยังติดอยู่
 ```
-TARGET DURATION: ประมาณ 3.4 วินาที · PAUSE AFTER: 0.4 วินาที
+TARGET DURATION: ประมาณ 3.2 วินาที · PAUSE AFTER: 0.4 วินาที
 FILE NAME: `EP01_SC04_N01_002.wav`
 
 ## SC04_V02_002
@@ -467,7 +467,7 @@ TEXT TO SPEAK:
 
 เครื่องยนต์ก็ดับเอง
 ```
-TARGET DURATION: ประมาณ 4.3 วินาที · PAUSE AFTER: 1.5 วินาที
+TARGET DURATION: ประมาณ 3.0 วินาที · PAUSE AFTER: 1.5 วินาที
 FILE NAME: `EP01_SC04_N01_003.wav`
 
 ---
@@ -489,7 +489,7 @@ TEXT TO SPEAK:
 จากปลายถนน...
 เข้ามาหาพวกเขา
 ```
-TARGET DURATION: ประมาณ 4.9 วินาที · PAUSE AFTER: 0.5 วินาที
+TARGET DURATION: ประมาณ 5.8 วินาที · PAUSE AFTER: 0.5 วินาที
 FILE NAME: `EP01_SC05_N01_001.wav`
 
 ## SC05_V02_001
@@ -504,7 +504,7 @@ TEXT TO SPEAK:
 ```text
 พี่ชัย! ยังอยู่ไหมคะ?
 ```
-TARGET DURATION: ประมาณ 1.4 วินาที · PAUSE AFTER: 0.4 วินาที
+TARGET DURATION: ประมาณ 2.1 วินาที · PAUSE AFTER: 0.4 วินาที
 FILE NAME: `EP01_SC05_V02_001.wav`
 
 ## SC05_V09_001
@@ -536,7 +536,7 @@ TEXT TO SPEAK:
 แล้วมันไม่ใช่แค่ถนนเส้นนี้นะ
 ไกลออกไป ตึกทั้งแถบ... ก็หายไปในความมืดเหมือนกัน
 ```
-TARGET DURATION: ประมาณ 6.3 วินาที · PAUSE AFTER: 1.0 วินาที
+TARGET DURATION: ประมาณ 6.6 วินาที · PAUSE AFTER: 1.0 วินาที
 FILE NAME: `EP01_SC05_N01_002.wav`
 
 ## SC05_N01_003
@@ -555,7 +555,7 @@ TEXT TO SPEAK:
 มันไม่ได้วิ่ง...
 แต่มันกำลังเข้ามาใกล้
 ```
-TARGET DURATION: ประมาณ 9.9 วินาที · PAUSE AFTER: 1.2 วินาที
+TARGET DURATION: ประมาณ 10.8 วินาที · PAUSE AFTER: 1.2 วินาที
 FILE NAME: `EP01_SC05_N01_003.wav`
 
 ## SC05_V02_002
@@ -570,7 +570,7 @@ TEXT TO SPEAK:
 ```text
 เมื่อกี้... เสียงอะไรคะ?
 ```
-TARGET DURATION: ประมาณ 2.0 วินาที · PAUSE AFTER: 0.8 วินาที
+TARGET DURATION: ประมาณ 2.1 วินาที · PAUSE AFTER: 0.8 วินาที
 FILE NAME: `EP01_SC05_V02_002.wav`
 
 ## SC05_V09_002
@@ -609,7 +609,7 @@ TEXT TO SPEAK:
 แล้วเสียงนั้น...
 ก็มาหยุดอยู่ใต้รถพอดี
 ```
-TARGET DURATION: ประมาณ 9.0 วินาที · PAUSE AFTER: 1.2 วินาที
+TARGET DURATION: ประมาณ 9.6 วินาที · PAUSE AFTER: 1.2 วินาที
 FILE NAME: `EP01_SC06_N01_001.wav`
 
 ## SC06_V02_001
@@ -660,7 +660,7 @@ TEXT TO SPEAK:
 มันฟังเหมือนอยู่ใต้รถ
 แล้วก็เหมือนอยู่ข้างหูเธอ... ในเวลาเดียวกัน
 ```
-TARGET DURATION: ประมาณ 7.4 วินาที · PAUSE AFTER: 0.8 วินาที
+TARGET DURATION: ประมาณ 7.0 วินาที · PAUSE AFTER: 0.8 วินาที
 FILE NAME: `EP01_SC06_N01_002.wav`
 
 ## SC06_V09_001
@@ -690,7 +690,7 @@ TEXT TO SPEAK:
 ```text
 แต่ข้างล่างเหมือนมีคน...
 ```
-TARGET DURATION: ประมาณ 2.1 วินาที · PAUSE AFTER: 0.1 วินาที
+TARGET DURATION: ประมาณ 1.3 วินาที · PAUSE AFTER: 0.1 วินาที
 FILE NAME: `EP01_SC06_V02_003.wav`
 
 ## SC06_V09_002
@@ -743,7 +743,7 @@ TEXT TO SPEAK:
 ทางนี้ค่ะ! จับมือฉันไว้
 อย่าปล่อยนะ!
 ```
-TARGET DURATION: ประมาณ 2.8 วินาที · PAUSE AFTER: 0.3 วินาที
+TARGET DURATION: ประมาณ 3.0 วินาที · PAUSE AFTER: 0.3 วินาที
 FILE NAME: `EP01_SC07_V02_001.wav`
 
 ## SC07_V02_002
@@ -758,7 +758,7 @@ TEXT TO SPEAK:
 ```text
 พี่ชัย! ตามมาค่ะ!
 ```
-TARGET DURATION: ประมาณ 1.1 วินาที · PAUSE AFTER: 1.4 วินาที
+TARGET DURATION: ประมาณ 1.4 วินาที · PAUSE AFTER: 1.4 วินาที
 FILE NAME: `EP01_SC07_V02_002.wav`
 
 ## SC07_N01_001
@@ -776,7 +776,7 @@ TEXT TO SPEAK:
 ประตูฝั่งคนขับเปิดอยู่...
 แต่พี่ชัยไม่ได้อยู่ตรงนั้นแล้ว
 ```
-TARGET DURATION: ประมาณ 6.1 วินาที · PAUSE AFTER: 1.5 วินาที
+TARGET DURATION: ประมาณ 4.7 วินาที · PAUSE AFTER: 1.5 วินาที
 FILE NAME: `EP01_SC07_N01_001.wav`
 
 ## SC07_N01_002
@@ -792,7 +792,7 @@ TEXT TO SPEAK:
 ข้างในตึกมืดสนิท แต่ยังดีกว่าอยู่กลางถนน
 อย่างน้อย... เธอก็คิดแบบนั้น
 ```
-TARGET DURATION: ประมาณ 5.6 วินาที · PAUSE AFTER: 0.8 วินาที
+TARGET DURATION: ประมาณ 6.1 วินาที · PAUSE AFTER: 0.8 วินาที
 FILE NAME: `EP01_SC07_N01_002.wav`
 
 ## SC07_V02_003
@@ -808,7 +808,7 @@ TEXT TO SPEAK:
 นั่งตรงนี้ก่อนค่ะ ฉันจะดูแผลให้
 หายใจเข้าลึก ๆ นะคะ
 ```
-TARGET DURATION: ประมาณ 3.9 วินาที · PAUSE AFTER: 0.8 วินาที
+TARGET DURATION: ประมาณ 4.6 วินาที · PAUSE AFTER: 0.8 วินาที
 FILE NAME: `EP01_SC07_V02_003.wav`
 
 ## SC07_N01_003
@@ -827,7 +827,7 @@ TEXT TO SPEAK:
 แต่รอยนิ้ว...
 มันยาวพันรอบขาได้เกือบสองรอบ
 ```
-TARGET DURATION: ประมาณ 7.5 วินาที · PAUSE AFTER: 1.0 วินาที
+TARGET DURATION: ประมาณ 8.4 วินาที · PAUSE AFTER: 1.0 วินาที
 FILE NAME: `EP01_SC07_N01_003.wav`
 
 ## SC07_V07_001
@@ -843,7 +843,7 @@ TEXT TO SPEAK:
 คุณไม่ควรเปิดไฟค้างไว้
 มันจะรู้ว่าเราอยู่ตรงไหน
 ```
-TARGET DURATION: ประมาณ 3.8 วินาที · PAUSE AFTER: 1.0 วินาที
+TARGET DURATION: ประมาณ 3.7 วินาที · PAUSE AFTER: 1.0 วินาที
 FILE NAME: `EP01_SC07_V07_001.wav`
 
 ## SC07_N01_004
@@ -903,7 +903,7 @@ TEXT TO SPEAK:
 ใครพูดคะ?
 จุดอพยพอยู่ที่ไหน?
 ```
-TARGET DURATION: ประมาณ 2.2 วินาที · PAUSE AFTER: 1.5 วินาที
+TARGET DURATION: ประมาณ 2.5 วินาที · PAUSE AFTER: 1.5 วินาที
 FILE NAME: `EP01_SC08_V02_001.wav`
 
 ## SC08_N01_001
@@ -963,7 +963,7 @@ TEXT TO SPEAK:
 มีนบิดสวิตช์ไปที่ปิดซ้ำอีกรอบ
 เพื่อความแน่ใจ
 ```
-TARGET DURATION: ประมาณ 8.0 วินาที · PAUSE AFTER: 1.5 วินาที
+TARGET DURATION: ประมาณ 8.1 วินาที · PAUSE AFTER: 1.5 วินาที
 FILE NAME: `EP01_SC08_N01_002.wav`
 
 ---
@@ -989,7 +989,7 @@ TEXT TO SPEAK:
 แล้วมันก็หยุด
 เหมือนกำลังฟัง ว่าพวกเธออยู่ตรงไหน
 ```
-TARGET DURATION: ประมาณ 9.4 วินาที · PAUSE AFTER: 1.5 วินาที
+TARGET DURATION: ประมาณ 11.1 วินาที · PAUSE AFTER: 1.5 วินาที
 FILE NAME: `EP01_SC09_N01_001.wav`
 
 ## SC09_V02_001
@@ -1051,7 +1051,7 @@ TEXT TO SPEAK:
 เพราะเมื่อกี้...
 มันยืนอยู่ข้างหลังคุณ
 ```
-TARGET DURATION: ประมาณ 3.4 วินาที · PAUSE AFTER: 1.8 วินาที
+TARGET DURATION: ประมาณ 2.6 วินาที · PAUSE AFTER: 1.8 วินาที
 FILE NAME: `EP01_SC09_V07_002.wav`
 
 ## SC09_N01_002
@@ -1072,7 +1072,7 @@ TEXT TO SPEAK:
 เงาที่สูงขึ้นเรื่อย ๆ บนกำแพง
 ทั้งที่สิ่งนั้น... ยังยืนอยู่ที่เดิม
 ```
-TARGET DURATION: ประมาณ 11.6 วินาที · PAUSE AFTER: 1.5 วินาที
+TARGET DURATION: ประมาณ 12.0 วินาที · PAUSE AFTER: 1.5 วินาที
 FILE NAME: `EP01_SC09_N01_002.wav`
 
 ## SC09_V09_001
@@ -1107,7 +1107,7 @@ TEXT TO SPEAK:
 มีนเอามือปิดปากตัวเองไว้แน่น
 ครั้งนี้... เธอไม่ตอบ
 ```
-TARGET DURATION: ประมาณ 7.6 วินาที · PAUSE AFTER: 2.0 วินาที
+TARGET DURATION: ประมาณ 7.2 วินาที · PAUSE AFTER: 2.0 วินาที
 FILE NAME: `EP01_SC09_N01_003.wav`
 
 ## SC09_N01_004
@@ -1126,7 +1126,7 @@ TEXT TO SPEAK:
 เงานั้นหันตามเสียง
 แล้วค่อย ๆ ถอยออกไป
 ```
-TARGET DURATION: ประมาณ 7.7 วินาที · PAUSE AFTER: 1.2 วินาที
+TARGET DURATION: ประมาณ 6.8 วินาที · PAUSE AFTER: 1.2 วินาที
 FILE NAME: `EP01_SC09_N01_004.wav`
 
 ---
@@ -1147,7 +1147,7 @@ TEXT TO SPEAK:
 
 มีนเก็บไฟฉายขึ้นมา เลนส์ร้าว แต่ยังพอมีแสง
 ```
-TARGET DURATION: ประมาณ 6.5 วินาที · PAUSE AFTER: 0.6 วินาที
+TARGET DURATION: ประมาณ 7.9 วินาที · PAUSE AFTER: 0.6 วินาที
 FILE NAME: `EP01_SC10_N01_001.wav`
 
 ## SC10_N01_002
@@ -1163,7 +1163,7 @@ TEXT TO SPEAK:
 แล้ววิทยุก็ดังขึ้นอีก...
 ทั้งที่สวิตช์ยังอยู่ที่ปิด
 ```
-TARGET DURATION: ประมาณ 4.4 วินาที · PAUSE AFTER: 0.6 วินาที
+TARGET DURATION: ประมาณ 4.2 วินาที · PAUSE AFTER: 0.6 วินาที
 FILE NAME: `EP01_SC10_N01_002.wav`
 
 ## SC10_V08_001
@@ -1211,7 +1211,7 @@ TEXT TO SPEAK:
 ```text
 ผมรู้จักที่นั่น
 ```
-TARGET DURATION: ประมาณ 1.2 วินาที · PAUSE AFTER: 0.6 วินาที
+TARGET DURATION: ประมาณ 1.1 วินาที · PAUSE AFTER: 0.6 วินาที
 FILE NAME: `EP01_SC10_V07_001.wav`
 
 ## SC10_V02_002
@@ -1227,7 +1227,7 @@ TEXT TO SPEAK:
 คุณรู้ได้ยังไง?
 คุณยังไม่บอกฉันเลย ว่าคุณเป็นใคร
 ```
-TARGET DURATION: ประมาณ 3.8 วินาที · PAUSE AFTER: 0.8 วินาที
+TARGET DURATION: ประมาณ 3.3 วินาที · PAUSE AFTER: 0.8 วินาที
 FILE NAME: `EP01_SC10_V02_002.wav`
 
 ## SC10_V07_002
@@ -1243,7 +1243,7 @@ TEXT TO SPEAK:
 ถ้าเราออกไปจากตึกนี้ได้...
 ผมจะบอกทุกอย่าง
 ```
-TARGET DURATION: ประมาณ 3.7 วินาที · PAUSE AFTER: 0.6 วินาที
+TARGET DURATION: ประมาณ 3.1 วินาที · PAUSE AFTER: 0.6 วินาที
 FILE NAME: `EP01_SC10_V07_002.wav`
 
 ## SC10_N01_003
@@ -1261,7 +1261,7 @@ TEXT TO SPEAK:
 บัตรสีแดง...
 มีหมายเลขศูนย์สามอยู่ตรงกลาง
 ```
-TARGET DURATION: ประมาณ 7.6 วินาที · PAUSE AFTER: 0.8 วินาที
+TARGET DURATION: ประมาณ 7.2 วินาที · PAUSE AFTER: 0.8 วินาที
 FILE NAME: `EP01_SC10_N01_003.wav`
 
 ## SC10_V02_003
@@ -1277,7 +1277,7 @@ TEXT TO SPEAK:
 บัตรนี่...
 ของคุณใช่ไหมคะ?
 ```
-TARGET DURATION: ประมาณ 2.4 วินาที · PAUSE AFTER: 1.0 วินาที
+TARGET DURATION: ประมาณ 2.0 วินาที · PAUSE AFTER: 1.0 วินาที
 FILE NAME: `EP01_SC10_V02_003.wav`
 
 ## SC10_V07_003
@@ -1295,7 +1295,7 @@ TEXT TO SPEAK:
 มันเป็นของคนที่ผมทิ้งไว้...
 ข้างล่าง
 ```
-TARGET DURATION: ประมาณ 4.0 วินาที · PAUSE AFTER: 1.2 วินาที
+TARGET DURATION: ประมาณ 4.4 วินาที · PAUSE AFTER: 1.2 วินาที
 FILE NAME: `EP01_SC10_V07_003.wav`
 
 ---
@@ -1323,7 +1323,7 @@ TEXT TO SPEAK:
 เพิ่งหนีออกมาจากสถานที่
 ที่ไม่ควรมีอยู่ใต้ประเทศไทย
 ```
-TARGET DURATION: ประมาณ 16.6 วินาที · PAUSE AFTER: 1.0 วินาที
+TARGET DURATION: ประมาณ 16.8 วินาที · PAUSE AFTER: 1.0 วินาที
 FILE NAME: `EP01_SC11_N01_001.wav`
 
 ## SC11_N01_002
@@ -1344,7 +1344,7 @@ TEXT TO SPEAK:
 
 จุดอพยพศูนย์สาม... ปิดไปแล้ว
 ```
-TARGET DURATION: ประมาณ 11.3 วินาที · PAUSE AFTER: 0.6 วินาที
+TARGET DURATION: ประมาณ 9.8 วินาที · PAUSE AFTER: 0.6 วินาที
 FILE NAME: `EP01_SC11_N01_002.wav`
 
 ## SC11_V02_001
@@ -1377,7 +1377,7 @@ TEXT TO SPEAK:
 สามทุ่มสี่สิบเจ็ด
 หนึ่งชั่วโมงเต็ม... ก่อนที่ไฟจะดับ
 ```
-TARGET DURATION: ประมาณ 7.1 วินาที · PAUSE AFTER: 1.5 วินาที
+TARGET DURATION: ประมาณ 7.3 วินาที · PAUSE AFTER: 1.5 วินาที
 FILE NAME: `EP01_SC11_N01_003.wav`
 
 ## SC11_N01_004
@@ -1393,5 +1393,5 @@ TEXT TO SPEAK:
 แล้วใคร...
 เป็นคนบอกให้พวกเขาไปที่นั่น?
 ```
-TARGET DURATION: ประมาณ 3.4 วินาที · PAUSE AFTER: 2.5 วินาที
+TARGET DURATION: ประมาณ 2.6 วินาที · PAUSE AFTER: 2.5 วินาที
 FILE NAME: `EP01_SC11_N01_004.wav`

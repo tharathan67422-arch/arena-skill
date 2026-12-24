@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC02: ก่อนเกิดเหตุ: Shot-by-Shot
 
-9 ช็อต · 63.5 วินาที · ใช้เสียงจริง 3 ไฟล์ ที่เหลือเป็นค่าประเมิน
+9 ช็อต · 67.0 วินาที · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 6 · ช็อตที่ใช้ภาพเดิม 3 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 3 · ช็อตที่ขยับในโปรแกรมตัดต่อ 6
@@ -15,8 +15,8 @@
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 00:54.5-00:59.5 |
-| **TARGET DURATION** | 5.0 วินาที |
+| **TIME** | 00:53.5-00:58.0 |
+| **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC02_N01_001#1 |
 | **SCRIPT** | นาฬิกาบนคอนโซล 21:47 |
 | **NARRATION** | ผู้บรรยาย: ย้อนกลับไปประมาณหนึ่งชั่วโมงก่อนหน้านั้น |
@@ -64,7 +64,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The dashboard vibrates almost imperceptibly from the idling engine. Blurred tail lights shift slightly behind the glass. The clock and radio keep their shapes.
 
 Camera: Very slight parallax drift to the right.
-Duration: 5.0 seconds.
+Duration: 4.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -79,8 +79,8 @@ random digits, left-hand drive, rain on the windshield, brand logos, photorealis
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 00:59.5-01:05.0 |
-| **TARGET DURATION** | 5.5 วินาที |
+| **TIME** | 00:58.0-01:04.0 |
+| **TARGET DURATION** | 6.0 วินาที |
 | **AUDIO ID** | SC02_N01_001#2 |
 | **SCRIPT** | แนะนำมีน |
 | **NARRATION** | ผู้บรรยาย: มีน อายุยี่สิบหก เป็นเจ้าหน้าที่กู้ชีพ |
@@ -128,7 +128,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 She sorts one bandage roll with her left hand and then lifts her eyes toward the side window. A thin edge of light glows once around the face-down phone and fades. She does not notice it. Natural breathing.
 
 Camera: Static.
-Duration: 5.5 seconds.
+Duration: 6.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -143,8 +143,8 @@ phone screen facing the camera, driving, wet hair, glamorous makeup, seat belt d
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:05.0-01:11.0 |
-| **TARGET DURATION** | 6.0 วินาที |
+| **TIME** | 01:04.0-01:11.5 |
+| **TARGET DURATION** | 7.5 วินาที |
 | **AUDIO ID** | SC02_N01_001#3 |
 | **SCRIPT** | รถติดเหมือนทุกวัน |
 | **NARRATION** | ผู้บรรยาย: คืนนั้นเธอเข้าเวรตามปกติ ฝนกำลังจะตก รถก็ติดเหมือนทุกวัน |
@@ -192,7 +192,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 Traffic creeps forward a few centimeters. Clouds drift slowly. One faint distant lightning glow behind the clouds. No rain.
 
 Camera: Very slight parallax drift.
-Duration: 6.0 seconds.
+Duration: 7.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -207,7 +207,7 @@ rain, wet road, blackout, readable signs, photorealistic, 3d render, plastic ski
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:11.0-01:18.0 |
+| **TIME** | 01:11.5-01:18.5 |
 | **TARGET DURATION** | 7.0 วินาที |
 | **AUDIO ID** | SC02_V09_001, SC02_V02_001 |
 | **SCRIPT** | มีนกับพี่ชัย |
@@ -271,7 +271,7 @@ driver on the right side of the frame, swapped seats, extra passengers, laughing
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:18.0-01:27.5 |
+| **TIME** | 01:18.5-01:28.0 |
 | **TARGET DURATION** | 9.5 วินาที |
 | **AUDIO ID** | SC02_N01_002, SC02_V06_001#1 |
 | **SCRIPT** | วิทยุดัง |
@@ -335,7 +335,7 @@ right hand, readable screen text, extra fingers, second radio, photorealistic, 3
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:27.5-01:36.0 |
+| **TIME** | 01:28.0-01:36.5 |
 | **TARGET DURATION** | 8.5 วินาที |
 | **AUDIO ID** | SC02_V06_001#2, SC02_V02_002 |
 | **SCRIPT** | มีนรับแจ้งเหตุ |
@@ -399,7 +399,7 @@ radio in the right hand, wet hair, phone, shouting, photorealistic, 3d render, p
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:36.0-01:44.0 |
+| **TIME** | 01:36.5-01:44.5 |
 | **TARGET DURATION** | 8.0 วินาที |
 | **AUDIO ID** | SC02_V06_002#1, SC02_V06_002#2 |
 | **SCRIPT** | พี่ชัยเหลือบมองกระจก |
@@ -463,8 +463,8 @@ figure in the back seat, second face in the mirror, creature, text on the mirror
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:44.0-01:50.0 |
-| **TARGET DURATION** | 6.0 วินาที |
+| **TIME** | 01:44.5-01:53.0 |
+| **TARGET DURATION** | 8.5 วินาที |
 | **AUDIO ID** | SC02_N01_003#1 |
 | **SCRIPT** | ฝนหยดแรก |
 | **NARRATION** | ผู้บรรยาย: แปลกใช่ไหม ปกติถ้ามีคนโทรแจ้ง เขาต้องรีบเล่าว่าเห็นอะไร |
@@ -512,7 +512,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 One raindrop slides slowly down the glass. Focus shifts from the drop to her eyes. Her eyes follow the drop downward and stay there. Minimal breathing.
 
 Camera: Locked frame with a simulated rack focus.
-Duration: 6.0 seconds.
+Duration: 8.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -527,8 +527,8 @@ heavy rain, tears, wet hair, handprint on the glass, reflection of a stranger, p
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:50.0-01:58.0 |
-| **TARGET DURATION** | 8.0 วินาที |
+| **TIME** | 01:53.0-02:00.5 |
+| **TARGET DURATION** | 7.5 วินาที |
 | **AUDIO ID** | SC02_N01_003#2 |
 | **SCRIPT** | เลี้ยวเข้าถนนสายเก่า |
 | **NARRATION** | ผู้บรรยาย: แต่อันนี้... เหมือนคนแจ้งไม่อยากพูดถึง สิ่งที่ตัวเองเห็น |
@@ -576,7 +576,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The ambulance drives slowly from left to right into the darker street at constant size and shape. Its red light slides across the closed shutters. Rain falls from upper left to lower right.
 
 Camera: Locked frame.
-Duration: 8.0 seconds.
+Duration: 7.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:

@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC01: Cold Open: Shot-by-Shot
 
-11 ช็อต · 54.5 วินาที · ใช้เสียงจริง 3 ไฟล์ ที่เหลือเป็นค่าประเมิน
+11 ช็อต · 53.5 วินาที · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 8 · ช็อตที่ใช้ภาพเดิม 2 · กราฟิกตัวอักษร 1
 - ช็อตที่ใช้ AI Motion 5 · ช็อตที่ขยับในโปรแกรมตัดต่อ 6
@@ -143,8 +143,8 @@ lightning, explosion, fire, total black image, photorealistic, 3d render, plasti
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC01: Cold Open |
-| **TIME** | 00:11.0-00:16.0 |
-| **TARGET DURATION** | 5.0 วินาที |
+| **TIME** | 00:11.0-00:15.5 |
+| **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC01_N01_001#3 |
 | **SCRIPT** | รถทุกคันหยุด |
 | **NARRATION** | ผู้บรรยาย: รถทุกคันหยุด โทรศัพท์ไม่มีสัญญาณ |
@@ -192,7 +192,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 Headlights dim and go out one car at a time. Low mist drifts slowly. The distant silhouette turns its head once. All vehicles stay perfectly still.
 
 Camera: Static.
-Duration: 5.0 seconds.
+Duration: 4.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -207,7 +207,7 @@ car brand logos, readable license plates, crash, moving cars, photorealistic, 3d
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC01: Cold Open |
-| **TIME** | 00:16.0-00:21.0 |
+| **TIME** | 00:15.5-00:20.5 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC01_N01_002#1 |
 | **SCRIPT** | ฝูงชนเงยหน้ามองตึก |
@@ -271,8 +271,8 @@ visible creature, screaming faces, identical faces, looking at the camera, photo
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC01: Cold Open |
-| **TIME** | 00:21.0-00:25.5 |
-| **TARGET DURATION** | 4.5 วินาที |
+| **TIME** | 00:20.5-00:24.5 |
+| **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC01_N01_002#2 |
 | **SCRIPT** | คนเริ่มวิ่ง |
 | **NARRATION** | ผู้บรรยาย: แล้วอยู่ดี ๆ เขาก็เริ่มวิ่ง |
@@ -320,7 +320,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The crowd runs from right to left with natural body weight, on an eight-frame anime run cycle held on twos. Water splashes on each step. One person looks back once.
 
 Camera: Side tracking matching the runners, very slight handheld shake.
-Duration: 4.5 seconds.
+Duration: 4.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -335,7 +335,7 @@ visible creature, trampling, injury, people running in different directions, mer
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC01: Cold Open |
-| **TIME** | 00:25.5-00:31.5 |
+| **TIME** | 00:24.5-00:30.5 |
 | **TARGET DURATION** | 6.0 วินาที |
 | **AUDIO ID** | SC01_N01_002#3 |
 | **SCRIPT** | รถพยาบาลจอดตายบนถนนสายเก่า |
@@ -399,7 +399,7 @@ readable text on the ambulance, hospital logo, moving ambulance, bright street l
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC01: Cold Open |
-| **TIME** | 00:31.5-00:34.0 |
+| **TIME** | 00:30.5-00:33.0 |
 | **TARGET DURATION** | 2.5 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | มือมีนกำไฟฉาย |
@@ -463,7 +463,7 @@ left hand, extra fingers, modern tactical flashlight, painted nails, photorealis
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC01: Cold Open |
-| **TIME** | 00:34.0-00:38.5 |
+| **TIME** | 00:33.0-00:37.5 |
 | **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC01_V02_001 |
 | **SCRIPT** | เงาใต้รถ |
@@ -527,7 +527,7 @@ full creature reveal, creature face, glowing eyes, claws, creature leaving the s
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC01: Cold Open |
-| **TIME** | 00:38.5-00:41.5 |
+| **TIME** | 00:37.5-00:40.5 |
 | **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | หน้ามีนรอคำตอบ |
@@ -591,7 +591,7 @@ screaming, open mouth, tears, loose hair, makeup, different jacket color, photor
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC01: Cold Open |
-| **TIME** | 00:41.5-00:46.5 |
+| **TIME** | 00:40.5-00:45.5 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC01_V05_001#1, SC01_V05_001#2 |
 | **SCRIPT** | ความมืดตอบกลับ |
@@ -655,7 +655,7 @@ eyes in the dark, face, hand, creature, pure black frame, photorealistic, 3d ren
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC01: Cold Open |
-| **TIME** | 00:46.5-00:54.5 |
+| **TIME** | 00:45.5-00:53.5 |
 | **TARGET DURATION** | 8.0 วินาที |
 | **AUDIO ID** | SC01_N01_003 |
 | **SCRIPT** | ตัดดำและชื่อเรื่อง |

@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC07: หนีเข้าตึก: Shot-by-Shot
 
-13 ช็อต · 57.5 วินาที · ใช้เสียงจริง 3 ไฟล์ ที่เหลือเป็นค่าประเมิน
+13 ช็อต · 58.0 วินาที · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 7 · ช็อตที่ใช้ภาพเดิม 6 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 5 · ช็อตที่ขยับในโปรแกรมตัดต่อ 8
@@ -15,7 +15,7 @@
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:07.0-05:10.5 |
+| **TIME** | 05:13.5-05:17.0 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC07_V02_001 |
 | **SCRIPT** | ถอยหนีเลาะกำแพง |
@@ -80,7 +80,7 @@ running fast like athletes, creature, hand from under the vehicle, both his shoe
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:10.5-05:13.5 |
+| **TIME** | 05:17.0-05:20.0 |
 | **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | SC07_V02_002 |
 | **SCRIPT** | เรียกพี่ชัยจากประตูตึก |
@@ -145,7 +145,7 @@ creature behind her, second woman, smiling, looking at the camera, hand from the
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:13.5-05:15.5 |
+| **TIME** | 05:20.0-05:22.0 |
 | **TARGET DURATION** | 2.0 วินาที |
 | **AUDIO ID** | SC07_N01_001#1 |
 | **SCRIPT** | ไม่มีเสียงตอบ |
@@ -210,8 +210,8 @@ driver, any person, creature, hand, headlights on, door fully open, photorealist
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:15.5-05:22.5 |
-| **TARGET DURATION** | 7.0 วินาที |
+| **TIME** | 05:22.0-05:28.0 |
+| **TARGET DURATION** | 6.0 วินาที |
 | **AUDIO ID** | SC07_N01_001#2 |
 | **SCRIPT** | ที่นั่งคนขับว่าง |
 | **NARRATION** | ผู้บรรยาย: ประตูฝั่งคนขับเปิดอยู่... แต่พี่ชัยไม่ได้อยู่ตรงนั้นแล้ว |
@@ -260,7 +260,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The loose seat belt swings gently and slowly comes to rest. Rain falls beyond the open far door. Nothing else moves.
 
 Camera: Slow push-in, five percent.
-Duration: 7.0 seconds.
+Duration: 6.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -275,8 +275,8 @@ driver, blood, creature, silhouette outside, broken glass, struggle damage, phot
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:22.5-05:29.5 |
-| **TARGET DURATION** | 7.0 วินาที |
+| **TIME** | 05:28.0-05:35.5 |
+| **TARGET DURATION** | 7.5 วินาที |
 | **AUDIO ID** | SC07_N01_002 |
 | **SCRIPT** | ในตึกมืดสนิท |
 | **NARRATION** | ผู้บรรยาย: ข้างในตึกมืดสนิท แต่ยังดีกว่าอยู่กลางถนน อย่างน้อย... เธอก็คิดแบบนั้น |
@@ -325,7 +325,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The two figures take two careful steps in and stop. The flashlight beam sweeps slowly from left to right, passes the staircase opening a little faster, and returns to the bench. Dust drifts in the light.
 
 Camera: Static.
-Duration: 7.0 seconds.
+Duration: 7.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -340,8 +340,8 @@ figure on the stairs, creature, eyes in the dark, working ceiling lights, readab
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:29.5-05:34.5 |
-| **TARGET DURATION** | 5.0 วินาที |
+| **TIME** | 05:35.5-05:41.0 |
+| **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC07_V02_003 |
 | **SCRIPT** | นั่งตรงนี้ก่อนค่ะ |
 | **NARRATION** | ไม่มี |
@@ -390,7 +390,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 She sets the flashlight down, her hand trembles once, then she speaks calmly and takes a slow deep breath. Her hands become steady as she opens the pouch. He barely moves and keeps looking past her.
 
 Camera: Slow push-in, four percent.
-Duration: 5.0 seconds.
+Duration: 5.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -405,8 +405,8 @@ extra shadows that do not match the two people, creature, flashlight in hand, me
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:34.5-05:38.5 |
-| **TARGET DURATION** | 4.0 วินาที |
+| **TIME** | 05:41.0-05:46.0 |
+| **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC07_N01_003#1 |
 | **SCRIPT** | รอยช้ำที่ข้อเท้า |
 | **NARRATION** | ผู้บรรยาย: ที่ข้อเท้าเขามีรอยช้ำ เหมือนถูกมือใครกำไว้ |
@@ -455,7 +455,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 Her hands roll the wet fabric up by one fold and then stop in mid-air. The foot tenses slightly. The bruises do not change.
 
 Camera: Static.
-Duration: 4.0 seconds.
+Duration: 5.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -470,7 +470,7 @@ open wound, blood, bite marks, claws, rope, right foot, extra toes, normal short
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:38.5-05:44.0 |
+| **TIME** | 05:46.0-05:51.5 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC07_N01_003#2 |
 | **SCRIPT** | รอยนิ้วพันเกือบสองรอบ |
@@ -535,7 +535,7 @@ blood, claws, moving bruises, creature hand, six bands, hand touching the bruise
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:44.0-05:46.0 |
+| **TIME** | 05:51.5-05:53.5 |
 | **TARGET DURATION** | 2.0 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | มีนพันแผลโดยไม่ถาม |
@@ -600,7 +600,7 @@ crying, screaming, blood on bandage, talking, photorealistic, 3d render, plastic
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:46.0-05:51.0 |
+| **TIME** | 05:53.5-05:58.5 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC07_V07_001 |
 | **SCRIPT** | คุณไม่ควรเปิดไฟค้างไว้ |
@@ -665,8 +665,8 @@ evil smile, glowing eyes, creature behind him, crying, looking at the camera, ph
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:51.0-05:56.0 |
-| **TARGET DURATION** | 5.0 วินาที |
+| **TIME** | 05:58.5-06:04.0 |
+| **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC07_N01_004#1 |
 | **SCRIPT** | แสงเริ่มเหลืองแล้ว |
 | **NARRATION** | ผู้บรรยาย: มีนมองไฟฉายในมือ แสงเริ่มเหลืองแล้ว แบตเหลือไม่ถึงครึ่ง |
@@ -715,7 +715,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The beam dips once and returns weaker and more amber. The thumb slides onto the switch and stops without pressing.
 
 Camera: Locked frame.
-Duration: 5.0 seconds.
+Duration: 5.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -730,8 +730,8 @@ battery percentage display, screen on flashlight, left hand, glowing red light, 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:56.0-06:03.0 |
-| **TARGET DURATION** | 7.0 วินาที |
+| **TIME** | 06:04.0-06:10.0 |
+| **TARGET DURATION** | 6.0 วินาที |
 | **AUDIO ID** | SC07_N01_004#2 |
 | **SCRIPT** | ปิดมัน หรือยอมมองเห็น |
 | **NARRATION** | ผู้บรรยาย: เธอต้องเลือกว่าจะปิดมัน... หรือยอมมองเห็น ในสิ่งที่ไม่อยากเห็น |
@@ -780,7 +780,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 She looks at the flashlight, glances toward the staircase, then toward someone off frame. She exhales and slowly lowers the light, so the glow slides down from her face.
 
 Camera: Slow zoom in, five percent.
-Duration: 7.0 seconds.
+Duration: 6.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -795,7 +795,7 @@ figure on the stairs, eyes in the dark, flashlight switched off, crying, looking
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 06:03.0-06:04.5 |
+| **TIME** | 06:10.0-06:11.5 |
 | **TARGET DURATION** | 1.5 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | แสงเหลือแค่วงบนพื้น |

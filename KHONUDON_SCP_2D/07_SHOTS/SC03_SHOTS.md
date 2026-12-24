@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC03: ถนนที่เงียบเกินไป: Shot-by-Shot
 
-10 ช็อต · 52.0 วินาที · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
+10 ช็อต · 51.0 วินาที · ใช้เสียงจริง 71 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 7 · ช็อตที่ใช้ภาพเดิม 3 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 2 · ช็อตที่ขยับในโปรแกรมตัดต่อ 8
@@ -15,7 +15,7 @@
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC03: ถนนที่เงียบเกินไป |
-| **TIME** | 02:00.5-02:05.5 |
+| **TIME** | 02:01.0-02:06.0 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC03_N01_001#1 |
 | **SCRIPT** | รถพยาบาลเข้าถนนสายเก่า |
@@ -79,7 +79,7 @@ pedestrians, other moving cars, readable signs, blackout, photorealistic, 3d ren
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC03: ถนนที่เงียบเกินไป |
-| **TIME** | 02:05.5-02:13.5 |
+| **TIME** | 02:06.0-02:14.0 |
 | **TARGET DURATION** | 8.0 วินาที |
 | **AUDIO ID** | SC03_N01_001#2 |
 | **SCRIPT** | ถนนว่างผ่านกระจกหน้า |
@@ -143,7 +143,7 @@ people on the street, figure at the end of the road, steering wheel on the left,
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC03: ถนนที่เงียบเกินไป |
-| **TIME** | 02:13.5-02:18.5 |
+| **TIME** | 02:14.0-02:19.0 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC03_N01_001#3 |
 | **SCRIPT** | น้ำฝนไหลลงท่อ |
@@ -207,8 +207,8 @@ hand in the drain, eyes in the drain, trash pile, blood, photorealistic, 3d rend
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC03: ถนนที่เงียบเกินไป |
-| **TIME** | 02:18.5-02:28.5 |
-| **TARGET DURATION** | 10.0 วินาที |
+| **TIME** | 02:19.0-02:28.0 |
+| **TARGET DURATION** | 9.0 วินาที |
 | **AUDIO ID** | SC03_V02_001, SC03_V09_001 |
 | **SCRIPT** | พี่ชัยติดเครื่องรอไว้ |
 | **NARRATION** | ไม่มี |
@@ -256,7 +256,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 She speaks with small mouth movement while watching the road. He reaches toward the ignition key, hesitates, withdraws his hand and answers her. Raindrops slide on the glass.
 
 Camera: Static.
-Duration: 10.0 seconds.
+Duration: 9.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -271,7 +271,7 @@ warm light, driver on the right side of the frame, key removed, third person in 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC03: ถนนที่เงียบเกินไป |
-| **TIME** | 02:28.5-02:30.5 |
+| **TIME** | 02:28.0-02:30.0 |
 | **TARGET DURATION** | 2.0 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | มีนหยิบอุปกรณ์ |
@@ -335,7 +335,7 @@ radio on the right side, flashlight in the left hand, face visible, extra hands,
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC03: ถนนที่เงียบเกินไป |
-| **TIME** | 02:30.5-02:36.0 |
+| **TIME** | 02:30.0-02:35.5 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC03_N01_002#1 |
 | **SCRIPT** | มีนเดินผ่านหน้ารถพยาบาล |
@@ -399,7 +399,7 @@ clearly lit seated man, creature, woman walking left, flashlight in the left han
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC03: ถนนที่เงียบเกินไป |
-| **TIME** | 02:36.0-02:39.5 |
+| **TIME** | 02:35.5-02:39.0 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC03_N01_002#2 |
 | **SCRIPT** | รถเก๋งไม่มีคนขับ |
@@ -463,7 +463,7 @@ driver, body, blood, broken windshield, steering wheel on the left, brand logo, 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC03: ถนนที่เงียบเกินไป |
-| **TIME** | 02:39.5-02:44.0 |
+| **TIME** | 02:39.0-02:43.5 |
 | **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC03_N01_002#3 |
 | **SCRIPT** | รองเท้าหนึ่งข้าง |
@@ -527,7 +527,7 @@ pair of shoes, foot, blood, right shoe, brand logo, photorealistic, 3d render, p
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC03: ถนนที่เงียบเกินไป |
-| **TIME** | 02:44.0-02:49.5 |
+| **TIME** | 02:43.5-02:49.0 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC03_V02_002 |
 | **SCRIPT** | มีนตะโกนเรียก |
@@ -591,7 +591,7 @@ screaming face, radio in hand, flashlight in the left hand, dry hair, jacket col
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC03: ถนนที่เงียบเกินไป |
-| **TIME** | 02:49.5-02:52.5 |
+| **TIME** | 02:49.0-02:52.0 |
 | **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | ไม่มีใครตอบ |

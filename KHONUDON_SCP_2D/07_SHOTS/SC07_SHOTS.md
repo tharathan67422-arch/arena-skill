@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC07: หนีเข้าตึก: Shot-by-Shot
 
-13 ช็อต · 58.0 วินาที · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
+13 ช็อต · 58.0 วินาที · ใช้เสียงจริง 71 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 7 · ช็อตที่ใช้ภาพเดิม 6 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 5 · ช็อตที่ขยับในโปรแกรมตัดต่อ 8
@@ -15,7 +15,7 @@
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:13.5-05:17.0 |
+| **TIME** | 05:13.0-05:16.5 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC07_V02_001 |
 | **SCRIPT** | ถอยหนีเลาะกำแพง |
@@ -80,7 +80,7 @@ running fast like athletes, creature, hand from under the vehicle, both his shoe
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:17.0-05:20.0 |
+| **TIME** | 05:16.5-05:19.5 |
 | **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | SC07_V02_002 |
 | **SCRIPT** | เรียกพี่ชัยจากประตูตึก |
@@ -145,7 +145,7 @@ creature behind her, second woman, smiling, looking at the camera, hand from the
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:20.0-05:22.0 |
+| **TIME** | 05:19.5-05:21.5 |
 | **TARGET DURATION** | 2.0 วินาที |
 | **AUDIO ID** | SC07_N01_001#1 |
 | **SCRIPT** | ไม่มีเสียงตอบ |
@@ -210,7 +210,7 @@ driver, any person, creature, hand, headlights on, door fully open, photorealist
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:22.0-05:28.0 |
+| **TIME** | 05:21.5-05:27.5 |
 | **TARGET DURATION** | 6.0 วินาที |
 | **AUDIO ID** | SC07_N01_001#2 |
 | **SCRIPT** | ที่นั่งคนขับว่าง |
@@ -275,7 +275,7 @@ driver, blood, creature, silhouette outside, broken glass, struggle damage, phot
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:28.0-05:35.5 |
+| **TIME** | 05:27.5-05:35.0 |
 | **TARGET DURATION** | 7.5 วินาที |
 | **AUDIO ID** | SC07_N01_002 |
 | **SCRIPT** | ในตึกมืดสนิท |
@@ -340,7 +340,7 @@ figure on the stairs, creature, eyes in the dark, working ceiling lights, readab
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:35.5-05:41.0 |
+| **TIME** | 05:35.0-05:40.5 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC07_V02_003 |
 | **SCRIPT** | นั่งตรงนี้ก่อนค่ะ |
@@ -405,7 +405,7 @@ extra shadows that do not match the two people, creature, flashlight in hand, me
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:41.0-05:46.0 |
+| **TIME** | 05:40.5-05:45.5 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC07_N01_003#1 |
 | **SCRIPT** | รอยช้ำที่ข้อเท้า |
@@ -470,7 +470,7 @@ open wound, blood, bite marks, claws, rope, right foot, extra toes, normal short
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:46.0-05:51.5 |
+| **TIME** | 05:45.5-05:51.0 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC07_N01_003#2 |
 | **SCRIPT** | รอยนิ้วพันเกือบสองรอบ |
@@ -535,7 +535,7 @@ blood, claws, moving bruises, creature hand, six bands, hand touching the bruise
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:51.5-05:53.5 |
+| **TIME** | 05:51.0-05:53.0 |
 | **TARGET DURATION** | 2.0 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | มีนพันแผลโดยไม่ถาม |
@@ -600,7 +600,7 @@ crying, screaming, blood on bandage, talking, photorealistic, 3d render, plastic
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:53.5-05:58.5 |
+| **TIME** | 05:53.0-05:58.0 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC07_V07_001 |
 | **SCRIPT** | คุณไม่ควรเปิดไฟค้างไว้ |
@@ -665,7 +665,7 @@ evil smile, glowing eyes, creature behind him, crying, looking at the camera, ph
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 05:58.5-06:04.0 |
+| **TIME** | 05:58.0-06:03.5 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC07_N01_004#1 |
 | **SCRIPT** | แสงเริ่มเหลืองแล้ว |
@@ -730,7 +730,7 @@ battery percentage display, screen on flashlight, left hand, glowing red light, 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 06:04.0-06:10.0 |
+| **TIME** | 06:03.5-06:09.5 |
 | **TARGET DURATION** | 6.0 วินาที |
 | **AUDIO ID** | SC07_N01_004#2 |
 | **SCRIPT** | ปิดมัน หรือยอมมองเห็น |
@@ -795,7 +795,7 @@ figure on the stairs, eyes in the dark, flashlight switched off, crying, looking
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC07: หนีเข้าตึก |
-| **TIME** | 06:10.0-06:11.5 |
+| **TIME** | 06:09.5-06:11.0 |
 | **TARGET DURATION** | 1.5 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | แสงเหลือแค่วงบนพื้น |

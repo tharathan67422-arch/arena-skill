@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC08: ประกาศฉุกเฉิน: Shot-by-Shot
 
-12 ช็อต · 52.5 วินาที · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
+12 ช็อต · 51.5 วินาที · ใช้เสียงจริง 71 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 5 · ช็อตที่ใช้ภาพเดิม 7 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 3 · ช็อตที่ขยับในโปรแกรมตัดต่อ 9
@@ -15,8 +15,8 @@
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:11.5-06:14.5 |
-| **TARGET DURATION** | 3.0 วินาที |
+| **TIME** | 06:11.0-06:13.5 |
+| **TARGET DURATION** | 2.5 วินาที |
 | **AUDIO ID** | SC08_V08_001#1 |
 | **SCRIPT** | วิทยุดังขึ้นเอง |
 | **NARRATION** | ไม่มี |
@@ -65,7 +65,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The green light flickers rapidly, then becomes steady. The woman's breathing stops for a moment, then her chin lowers toward the radio.
 
 Camera: Slow push-in, four percent.
-Duration: 3.0 seconds.
+Duration: 2.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -80,8 +80,8 @@ readable display, brand logo, letters on the knob, smartphone, red light on the 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:14.5-06:21.0 |
-| **TARGET DURATION** | 6.5 วินาที |
+| **TIME** | 06:13.5-06:19.5 |
+| **TARGET DURATION** | 6.0 วินาที |
 | **AUDIO ID** | SC08_V08_001#2 |
 | **SCRIPT** | ห้ามตอบกลับเสียง |
 | **NARRATION** | ไม่มี |
@@ -130,7 +130,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 She slowly lifts the radio from her chest, her shoulders loosening. He stays almost motionless, then shifts slightly closer to her at the end.
 
 Camera: Subtle parallax drift.
-Duration: 6.5 seconds.
+Duration: 6.0 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -145,7 +145,7 @@ figure on the stairs, radio in her right hand, both looking at camera, big smile
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:21.0-06:27.5 |
+| **TIME** | 06:19.5-06:26.0 |
 | **TARGET DURATION** | 6.5 วินาที |
 | **AUDIO ID** | SC08_V08_001#3 |
 | **SCRIPT** | จุดอพยพหมายเลขศูนย์สาม |
@@ -210,7 +210,7 @@ visible card, red object, necklace, talking, evil expression, photorealistic, 3d
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:27.5-06:32.0 |
+| **TIME** | 06:26.0-06:30.5 |
 | **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC08_V02_001 |
 | **SCRIPT** | ใครพูดคะ |
@@ -275,7 +275,7 @@ radio in her right hand, phone, shouting, crying, looking at the camera, figure 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:32.0-06:36.0 |
+| **TIME** | 06:30.5-06:34.5 |
 | **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC08_N01_001#1 |
 | **SCRIPT** | มึงได้ยินใช่ไหม |
@@ -340,7 +340,7 @@ angry face, talking, figure on the stairs, sudden movement, photorealistic, 3d r
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:36.0-06:43.0 |
+| **TIME** | 06:34.5-06:41.5 |
 | **TARGET DURATION** | 7.0 วินาที |
 | **AUDIO ID** | SC08_N01_001#2 |
 | **SCRIPT** | เสียงหายใจจากวิทยุ |
@@ -405,7 +405,7 @@ eye inside the speaker, fingers, blood, readable text, photorealistic, 3d render
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:43.0-06:44.5 |
+| **TIME** | 06:41.5-06:43.0 |
 | **TARGET DURATION** | 1.5 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | ประตูที่ว่างอยู่ |
@@ -470,7 +470,7 @@ figure in the doorway, hand on the door frame, eyes, shadow of a creature, photo
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:44.5-06:48.0 |
+| **TIME** | 06:43.0-06:46.5 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC08_V05_001 |
 | **SCRIPT** | เขาพูดตามก่อนเสียงจบ |
@@ -535,7 +535,7 @@ possessed eyes, evil grin, open screaming mouth, black tears, creature, radio in
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:48.0-06:51.5 |
+| **TIME** | 06:46.5-06:50.0 |
 | **TARGET DURATION** | 3.5 วินาที |
 | **AUDIO ID** | SC08_V02_002 |
 | **SCRIPT** | ปิดวิทยุเดี๋ยวนี้ |
@@ -600,7 +600,7 @@ screaming, throwing the radio, crying, looking at the camera, photorealistic, 3d
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:51.5-06:57.0 |
+| **TIME** | 06:50.0-06:55.5 |
 | **TARGET DURATION** | 5.5 วินาที |
 | **AUDIO ID** | SC08_N01_002#1 |
 | **SCRIPT** | ยังไม่ทันแตะปุ่ม |
@@ -665,7 +665,7 @@ fingers touching the radio, extra fingers, fused hands, letters on the knob, spa
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 06:57.0-07:02.0 |
+| **TIME** | 06:55.5-07:00.5 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC08_N01_002#2 |
 | **SCRIPT** | บิดสวิตช์ปิดอีกรอบ |
@@ -730,7 +730,7 @@ green light on, readable letters, two hands, broken knob, photorealistic, 3d ren
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC08: ประกาศฉุกเฉิน |
-| **TIME** | 07:02.0-07:04.0 |
+| **TIME** | 07:00.5-07:02.5 |
 | **TARGET DURATION** | 2.0 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | เงียบ แล้วมีเสียงจากอีกทาง |

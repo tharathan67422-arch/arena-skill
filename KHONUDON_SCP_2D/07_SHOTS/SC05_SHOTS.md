@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC05: ไฟทั้งถนนดับ: Shot-by-Shot
 
-9 ช็อต · 46.5 วินาที · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
+9 ช็อต · 46.5 วินาที · ใช้เสียงจริง 71 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 4 · ช็อตที่ใช้ภาพเดิม 5 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 2 · ช็อตที่ขยับในโปรแกรมตัดต่อ 7
@@ -15,7 +15,7 @@
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC05: ไฟทั้งถนนดับ |
-| **TIME** | 03:34.5-03:38.5 |
+| **TIME** | 03:34.0-03:38.0 |
 | **TARGET DURATION** | 4.0 วินาที |
 | **AUDIO ID** | SC05_N01_001#1 |
 | **SCRIPT** | ไฟถนนดับไล่เข้ามา |
@@ -80,7 +80,7 @@ creature, shape in the darkness, all lamps lit, explosion, sparks, total black f
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC05: ไฟทั้งถนนดับ |
-| **TIME** | 03:38.5-03:43.0 |
+| **TIME** | 03:38.0-03:42.5 |
 | **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC05_N01_001#2 |
 | **SCRIPT** | แสงหายไปจากหน้ามีน |
@@ -145,7 +145,7 @@ open mouth, creature in the darkness, warm light, dry hair, flashlight in the le
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC05: ไฟทั้งถนนดับ |
-| **TIME** | 03:43.0-03:49.0 |
+| **TIME** | 03:42.5-03:48.5 |
 | **TARGET DURATION** | 6.0 วินาที |
 | **AUDIO ID** | SC05_V02_001, SC05_V09_001 |
 | **SCRIPT** | รถสตาร์ตไม่ติด |
@@ -210,7 +210,7 @@ dashboard lights on, face at the window, hand on the glass, steering wheel on th
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC05: ไฟทั้งถนนดับ |
-| **TIME** | 03:49.0-03:57.0 |
+| **TIME** | 03:48.5-03:56.5 |
 | **TARGET DURATION** | 8.0 วินาที |
 | **AUDIO ID** | SC05_N01_002 |
 | **SCRIPT** | เมืองทั้งแถบหายไป |
@@ -275,7 +275,7 @@ famous landmarks, fire, airplanes, people, lightning, photorealistic, 3d render,
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC05: ไฟทั้งถนนดับ |
-| **TIME** | 03:57.0-04:06.0 |
+| **TIME** | 03:56.5-04:05.5 |
 | **TARGET DURATION** | 9.0 วินาที |
 | **AUDIO ID** | SC05_N01_003#1 |
 | **SCRIPT** | เสียงลากผ่านพื้นถนน |
@@ -340,7 +340,7 @@ creature, hand, footprints, eyes, person standing in the dark, photorealistic, 3
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC05: ไฟทั้งถนนดับ |
-| **TIME** | 04:06.0-04:10.5 |
+| **TIME** | 04:05.5-04:10.0 |
 | **TARGET DURATION** | 4.5 วินาที |
 | **AUDIO ID** | SC05_N01_003#2 |
 | **SCRIPT** | สายตาคนเจ็บตามเสียง |
@@ -405,7 +405,7 @@ reflection of a creature in the eyes, tears, blinking repeatedly, eyebrows defor
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC05: ไฟทั้งถนนดับ |
-| **TIME** | 04:10.5-04:13.5 |
+| **TIME** | 04:10.0-04:13.0 |
 | **TARGET DURATION** | 3.0 วินาที |
 | **AUDIO ID** | SC05_V02_002 |
 | **SCRIPT** | มีนถามว่าเสียงอะไร |
@@ -470,7 +470,7 @@ headlights on, shouting, creature near the ambulance, radio on the right chest, 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC05: ไฟทั้งถนนดับ |
-| **TIME** | 04:13.5-04:18.5 |
+| **TIME** | 04:13.0-04:18.0 |
 | **TARGET DURATION** | 5.0 วินาที |
 | **AUDIO ID** | SC05_V09_002 |
 | **SCRIPT** | พี่ชัยเห็นบางอย่างฝั่งเขา |
@@ -535,7 +535,7 @@ looking straight into the camera, creature, hand reaching up, screaming, broken 
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC05: ไฟทั้งถนนดับ |
-| **TIME** | 04:18.5-04:21.0 |
+| **TIME** | 04:18.0-04:20.5 |
 | **TARGET DURATION** | 2.5 วินาที |
 | **AUDIO ID** | ไม่มีเสียงพูด |
 | **SCRIPT** | รอยลากข้างรถ |

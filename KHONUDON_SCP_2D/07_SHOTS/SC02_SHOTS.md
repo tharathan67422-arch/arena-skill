@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # SC02: ก่อนเกิดเหตุ: Shot-by-Shot
 
-9 ช็อต · 67.0 วินาที · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
+9 ช็อต · 67.5 วินาที · ใช้เสียงจริง 71 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 - ภาพ AI ใหม่ 6 · ช็อตที่ใช้ภาพเดิม 3 · กราฟิกตัวอักษร 0
 - ช็อตที่ใช้ AI Motion 3 · ช็อตที่ขยับในโปรแกรมตัดต่อ 6
@@ -207,8 +207,8 @@ rain, wet road, blackout, readable signs, photorealistic, 3d render, plastic ski
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:11.5-01:18.5 |
-| **TARGET DURATION** | 7.0 วินาที |
+| **TIME** | 01:11.5-01:19.0 |
+| **TARGET DURATION** | 7.5 วินาที |
 | **AUDIO ID** | SC02_V09_001, SC02_V02_001 |
 | **SCRIPT** | มีนกับพี่ชัย |
 | **NARRATION** | ไม่มี |
@@ -256,7 +256,7 @@ Maintain the exact same character identity, face, hairstyle, outfit, props and p
 The driver taps the steering wheel twice, speaks briefly, and glances toward her. She shakes her head slightly, answers without looking up, with small natural mouth movement. The van interior stays fixed.
 
 Camera: Static.
-Duration: 7.0 seconds.
+Duration: 7.5 seconds.
 STYLE_CODE KHONUDON_SCP_2D_V1.
 ```
 NEGATIVE PROMPT:
@@ -271,7 +271,7 @@ driver on the right side of the frame, swapped seats, extra passengers, laughing
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:18.5-01:28.0 |
+| **TIME** | 01:19.0-01:28.5 |
 | **TARGET DURATION** | 9.5 วินาที |
 | **AUDIO ID** | SC02_N01_002, SC02_V06_001#1 |
 | **SCRIPT** | วิทยุดัง |
@@ -335,7 +335,7 @@ right hand, readable screen text, extra fingers, second radio, photorealistic, 3
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:28.0-01:36.5 |
+| **TIME** | 01:28.5-01:37.0 |
 | **TARGET DURATION** | 8.5 วินาที |
 | **AUDIO ID** | SC02_V06_001#2, SC02_V02_002 |
 | **SCRIPT** | มีนรับแจ้งเหตุ |
@@ -399,7 +399,7 @@ radio in the right hand, wet hair, phone, shouting, photorealistic, 3d render, p
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:36.5-01:44.5 |
+| **TIME** | 01:37.0-01:45.0 |
 | **TARGET DURATION** | 8.0 วินาที |
 | **AUDIO ID** | SC02_V06_002#1, SC02_V06_002#2 |
 | **SCRIPT** | พี่ชัยเหลือบมองกระจก |
@@ -463,7 +463,7 @@ figure in the back seat, second face in the mirror, creature, text on the mirror
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:44.5-01:53.0 |
+| **TIME** | 01:45.0-01:53.5 |
 | **TARGET DURATION** | 8.5 วินาที |
 | **AUDIO ID** | SC02_N01_003#1 |
 | **SCRIPT** | ฝนหยดแรก |
@@ -527,7 +527,7 @@ heavy rain, tears, wet hair, handprint on the glass, reflection of a stranger, p
 | หัวข้อ | รายละเอียด |
 |---|---|
 | **SCENE** | SC02: ก่อนเกิดเหตุ |
-| **TIME** | 01:53.0-02:00.5 |
+| **TIME** | 01:53.5-02:01.0 |
 | **TARGET DURATION** | 7.5 วินาที |
 | **AUDIO ID** | SC02_N01_003#2 |
 | **SCRIPT** | เลี้ยวเข้าถนนสายเก่า |

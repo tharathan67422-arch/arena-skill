@@ -1,7 +1,7 @@
 <!-- สร้างโดย tools/build.py: แก้ที่ tools/ep01_voice.py หรือ tools/ep01_shots.py แล้วรันใหม่ -->
 # EP01: บทเสียงสำหรับ Google AI Studio
 
-ต้องอัด **76 ไฟล์** · ใช้ซ้ำ 4 จุด · ใช้เสียงจริง 62 ไฟล์ ที่เหลือเป็นค่าประเมิน
+ต้องอัด **76 ไฟล์** · ใช้ซ้ำ 4 จุด · ใช้เสียงจริง 71 ไฟล์ ที่เหลือเป็นค่าประเมิน
 
 1. ใช้โหมดพูดคนเดียว เลือกเสียงหนึ่งเสียงต่อหนึ่ง VOICE ID แล้วจดชื่อเสียงไว้ในตารางข้างล่าง ใช้เสียงเดิมทั้งตอน
 2. วาง **STYLE** ในช่องกำกับเสียง และวาง **TEXT TO SPEAK** ในช่องบท ไม่ต้องวางรหัสไฟล์
@@ -152,7 +152,7 @@ TEXT TO SPEAK:
 ติดขนาดนี้
 กว่าจะได้กินข้าวก็เช้าพอดี
 ```
-TARGET DURATION: ประมาณ 3.1 วินาที · PAUSE AFTER: 0.3 วินาที
+TARGET DURATION: ประมาณ 4.0 วินาที · PAUSE AFTER: 0.3 วินาที
 FILE NAME: `EP01_SC02_V09_001.wav`
 
 ## SC02_V02_001
@@ -312,7 +312,7 @@ TEXT TO SPEAK:
 หมุดมันขึ้นตรงนี้แหละ
 เดี๋ยวพี่ติดเครื่องรอไว้ เผื่อต้องรีบออก
 ```
-TARGET DURATION: ประมาณ 4.9 วินาที · PAUSE AFTER: 0.8 วินาที
+TARGET DURATION: ประมาณ 4.3 วินาที · PAUSE AFTER: 0.8 วินาที
 FILE NAME: `EP01_SC03_V09_001.wav`
 
 ## SC03_N01_002
@@ -520,7 +520,7 @@ TEXT TO SPEAK:
 อยู่!
 แต่รถสตาร์ตไม่ติดเลย!
 ```
-TARGET DURATION: ประมาณ 2.1 วินาที · PAUSE AFTER: 0.6 วินาที
+TARGET DURATION: ประมาณ 2.5 วินาที · PAUSE AFTER: 0.6 วินาที
 FILE NAME: `EP01_SC05_V09_001.wav`
 
 ## SC05_N01_002
@@ -586,7 +586,7 @@ TEXT TO SPEAK:
 พี่ไม่รู้
 แต่มีน... อย่าเดินมาฝั่งพี่นะ
 ```
-TARGET DURATION: ประมาณ 3.4 วินาที · PAUSE AFTER: 1.2 วินาที
+TARGET DURATION: ประมาณ 3.3 วินาที · PAUSE AFTER: 1.2 วินาที
 FILE NAME: `EP01_SC05_V09_002.wav`
 
 ---
@@ -705,7 +705,7 @@ TEXT TO SPEAK:
 ```text
 ไม่มีคนอยู่ข้างล่าง!
 ```
-TARGET DURATION: ประมาณ 1.5 วินาที · PAUSE AFTER: 1.5 วินาที
+TARGET DURATION: ประมาณ 1.3 วินาที · PAUSE AFTER: 1.5 วินาที
 FILE NAME: `EP01_SC06_V09_002.wav`
 
 ## SC06_N01_003
@@ -887,7 +887,7 @@ TEXT TO SPEAK:
 หากพบจุดอพยพหมายเลขศูนย์สาม
 ให้รอคำยืนยันจากเจ้าหน้าที่ ก่อนเข้าพื้นที่
 ```
-TARGET DURATION: ประมาณ 14.0 วินาที · PAUSE AFTER: 0.4 วินาที
+TARGET DURATION: ประมาณ 13.6 วินาที · PAUSE AFTER: 0.4 วินาที
 FILE NAME: `EP01_SC08_V08_001.wav`
 
 ## SC08_V02_001
@@ -1088,7 +1088,7 @@ TEXT TO SPEAK:
 มีน...
 ขึ้นรถเดี๋ยวนี้
 ```
-TARGET DURATION: ประมาณ 2.2 วินาที · PAUSE AFTER: 1.8 วินาที
+TARGET DURATION: ประมาณ 1.6 วินาที · PAUSE AFTER: 1.8 วินาที
 FILE NAME: `EP01_SC09_V09_001.wav`
 
 ## SC09_N01_003
@@ -1180,7 +1180,7 @@ TEXT TO SPEAK:
 จุดอพยพศูนย์สามยังเปิดอยู่
 หากเดินทางมาได้ โปรดมาโดยเร็ว
 ```
-TARGET DURATION: ประมาณ 6.7 วินาที · PAUSE AFTER: 1.0 วินาที
+TARGET DURATION: ประมาณ 7.5 วินาที · PAUSE AFTER: 1.0 วินาที
 FILE NAME: `EP01_SC10_V08_001.wav`
 
 ## SC10_V02_001

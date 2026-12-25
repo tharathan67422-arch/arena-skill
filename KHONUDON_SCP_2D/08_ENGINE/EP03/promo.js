@@ -19,16 +19,16 @@ const pill=(c,s,x,y,sz,bgc,fg,al='center')=>{c.save();c.font=`600 ${sz}px Kanit`
 const vig=(c,w,h,a=.8)=>{const g=c.createRadialGradient(w/2,h*.45,Math.min(w,h)*.4,w/2,h*.5,Math.hypot(w,h)*.58);g.addColorStop(0,'rgba(3,4,8,0)');g.addColorStop(1,`rgba(3,4,8,${a})`);c.fillStyle=g;c.fillRect(0,0,w,h)};
 const RD=[{c:'#ff4a3a',x:-9,b:5,a:.95},{c:'#58e8dc',x:9,b:5,a:.95}];
 function scene(c,w,h,L){hall(c,w,h,...L.hall);c.fillStyle='rgba(4,6,12,.30)';c.fillRect(0,0,w,h);glow(c,L.doc[0],L.doc[1],L.doc[2]*620,'rgba(255,70,45,0.8)',.5);
- lay(c,k=>doctor(k,...L.doc,{T:1}),{rim:RD,sh:'rgba(0,0,0,.9)',sb:80});if(L.gb)lay(c,k=>glove(k,...L.gb),{rim:RD});
+ lay(c,k=>doctor(k,...L.doc,{T:1}),{rim:RD,sh:'rgba(0,0,0,.9)',sb:80});
  const p=L.ph;lay(c,k=>bust(k,'phop',p[0],p[1],p[2],{turn:.12,pitch:-.05,look:[-.15,-.55],open:1.45,pin:.6,worry:1,m:.62,sad:1,sweat:1,crack:1,gl:.42,T:1,side:1}),{rim:[{c:'#ff5a40',x:-8,b:4,a:.9},{c:'#ffb14a',x:8,b:5,a:.95}],sh:'rgba(0,0,0,.85)',sb:50});
- for(const g of L.gf)lay(c,k=>glove(k,...g),{rim:RD,sh:'rgba(0,0,0,.8)',sb:30});
+ for(const g of L.gf)lay(c,k=>hand(k,g[0],g[1],g[2],g[3],'doc',{len:700,...g[4]}),{rim:RD,sh:'rgba(0,0,0,.8)',sb:30});
  lay(c,k=>blob(k,...L.bl),{sh:'rgba(255,130,20,.7)',sb:50})}
 const PROMO={
-V(c,w,h){scene(c,w,h,{hall:[540,820,[[430,230],[700,850]]],doc:[560,520,1.12],ph:[500,1190,1.42],gf:[[40,1480,1.18,-.95,{curl:[.12,.1,.14,.2,.25],spread:.6}],[1010,1190,1.18,-2.72,{flip:1,curl:[.12,.12,.1,.16,.22],spread:.7}]],bl:[850,1370,.72,{arms:[[[-120,30],[-210,20],[-290,70]]],lx:-12}]});
+V(c,w,h){scene(c,w,h,{hall:[540,820,[[430,230],[700,850]]],doc:[560,520,1.12],ph:[500,1190,1.42],gf:[[40,1480,1.18,-.95,{pose:'reach',}],[1010,1190,1.18,-2.72,{pose:'reach',flip:1,}]],bl:[850,1370,.72,{arms:[[[-120,30],[-210,20],[-290,70]]],lx:-12}]});
  c.fillStyle=lg(c,0,1330,0,1700,[0,'rgba(4,5,9,0)'],[.55,'rgba(4,5,9,.86)'],[1,'rgba(4,5,9,.97)']);c.fillRect(0,1330,w,h-1330);vig(c,w,h,.75);pill(c,'SCP THAILAND  EP.3',540,150,46,'#c81e22','#fff');TT(c,'อย่าให้หมอแตะ!',540,1610,150,'#ffd21f',{max:980});TT(c,'โรงพยาบาล ชั้นที่ไม่มีในแผนผัง',540,1712,62,'#fff',{max:930,w:600,lw:.2});pill(c,'เร็วๆ นี้',540,1822,50,'#ffffff','#0a0c12')},
-H(c,w,h){scene(c,w,h,{hall:[1180,470,[[720,520],[1500,1660]]],doc:[1230,360,.96],ph:[690,560,1.45],gf:[[230,800,1.3,-.62,{curl:[.1,.1,.12,.2,.25],spread:.6}]],bl:[1020,900,.62,{arms:[[[-120,30],[-200,10],[-270,40]]],lx:-12}]});
+H(c,w,h){scene(c,w,h,{hall:[1180,470,[[720,520],[1500,1660]]],doc:[1230,360,.96],ph:[690,560,1.45],gf:[[230,800,1.3,-.62,{pose:'reach',}]],bl:[1020,900,.62,{arms:[[[-120,30],[-200,10],[-270,40]]],lx:-12}]});
  c.fillStyle=lg(c,1000,0,1920,0,[0,'rgba(4,5,9,0)'],[1,'rgba(4,5,9,.55)']);c.fillRect(0,0,w,h);vig(c,w,h,.7);TT(c,'อย่าให้',1590,790,170,'#fff',{r:-.04});TT(c,'หมอแตะ!',1560,985,200,'#ffd21f',{r:-.04,max:690});pill(c,'SCP THAILAND  EP.3',60,110,46,'#c81e22','#fff','left')},
-S(c,w,h){scene(c,w,h,{hall:[540,560,[[400,250],[720,840]]],doc:[570,370,.92],ph:[480,830,1.12],gf:[[90,1060,.95,-.95,{curl:[.12,.1,.14,.2,.25],spread:.6}],[935,850,.95,-2.72,{flip:1,curl:[.12,.12,.1,.16,.22],spread:.7}]],bl:[810,975,.58,{arms:[[[-120,30],[-210,20],[-290,60]]],lx:-12}]});
+S(c,w,h){scene(c,w,h,{hall:[540,560,[[400,250],[720,840]]],doc:[570,370,.92],ph:[480,830,1.12],gf:[[90,1060,.95,-.95,{pose:'reach',}],[935,850,.95,-2.72,{pose:'reach',flip:1,}]],bl:[810,975,.58,{arms:[[[-120,30],[-210,20],[-290,60]]],lx:-12}]});
  c.fillStyle=lg(c,0,930,0,1200,[0,'rgba(4,5,9,0)'],[.6,'rgba(4,5,9,.88)'],[1,'rgba(4,5,9,.97)']);c.fillRect(0,930,w,h-930);vig(c,w,h,.7);pill(c,'SCP THAILAND  EP.3',540,90,40,'#c81e22','#fff');TT(c,'อย่าให้หมอแตะ!',540,1150,132,'#ffd21f',{max:960});TT(c,'โรงพยาบาล ชั้นที่ไม่มีในแผนผัง',540,1232,54,'#fff',{max:900,w:600,lw:.2});pill(c,'เร็วๆ นี้',540,1311,38,'#ffffff','#0a0c12')}};
 const DIM={V:[1080,1920],H:[1920,1080],S:[1080,1350]};
 const promo=n=>{const k=mk(...DIM[n]);PROMO[n](k.getContext('2d'),...DIM[n]);return k.toDataURL('image/jpeg',.94).split(',')[1]};

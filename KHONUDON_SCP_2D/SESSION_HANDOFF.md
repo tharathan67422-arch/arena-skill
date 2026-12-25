@@ -9,7 +9,7 @@
 | CURRENT EPISODE | EP03: โรงพยาบาล ชั้นที่ไม่มีในแผนผัง |
 | SCRIPT STATUS | บทเต็มฉบับ 10 นาที 182 ช็อต ใน `01_SCRIPT/EP03_FULL_SCRIPT.md` |
 | AUDIO STATUS | รอผู้ใช้อัด 11 ชุดจาก `01_SCRIPT/EP03_AISTUDIO_COPY.md` |
-| VIDEO STATUS | ยังไม่ได้ทำภาพ |
+| VIDEO STATUS | ยังไม่ได้ทำช็อต · ตัวละครภพ หมอ ก้อนสีส้ม วาดแล้วใน `08_ENGINE/EP03/p3.js` · ภาพโปรโมต 3 ขนาดใน `10_YOUTUBE` |
 | OPEN QUESTIONS | ตรวจชื่อผู้เขียน SCP-049 และ SCP-999 กับหน้าต้นฉบับ |
 | NEXT ACTION | ตัดเสียงจริง ทำภาพและเรนเดอร์คลิปเต็ม คลิปสั้น และปก |
 

@@ -3,14 +3,16 @@ from script import *
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')
 W={N:'ผู้บรรยาย',F:'ภพ',D:'หมอ','V03B':'ภพอีกคน'}
 G={1:'ABC',2:'DEF',3:'GHI',0:'ABCDEFGHI'}
+import json
+TL={x['n']:x for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tl.json')))['shots']}
 t=0;o=[];mk=[]
 for i,m,v,L in S:
     if i in SC:
         mk.append((t,SC[i]));o.append(f'\n## SC{len(mk):02d} {SC[i]}\n\n| ช็อต | เวลา | ยาว (วิ) | ภาพ | เสียงพูด |\n|---|---|---|---|---|')
-    d=max(m,sum(len(x)*.068+.9 for _,x in L))
+    d=TL[i]['d'];t=TL[i]['t']
     o.append(f"| {i} | {int(t)//60:02d}:{int(t)%60:02d} | {d:.1f} | {v} | {'<br>'.join(f'{a} {W[a]}: {x}' for a,x in L) or 'ไม่มี'} |");t+=d
 T=f'{int(t)//60}:{int(t)%60:02d}'
-open(R+'/01_SCRIPT/EP03_FULL_SCRIPT.md','w').write(f'# EP03: โรงพยาบาล ชั้นที่ไม่มีในแผนผัง (บทและช็อต)\n\nยาวประมาณ {T} นาที · {len(S)} ช็อต · เวลาเป็นค่าประมาณจนกว่าจะได้เสียงจริง · ต้นทางอยู่ใน `08_ENGINE/EP03/script.py`\n'+'\n'.join(o)+'\n')
+open(R+'/01_SCRIPT/EP03_FULL_SCRIPT.md','w').write(f'# EP03: โรงพยาบาล ชั้นที่ไม่มีในแผนผัง (บทและช็อต)\n\nยาว {T} นาที · {len(S)} ช็อต · เวลาจากเสียงพากย์จริง · ต้นทางอยู่ใน `08_ENGINE/EP03/script.py`\n'+'\n'.join(o)+'\n')
 c=[];n=0
 for new,Q in((0,SETS),(1,NEWSETS)):
     for name,v,q,st in Q:

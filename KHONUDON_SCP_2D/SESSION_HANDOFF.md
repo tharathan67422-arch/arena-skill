@@ -16,7 +16,7 @@
 | PROP STATUS | บัตรแดง 03 อยู่กับคนอุดร · ไฟส่องกบคาดหัว ยังติด |
 | OPEN QUESTIONS | ชื่อ SCP กับสัญญาอนุญาต · จุดอพยพ 03 มีหลายจังหวัด |
 | ASSETS CREATED | `00_BIBLE/EP02_CANON.md`, บท, ชุดก๊อปวาง, ปก 2 แบบ, ซับ, `08_ENGINE/EP02` |
-| NEXT ACTION | เริ่มเขียน EP03 ตามกฎใน `CLAUDE.md` |
+| NEXT ACTION | ให้ผู้ใช้ยืนยันแนว EP03 ใน `00_BIBLE/SCP_FAMOUS_PLAN.md` แล้วเขียนบทเต็มพร้อมกล่องก๊อปเสียง |
 
 ## EP01
 

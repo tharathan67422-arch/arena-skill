@@ -7,8 +7,8 @@
 | หัวข้อ | สถานะ |
 |---|---|
 | CURRENT EPISODE | EP03: โรงพยาบาล ชั้นที่ไม่มีในแผนผัง |
-| SCRIPT STATUS | บทเต็ม 77 ช็อต ใน `01_SCRIPT/EP03_FULL_SCRIPT.md` |
-| AUDIO STATUS | รอผู้ใช้อัด 5 ชุดจาก `01_SCRIPT/EP03_AISTUDIO_COPY.md` |
+| SCRIPT STATUS | บทเต็มฉบับ 10 นาที 182 ช็อต ใน `01_SCRIPT/EP03_FULL_SCRIPT.md` |
+| AUDIO STATUS | รอผู้ใช้อัด 11 ชุดจาก `01_SCRIPT/EP03_AISTUDIO_COPY.md` |
 | VIDEO STATUS | ยังไม่ได้ทำภาพ |
 | OPEN QUESTIONS | ตรวจชื่อผู้เขียน SCP-049 และ SCP-999 กับหน้าต้นฉบับ |
 | NEXT ACTION | ตัดเสียงจริง ทำภาพและเรนเดอร์คลิปเต็ม คลิปสั้น และปก |

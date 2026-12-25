@@ -1,6 +1,6 @@
 # EP03: ชุดก๊อปวางสำหรับ Google AI Studio
 
-ทั้งหมด 5 ชุด วางกล่อง Style และกล่องข้อความแยกช่อง แล้วกด Run หนึ่งชุดได้หนึ่งไฟล์ ส่งกลับมาพร้อมเลขชุด
+ทั้งหมด 11 ชุด ชุด 1 ถึง 5 คือบทเดิม ชุด 6 ถึง 11 คือบทเพิ่มสำหรับฉบับ 10 นาที วางกล่อง Style และกล่องข้อความแยกช่อง แล้วกด Run หนึ่งชุดได้หนึ่งไฟล์ ส่งกลับมาพร้อมเลขชุด
 
 ## ชุด 1: ผู้บรรยาย SC01 ถึง SC03 (เสียงเดียวกับ EP1 และ EP2)
 
@@ -181,4 +181,250 @@ Speak Thai slowly and very politely, like an old-fashioned physician. An adult m
 การรักษายังไม่จบ
 
 ไม่มีคนไข้... ไม่มีใครเลยหรือ
+```
+
+## ชุด 6: ผู้บรรยาย เพิ่มเติม 1 (เสียงเดียวกับชุด 1)
+
+**Style**
+```
+Speak Thai naturally. A Thai male storyteller, aged 25 to 35, telling a frightening fictional story to a close friend late at night. Warm, intimate, medium-low pitch, slightly breathy, clear consonants. Never like a news announcer or an advertisement. Do not overact. Do not constantly whisper. Pause briefly at every ellipsis and leave a full two seconds of silence between paragraphs.
+```
+**ข้อความ**
+```
+แล้วทุกคนข้างนอก... ก็ยืนรอดู
+
+ยามหน้าตึกหายไป แต่เก้าอี้ยังหมุนอยู่
+
+กล้องของชั้นที่แปด... ยังส่งภาพอยู่
+
+แล้วในจอนั้น... เขาเห็นหลังตัวเอง
+
+ตู้ข้างหลังก็เปิดออกเอง... ทีละบาน
+
+ในกระจกลิฟต์มีเงาเขาสามคน... คนหนึ่งไม่ขยับตาม
+
+แล้วโทรศัพท์ที่เคาน์เตอร์... ก็ดังขึ้น
+
+มีเสียงคนหายใจ... ทั้งที่สายมันขาดอยู่
+
+เขาเดินตรงไปตลอด... แต่กลับมาที่เดิม
+
+พอวนกลับมา... มีรอยขีดอยู่เป็นร้อย
+
+นาฬิกาสามเรือน บอกเวลาไม่ตรงกันสักเรือน
+
+แล้วเขาก็เห็นว่า... มีคนเดินอยู่อีกฝั่งกระจก
+
+เขาหยุด มันก็หยุด... แต่ช้ากว่านิดนึง
+
+คนคนนั้น... คือตัวเขาเอง
+
+แล้วมีมือสีดำ... ดึงมันหายไป
+
+จำคำเตือนนั้นไว้ เพราะภพจะลืม
+
+เขาหนีเข้าไปในตึกเด็ก
+
+เตียงเล็กเรียงเป็นแถว ไม่มีเด็กเลยสักคน
+
+ลูกบอลกลิ้งมาหาเขา... แล้วหยุดที่เท้า
+
+บนผนังมีรูปที่เด็กวาด เป็นก้อนสีส้มทุกรูป
+
+ในรูปมันยิ้ม... แต่มีคนชุดดำถูกขีดทิ้ง
+
+แล้วตุ๊กตาทุกตัว... ก็หันไปที่ประตู
+
+กล่องดนตรีเปิดเอง... ตัวที่หมุนอยู่ ไม่ใช่นางฟ้า
+
+มีเท้าเปล่าคู่หนึ่ง... ลากผ่านหน้าเขาไป
+```
+
+## ชุด 7: ผู้บรรยาย เพิ่มเติม 2 (เสียงเดียวกับชุด 1)
+
+**Style**
+```
+Speak Thai naturally. A Thai male storyteller, aged 25 to 35, telling a frightening fictional story to a close friend late at night. Warm, intimate, medium-low pitch, slightly breathy, clear consonants. Never like a news announcer or an advertisement. Do not overact. Do not constantly whisper. Pause briefly at every ellipsis and leave a full two seconds of silence between paragraphs.
+```
+**ข้อความ**
+```
+เพดานถล่มลงมา หมอดึงเขาไว้ทัน
+
+ช่วยไว้สองครั้งแล้วนะ... เป็นมึงก็ต้องเชื่อ
+
+ห้องรอตรวจ... มีคนไข้นั่งเต็มทุกที่
+
+ไม่มีใครขยับ แต่ทุกหัวหันตามเขา
+
+หมอแค่แตะหน้าเขา... แล้วคนนั้นก็ล้มลง
+
+แล้วเงาหลังม่าน... ก็ลุกขึ้นมาใหม่
+
+คนไข้คนหนึ่งจับแขนเขา แล้วส่ายหน้า
+
+สายรัดเลื้อยขึ้นมา... พันมือเขาเอง
+
+เขาเพิ่งเข้าใจ... ว่าอีกคนในกระจกนั่นคือใคร
+
+แค่มันแตะตัว... ความกลัวก็เบาลง
+
+คนไข้ทั้งชั้น... วิ่งตามมาพร้อมกัน
+
+แต่หมอไม่วิ่ง เขาแค่เดิน... แล้วใกล้ขึ้นเรื่อยเรื่อย
+
+ประตูลิฟต์เปิดออก... หมอยืนรออยู่ข้างใน
+
+ไฟกะพริบอีกที... พื้นใต้เท้าก็หายไป
+
+ก้อนสีส้มยืดตัว... ดึงเขาขึ้นมา
+```
+
+## ชุด 8: ผู้บรรยาย เพิ่มเติม 3 (เสียงเดียวกับชุด 1)
+
+**Style**
+```
+Speak Thai naturally. A Thai male storyteller, aged 25 to 35, telling a frightening fictional story to a close friend late at night. Warm, intimate, medium-low pitch, slightly breathy, clear consonants. Never like a news announcer or an advertisement. Do not overact. Do not constantly whisper. Pause briefly at every ellipsis and leave a full two seconds of silence between paragraphs.
+```
+**ข้อความ**
+```
+ห้องเดียวที่ซ่อนได้... คือห้องเก็บศพ
+
+เขานอนลงในลิ้นชัก แล้วดึงมันปิด
+
+อย่าหายใจ
+
+น้ำหยดใส่แว่น... เขาก็ไม่กล้าเช็ด
+
+หมอเปิดดูทีละช่อง... ทีละช่อง
+
+ก้อนสีส้มแอบไหลออกไป... ล่อหมอไปอีกทาง
+
+แล้วเขาก็รู้ว่า... ในลิ้นชักไม่ได้มีเขาคนเดียว
+
+ภพวิ่งลงไปชั้นล่างสุด
+
+ห้องนี้เขารู้จักดี... เพราะมันคืองานของเขา
+
+คนไข้มาถึงประตูแล้ว
+
+ก้อนสีส้มเอาตัวเองอุดประตูไว้
+
+โดนแตะครั้งเดียว... ก็จบเหมือนดอกไม้นั่น
+
+พอหมอหายไป... คนไข้ทุกคนก็หลับลงได้สักที
+
+อีกคนในกระจก... พยักหน้าให้เขา แล้วหายไป
+
+มันพูดไม่ได้ แต่ภพรู้ว่ามันให้อภัยแล้ว
+
+ทางกลับลิฟต์... ต้องผ่านห้องทำงานของหมอ
+
+ผนังทั้งด้าน... เป็นรูปคนที่หมออยากรักษา
+
+ไม่ใช่แค่ในโรงพยาบาล... แต่ทั้งประเทศ
+
+แล้ววิทยุบนโต๊ะก็ติดขึ้นมาเอง
+
+มันบอกให้ทุกคน... ไปที่จุดอพยพศูนย์สาม
+
+ก้อนสีส้มที่ไม่กลัวหมอ... กลับกลัวเสียงนี้
+
+ลิฟต์เปิดรออยู่ เหมือนไม่เคยมีอะไรเกิดขึ้น
+
+แต่บนแขนเขา... มีรอยขีดหนึ่งรอย
+```
+
+## ชุด 9: ภพ เพิ่มเติม (เสียงเดียวกับชุด 4)
+
+**Style**
+```
+Speak Thai naturally in a central Thai accent. A Thai man, 25, a network technician: intelligent, sleep-deprived, anxious, slightly higher pitch than most men. Natural hesitation and real fear, quick shallow breaths, no cartoonish screaming. The last lines are quiet and guilty. Pause briefly at every ellipsis and leave a full two seconds of silence between paragraphs.
+```
+**ข้อความ**
+```
+ฮัลโหล... มีใครอยู่ไหมครับ
+
+ไม่มีกล้องตรงนี้นี่
+
+พอแล้ว ไม่ซ่อมแล้ว
+
+ตาฝาด... แค่ตาฝาด
+
+ครับ... สวัสดีครับ
+
+งั้นทำเครื่องหมายไว้ก่อน
+
+นี่มันลายมือผมทั้งหมดเลย
+
+คุณ... เป็นใคร
+
+หมอไหน... หมายถึงใคร
+
+ไม่มีเวลาดูแล้ว
+
+ออกไป ออกไป
+
+หมอทำงานที่นี่นานหรือยังครับ
+
+หมอ... เขาเป็นอะไร
+
+ทางที่เรามา... มันหายไปแล้ว
+
+ไป ไปด้วยกัน
+
+เปิดสิ... เปิดเร็วเร็ว
+
+แก... จับผมไว้แน่นแน่นนะ
+
+แล้วคุณล่ะ... ออกไปด้วยกันสิ
+
+อย่าค้างตอนนี้สิ
+
+แป๊บเดียวนะ... ขอดูหน่อย
+
+ผมไม่ได้ขีดอันนี้
+```
+
+## ชุด 10: หมอกาฬโรค เพิ่มเติม (เสียงเดียวกับชุด 5)
+
+**Style**
+```
+Speak Thai slowly and very politely, like an old-fashioned physician. An adult man of about 55, deep, calm, cultured and gentle, with a slight hollow quality. He sincerely believes he is helping. Never growl, never laugh, never sound evil. The kindness is what makes it frightening. Pause briefly at every ellipsis and leave a full two seconds of silence between paragraphs.
+```
+**ข้อความ**
+```
+นัดของเจ้า... คืนนี้
+
+นานกว่าตึกหลังนี้เสียอีก
+
+คนต่อไป
+
+เขาหายแล้ว... สงบดีไหมเล่า
+
+เหลือทางนี้ทางเดียว... เชิญ
+
+เจ้าอาการหนักขึ้นแล้ว
+
+ขึ้นหรือลงดีล่ะ
+
+หมอไม่ทิ้งคนไข้หรอก
+
+ถึงเวลานัดแล้ว
+```
+
+## ชุด 11: ภพอีกคน (เสียงเดียวกับชุด 4 แต่เบาและเหนื่อย)
+
+**Style**
+```
+Speak Thai naturally in a central Thai accent. A Thai man, 25, slightly higher pitch than most men, someone who has been trapped for years and has given up: exhausted, very quiet, slow, almost whispering, sad and flat, not threatening. Pause briefly at every ellipsis and leave a full two seconds of silence between paragraphs.
+```
+**ข้อความ**
+```
+อย่าตอบคำถามของหมอ
+
+เขากลัวที่ที่ไม่มีคนไข้
+
+ตู้ไฟ... อยู่ชั้นล่างสุด
+
+ผมตอบคำถามเขาไปหมดแล้ว
 ```

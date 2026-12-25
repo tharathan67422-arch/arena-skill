@@ -176,7 +176,7 @@ Speak Thai with a soft Isan accent. An elderly Thai grandmother, 72, tender and 
 Style
 
 ```
-Speak Thai with a gentle Isan accent. The same young man as V01, but flat, slow and evenly spaced, as if every word was cut from a different sentence. No emotion at all. Loudspeaker distortion is added later, so keep the recording clean.
+Speak Thai with a gentle Isan accent. A Thai man, 23, a village boxer, medium pitch, but flat, slow and evenly spaced, as if every word was cut from a different sentence. No emotion at all. Loudspeaker distortion is added later, so keep the recording clean.
 ```
 
 ช่องข้อความ

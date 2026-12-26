@@ -28,7 +28,7 @@ snd('candle',at('A1'),.06,8,.2,.5);[put(fx,filt(clunk(),1800,None),at('A1',x),.0
 snd('underwater',at('A6'),.18,D('A6'),.1,.3);0;goo(at('A6',1.6),1.4,.2,80);drip_(at('A6',.4),.25)
 # --- SC02 ---
 snd('sail',at('B1'),.05,3,.4,.4);snd('crow',at('B1',.7),.10,2.5,.05,.5,pan=.5);[put(fx,filt(clunk(),None,260),at('B2',x),.26) for x in np.arange(1.7,D('B2')-.1,.21)];put(fx,hum(1.6,60),at('B2',1.7),.18,.02,.7);put(fx,sin(880,.2),at('B2',.5),.05,.01,.05)
-drip_(at('B3',1.6),.2);drip_(at('B3',2.2),.16);swish(at('B4',.1),.05);snd('hit',at('B4',.5),.14,None,.01,1);snd('sail',at('B4',.2),.06,2,.2,.3);[wood(at('B6',x),.22) for x in(.1,.35)];snd('mob',at('B6',.1),.09,2.4,.1,.4,hi=1800);swish(at('B8',.1),.07)
+drip_(at('B3',1.6),.2);drip_(at('B3',2.2),.16);swish(at('B4',.1),.05);sting('wood',at('B4',.5),.14);snd('sail',at('B4',.2),.06,2,.2,.3);[wood(at('B6',x),.22) for x in(.1,.35)];snd('mob',at('B6',.1),.09,2.4,.1,.4,hi=1800);swish(at('B8',.1),.07)
 snd('door',at('B9',.1),.16,1.2,.02,.2);steps('B9',.2,4,.36,.07);water_(at('B10',.3),1.7,.05,300,3000);[drip_(at('B10',.6+i*.37),.13,900) for i in range(4)];snd('breath',at('B10',1.95),.10,.8,.05,.2);crowd_('B11','B12',.10);put(fx,noise(.6,1800,6000),at('B12',.9),.05,.05,.05);[put(fx,filt(clunk(),2200,None),at('B12',1.0+.13*i),.10) for i in range(6)]
 # --- SC03 ---
 snd('fgravel',at('C1'),.12,2.7,.1,.3);put(fx,hum(D('C2'),62),at('C2'),.20,.2,.3);snd('sail',at('C2'),.05,2.5,.2,.3);swish(at('C3',.05),.05);[swish(at('C4',i*D('C4')/3),.035) for i in range(3)];water_(at('C5',.6),.8,.05);crowd_('C5','C5',.06);water_(at('C6',.9),D('C6')-1,.08,700,7000);[drip_(at('C6',1.2+i*.31),.09,1000,.3) for i in range(5)];water_(at('C8',.9),1.6,.07,900,7000)

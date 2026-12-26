@@ -96,6 +96,8 @@ on('A1',(c,t,d,T)=>{ Cv(c,'A',[[0, 0,1.6,4, 0,1.4,-8, 54],[d, 0,1.6,2, 0,1.4,-9,
 
 ## 7. เสียง
 
+เสียงเน้นจังหวะใช้ `sting(แบบ, เวลา, ความดัง)`: gong drum wood cluster strings scrape glass water bell gasp crack sub · เสียงไต่ก่อนจุดแรงใช้ `climb(แบบ, เวลา, ความยาว, ความดัง)`: piano string roll breath · จุดใหญ่ของตอนใช้ `big(เวลา, ความดัง)` ไม่เกิน 4 ครั้ง สลับแบบเสมอ ไม่ใช้ `hit` และ `riser` เดิม
+
 เขียนใน `episode/cues.py`
 
 ```python

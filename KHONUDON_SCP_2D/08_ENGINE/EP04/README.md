@@ -15,3 +15,5 @@
 | `docs.py` | สร้างไฟล์บทและกล่องก๊อปวางใหม่ |
 
 ทำซ้ำ: คัดลอก `script.py`, `cues.py`, `reel_cues.py`, `thumb.js` และ `shots/` ไปทับใน `11_PRODUCTION_KIT/episode` (ลบ `01_demo.js`) วางเสียงใน `real/1.wav` ถึง `10.wav` แล้วรัน `kit.py cut build mix render final reel thumb` ทีละคำสั่ง
+
+ฉบับ v3: ตัด A6, B2, B5 ออก เพิ่ม A0 และ B11b เสียง B2 กับ B5 อัดไว้แล้วแต่ไม่ใช้ ถ้าจะรัน `kit.py cut` ใหม่จากไฟล์ดิบ ให้ใช้ `script.py` จาก commit ก่อนหน้า เพราะลำดับประโยคในไฟล์ดิบยังมีสองบรรทัดนี้ `docs.py` จะเขียนกล่องก๊อปวางโดยไม่มีสองบรรทัดนี้เช่นกัน

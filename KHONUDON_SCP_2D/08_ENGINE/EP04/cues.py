@@ -25,7 +25,7 @@ put(fx,hum(cl('K1','M4b'),50),at('K1'),.085,.6,.4);put(fx,hum(cl('M5','M11'),36)
 # --- SC01 เปิดเรื่อง ---
 snd('candle',at('A1'),.06,8,.2,.5);[put(fx,filt(clunk(),1800,None),at('A1',x),.06,pan=(-.5,.4)[i%2]) for i,x in enumerate(np.arange(.2,cl('A1','A2'),.63))];snd('creakwood',at('B11b',.25),.14,1.2,.05,.2);snd('breath',at('B11b',.55),.12,.9,.1,.1);climb('string',at('B11b',.0),1.45,.09)
 [drip_(at('A2',.05+i*.3),.10,760+40*i) for i in range(6)];sting('glass',at('A3',.05),0.26);sizz(at('A3',.2),D('A3')-.3,.06);drip_(at('A3',1.0),.2);heart(at('A2'),cl('A2','A4'),.34,72);0;snd('susp',at('A4',.2),.08,D('A4')-.2,.4,.2);climb('piano',at('A5',.0),1.05-.0,.22);sting('gong',at('A5',1.02),0.47);snd('ghost',at('A5',1.0),.07,1.8,.02,.4,hi=1600)
-sting('strings',at('A0',.0),.5);sting('drum',at('A0',.0),.5);snd('scream2',at('A0',.0),.10,.95,.002,.02,hi=3500);sting('crack',at('A0',.42),.3)
+sting('strings',at('A0',.0),.30);sting('drum',at('A0',.0),.34);snd('scream2',at('A0',.0),.06,.95,.002,.02,hi=3500);sting('crack',at('A0',.42),.2)
 # --- SC02 ---
 snd('sail',at('B1'),.05,3,.4,.4);snd('crow',at('B1',.7),.10,2.5,.05,.5,pan=.5);0
 drip_(at('B3',1.6),.2);drip_(at('B3',2.2),.16);swish(at('B4',.1),.05);sting('wood',at('B4',.5),.14);snd('sail',at('B4',.2),.06,2,.2,.3);[wood(at('B6',x),.22) for x in(.1,.35)];snd('mob',at('B6',.1),.09,2.4,.1,.4,hi=1800);swish(at('B8',.1),.07)

@@ -1,0 +1,2820 @@
+<roblox version="4">
+  <Item class="Lighting" referent="0">
+    <Properties>
+      <string name="Name">Lighting</string>
+      <float name="Brightness">1.5</float>
+      <float name="ClockTime">17.8</float>
+      <token name="Technology">4</token>
+    </Properties>
+  </Item>
+  <Item class="Players" referent="1">
+    <Properties>
+      <string name="Name">Players</string>
+      <bool name="CharacterAutoLoads">false</bool>
+    </Properties>
+  </Item>
+  <Item class="ReplicatedStorage" referent="2">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="3">
+      <Properties>
+        <string name="Name">Shared</string>
+      </Properties>
+      <Item class="ModuleScript" referent="4">
+        <Properties>
+          <string name="Name">Config</string>
+          <string name="Source"><![CDATA[--!strict
+-- ตัวเลขปรับสมดุลเกมทั้งหมดอยู่ไฟล์นี้ แก้ที่นี่ที่เดียว
+local Types = require(script.Parent.Types)
+
+local ghosts: { [Types.GhostKind]: Types.GhostConfig } = {
+	-- กระสือ: ลอยเร็วปานกลาง ตามไม่เลิก
+	Krasue = {
+		displayName = "กระสือ",
+		speed = 13,
+		damage = 30,
+		detectRange = 55,
+		reach = 5,
+		hoverHeight = 6,
+		chaseSeconds = 0,
+		restSeconds = 0,
+	},
+	-- เปรต: ช้าแต่มองเห็นไกลและตีแรง
+	Pret = {
+		displayName = "เปรต",
+		speed = 9,
+		damage = 60,
+		detectRange = 110,
+		reach = 8,
+		hoverHeight = 0,
+		chaseSeconds = 0,
+		restSeconds = 0,
+	},
+	-- นางรำ: รำอยู่กับที่ พอเข้าใกล้จะพุ่งใส่เร็วมากช่วงสั้น ๆ แล้วหยุดพัก
+	NangRam = {
+		displayName = "ผีนางรำ",
+		speed = 22,
+		damage = 45,
+		detectRange = 38,
+		reach = 5,
+		hoverHeight = 0,
+		chaseSeconds = 3.5,
+		restSeconds = 4,
+	},
+}
+
+local upgrades: { [Types.UpgradeId]: Types.UpgradeConfig } = {
+	Speed = {
+		displayName = "ตีนผี",
+		description = "วิ่งเร็วขึ้น",
+		icon = "👟",
+		order = 1,
+		maxLevel = 5,
+		baseCost = 60,
+		costGrowth = 1.7,
+	},
+	Bag = {
+		displayName = "ย่ามใหญ่",
+		description = "ถือผ้ายันต์ได้มากขึ้น",
+		icon = "🎒",
+		order = 2,
+		maxLevel = 5,
+		baseCost = 80,
+		costGrowth = 1.8,
+	},
+	Light = {
+		displayName = "ไฟฉาย",
+		description = "ส่องได้ไกลและสว่างขึ้น",
+		icon = "🔦",
+		order = 3,
+		maxLevel = 4,
+		baseCost = 50,
+		costGrowth = 1.6,
+	},
+	Water = {
+		displayName = "น้ำมนต์",
+		description = "ใช้น้ำมนต์ได้ถี่ขึ้น",
+		icon = "💧",
+		order = 4,
+		maxLevel = 5,
+		baseCost = 70,
+		costGrowth = 1.7,
+	},
+}
+
+return {
+	Round = {
+		intermissionSeconds = 20,
+		nightSeconds = 180,
+		resultSeconds = 8,
+		extraTalismans = 4,
+	},
+	Map = {
+		halfSize = 210,
+		safeRadius = 40, -- ผีเข้าเขตวัดไม่ได้
+		altarRadius = 10,
+		freePoints = 28,
+		seed = 1689,
+	},
+	Rewards = {
+		perDeposit = 10,
+		winBase = 40,
+		winPerNight = 15,
+	},
+	Player = {
+		baseWalkSpeed = 16,
+		walkSpeedPerLevel = 1.5,
+		baseBag = 3,
+		pickupRadius = 6,
+		respawnSeconds = 4,
+		hitCooldown = 1.2,
+	},
+	Water = {
+		radius = 28,
+		stunSeconds = 4,
+		baseCooldown = 25,
+		cooldownPerLevel = 3,
+	},
+	Ghosts = ghosts,
+	Upgrades = upgrades,
+}
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="5">
+        <Properties>
+          <string name="Name">Remotes</string>
+          <string name="Source"><![CDATA[--!strict
+-- รายชื่อ RemoteEvent ทั้งหมด (เซิร์ฟเวอร์เป็นคนสร้าง)
+--   BuyUpgrade  ไคลเอนต์ -> เซิร์ฟเวอร์ (upgradeId: string)
+--   UseWater    ไคลเอนต์ -> เซิร์ฟเวอร์ ()
+--   Notice      เซิร์ฟเวอร์ -> ไคลเอนต์ (text: string, kind: NoticeKind)
+--   Effect      เซิร์ฟเวอร์ -> ไคลเอนต์ (kind: EffectKind, position: Vector3?)
+export type RemoteName = "BuyUpgrade" | "UseWater" | "Notice" | "Effect"
+
+local names: { RemoteName } = { "BuyUpgrade", "UseWater", "Notice", "Effect" }
+
+return {
+	FOLDER = "Remotes",
+	NAMES = names,
+}
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="6">
+        <Properties>
+          <string name="Name">Types</string>
+          <string name="Source"><![CDATA[--!strict
+export type GhostKind = "Krasue" | "Pret" | "NangRam"
+export type UpgradeId = "Speed" | "Bag" | "Light" | "Water"
+export type Phase = "Waiting" | "Intermission" | "Night" | "Won" | "Lost"
+export type NoticeKind = "info" | "good" | "bad"
+export type EffectKind = "Pickup" | "Deposit" | "Water" | "Hit" | "Buy"
+
+export type GhostConfig = {
+	displayName: string,
+	speed: number,
+	damage: number,
+	detectRange: number,
+	reach: number,
+	hoverHeight: number,
+	chaseSeconds: number, -- 0 = ไล่ไม่มีหยุด
+	restSeconds: number,
+}
+
+export type UpgradeConfig = {
+	displayName: string,
+	description: string,
+	icon: string,
+	order: number,
+	maxLevel: number,
+	baseCost: number,
+	costGrowth: number,
+}
+
+export type Levels = { [string]: number }
+
+export type Profile = {
+	version: number,
+	coins: number,
+	bestNight: number,
+	levels: Levels,
+}
+
+return nil
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="Folder" referent="7">
+        <Properties>
+          <string name="Name">Util</string>
+        </Properties>
+        <Item class="ModuleScript" referent="8">
+          <Properties>
+            <string name="Name">Rules</string>
+            <string name="Source"><![CDATA[--!strict
+-- สูตรล้วน ๆ ไม่แตะ Instance จึงทดสอบนอก Studio ได้
+local Shared = script.Parent.Parent
+local Config = require(Shared.Config)
+local Types = require(Shared.Types)
+
+local Rules = {}
+
+function Rules.quota(night: number, playerCount: number): number
+	return math.min(6 + (night - 1) * 2 + (math.max(playerCount, 1) - 1) * 2, 24)
+end
+
+function Rules.ghostCounts(night: number): { [Types.GhostKind]: number }
+	return {
+		Krasue = math.min(2 + math.floor(night / 2), 6),
+		Pret = if night < 2 then 0 else math.min(1 + math.floor((night - 2) / 3), 3),
+		NangRam = if night < 3 then 0 else math.min(1 + math.floor((night - 3) / 2), 5),
+	}
+end
+
+function Rules.ghostSpeedScale(night: number): number
+	return math.min(1 + (night - 1) * 0.04, 1.4)
+end
+
+-- ราคาอัปเกรดจาก level ปัจจุบันไปขั้นถัดไป, nil = เต็มแล้ว
+function Rules.upgradeCost(id: Types.UpgradeId, level: number): number?
+	local upgrade = Config.Upgrades[id]
+	if level >= upgrade.maxLevel then
+		return nil
+	end
+	return math.floor(upgrade.baseCost * upgrade.costGrowth ^ level / 5 + 0.5) * 5
+end
+
+function Rules.walkSpeed(level: number): number
+	return Config.Player.baseWalkSpeed + level * Config.Player.walkSpeedPerLevel
+end
+
+function Rules.bagSize(level: number): number
+	return Config.Player.baseBag + level
+end
+
+function Rules.waterCooldown(level: number): number
+	return Config.Water.baseCooldown - level * Config.Water.cooldownPerLevel
+end
+
+function Rules.winReward(night: number, contributed: boolean): number
+	local full = Config.Rewards.winBase + night * Config.Rewards.winPerNight
+	return if contributed then full else math.floor(full / 2)
+end
+
+return Rules
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="9">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Script" referent="10">
+      <Properties>
+        <string name="Name">Server</string>
+        <token name="RunContext">0</token>
+        <string name="Source"><![CDATA[--!strict
+-- จุดเริ่มต้นฝั่งเซิร์ฟเวอร์: init ทุกระบบให้ครบก่อน แล้วค่อย start
+local Systems = script.Systems
+
+local MapBuilder = require(Systems.MapBuilder)
+local Characters = require(Systems.Characters)
+local Ghosts = require(Systems.Ghosts)
+local HolyWater = require(Systems.HolyWater)
+local PlayerData = require(Systems.PlayerData)
+local Round = require(Systems.Round)
+local Shop = require(Systems.Shop)
+local Talismans = require(Systems.Talismans)
+
+local map = MapBuilder.build(workspace)
+
+Talismans.init(map.talismanPoints)
+Ghosts.init()
+Characters.init()
+Shop.init()
+HolyWater.init()
+
+PlayerData.start()
+Talismans.start()
+Ghosts.start()
+Round.start()
+]]></string>
+      </Properties>
+      <Item class="Folder" referent="11">
+        <Properties>
+          <string name="Name">Systems</string>
+        </Properties>
+        <Item class="ModuleScript" referent="12">
+          <Properties>
+            <string name="Name">Characters</string>
+            <string name="Source"><![CDATA[--!strict
+-- เกิดใหม่, ความเร็ว, ไฟฉาย
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Rules = require(ReplicatedStorage.Shared.Util.Rules)
+local PlayerData = require(script.Parent.PlayerData)
+local Talismans = require(script.Parent.Talismans)
+
+local Characters = {}
+
+function Characters.applyUpgrades(player: Player)
+	local character = player.Character
+	if not character then
+		return
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.WalkSpeed = Rules.walkSpeed(PlayerData.level(player, "Speed"))
+	end
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if root then
+		local light = root:FindFirstChild("Flashlight") :: SpotLight?
+		if not light then
+			local created = Instance.new("SpotLight")
+			created.Name = "Flashlight"
+			created.Face = Enum.NormalId.Front
+			created.Angle = 75
+			created.Color = Color3.fromRGB(255, 240, 205)
+			created.Parent = root
+			light = created
+		end
+		if light then
+			local level = PlayerData.level(player, "Light")
+			light.Range = 36 + level * 6
+			light.Brightness = 2.5 + level * 0.8
+		end
+	end
+end
+
+local function onCharacter(player: Player, character: Model)
+	local humanoid = character:WaitForChild("Humanoid", 10)
+	local root = character:WaitForChild("HumanoidRootPart", 10)
+	if not humanoid or not humanoid:IsA("Humanoid") or not root or not root:IsA("BasePart") then
+		return
+	end
+	Characters.applyUpgrades(player)
+
+	humanoid.Died:Once(function()
+		Talismans.dropAll(player, root.Position)
+		task.wait(Config.Player.respawnSeconds)
+		if player.Parent == Players and player.Character == character then
+			player:LoadCharacter()
+		end
+	end)
+end
+
+function Characters.init()
+	PlayerData.onLoaded(function(player)
+		player.CharacterAdded:Connect(function(character)
+			onCharacter(player, character)
+		end)
+		player:LoadCharacter()
+	end)
+end
+
+return Characters
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="13">
+          <Properties>
+            <string name="Name">Ghosts</string>
+            <string name="Source"><![CDATA[--!strict
+-- สมองผี: เซิร์ฟเวอร์ขยับจุดล่องหน ไคลเอนต์เป็นคนวาดตัวผี (ดู client/Controllers/GhostFX)
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Rules = require(ReplicatedStorage.Shared.Util.Rules)
+local Types = require(ReplicatedStorage.Shared.Types)
+local Net = require(script.Parent.Net)
+local Talismans = require(script.Parent.Talismans)
+
+type Ghost = {
+	kind: Types.GhostKind,
+	config: Types.GhostConfig,
+	root: Part,
+	position: Vector3, -- ระดับพื้น (Y = 0)
+	facing: Vector3,
+	wanderTo: Vector3,
+	stunnedUntil: number,
+	chaseUntil: number,
+	restUntil: number,
+}
+
+local TICK = 1 / 15
+local VERTICAL_REACH = 14 -- ถึงคนที่หลบบนบ้านใต้ถุนสูงด้วย
+
+local Ghosts = {}
+
+local random = Random.new()
+local ghosts: { Ghost } = {}
+local lastHit: { [Player]: number } = {}
+local speedScale = 1
+
+local folder = Instance.new("Folder")
+folder.Name = "Ghosts"
+
+local function flatten(position: Vector3): Vector3
+	return Vector3.new(position.X, 0, position.Z)
+end
+
+local function randomPoint(minRadius: number): Vector3
+	local angle = random:NextNumber(0, math.pi * 2)
+	local radius = random:NextNumber(minRadius, Config.Map.halfSize - 20)
+	return Vector3.new(math.cos(angle) * radius, 0, math.sin(angle) * radius)
+end
+
+local function spawnGhost(kind: Types.GhostKind)
+	local config = Config.Ghosts[kind]
+	local position = randomPoint(110)
+	local root = Instance.new("Part")
+	root.Name = "Ghost"
+	root.Size = Vector3.one
+	root.Transparency = 1
+	root.Anchored = true
+	root.CanCollide = false
+	root.CanTouch = false
+	root.CanQuery = false
+	root.CFrame = CFrame.new(position)
+	root:SetAttribute("Kind", kind)
+	root:SetAttribute("State", "Wander")
+	root.Parent = folder
+	table.insert(ghosts, {
+		kind = kind,
+		config = config,
+		root = root,
+		position = position,
+		facing = Vector3.new(0, 0, -1),
+		wanderTo = randomPoint(Config.Map.safeRadius + 15),
+		stunnedUntil = 0,
+		chaseUntil = 0,
+		restUntil = 0,
+	})
+end
+
+local function nearestTarget(ghost: Ghost, targets: { [Player]: BasePart }): (Player?, number)
+	local best: Player? = nil
+	local bestDistance = ghost.config.detectRange
+	for player, root in targets do
+		local distance = (flatten(root.Position) - ghost.position).Magnitude
+		if distance <= bestDistance then
+			best = player
+			bestDistance = distance
+		end
+	end
+	return best, bestDistance
+end
+
+local function moveToward(ghost: Ghost, goal: Vector3, speed: number, dt: number)
+	local offset = goal - ghost.position
+	if offset.Magnitude < 0.1 then
+		return
+	end
+	ghost.facing = offset.Unit
+	local position = ghost.position + offset.Unit * math.min(speed * dt, offset.Magnitude)
+	-- เขตวัด: ดันออกไปที่ขอบเสมอ
+	local limit = Config.Map.safeRadius + 2
+	if position.Magnitude < limit then
+		position = if position.Magnitude > 0.01 then position.Unit * limit else Vector3.new(limit, 0, 0)
+	end
+	ghost.position = position
+end
+
+local function hit(ghost: Ghost, player: Player, now: number)
+	if now - (lastHit[player] or 0) < Config.Player.hitCooldown then
+		return
+	end
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		return
+	end
+	lastHit[player] = now
+	humanoid:TakeDamage(ghost.config.damage)
+	Net.effect(player, "Hit", ghost.position)
+	if humanoid.Health <= 0 then
+		Net.noticeAll(
+			`{player.DisplayName} โดน{ghost.config.displayName}หลอกจนสิ้นสติ!`,
+			"bad"
+		)
+	end
+end
+
+local function think(ghost: Ghost, targets: { [Player]: BasePart }, now: number, dt: number): string
+	if now < ghost.stunnedUntil then
+		return "Stunned"
+	end
+	local config = ghost.config
+	local speed = config.speed * speedScale
+	local bursts = config.chaseSeconds > 0
+
+	if bursts then
+		if ghost.chaseUntil > 0 and now >= ghost.chaseUntil then
+			ghost.chaseUntil = 0
+			ghost.restUntil = now + config.restSeconds
+		end
+		if now < ghost.restUntil then
+			return "Rest"
+		end
+	end
+
+	local player, distance = nearestTarget(ghost, targets)
+	if player then
+		if bursts and ghost.chaseUntil == 0 then
+			ghost.chaseUntil = now + config.chaseSeconds
+		end
+		local root = targets[player]
+		moveToward(ghost, flatten(root.Position), speed, dt)
+		if distance <= config.reach and root.Position.Y < VERTICAL_REACH then
+			hit(ghost, player, now)
+		end
+		return "Chase"
+	end
+
+	if (ghost.wanderTo - ghost.position).Magnitude < 4 then
+		ghost.wanderTo = randomPoint(Config.Map.safeRadius + 15)
+	end
+	moveToward(ghost, ghost.wanderTo, speed * (if bursts then 0.15 else 0.5), dt)
+	return "Wander"
+end
+
+local function step(dt: number)
+	local now = os.clock()
+	local targets: { [Player]: BasePart } = {}
+	for _, player in Players:GetPlayers() do
+		local root = Talismans.rootOf(player)
+		if root and flatten(root.Position).Magnitude > Config.Map.safeRadius then
+			targets[player] = root
+		end
+	end
+	for _, ghost in ghosts do
+		local state = think(ghost, targets, now, dt)
+		if ghost.root:GetAttribute("State") ~= state then
+			ghost.root:SetAttribute("State", state)
+		end
+		local position = ghost.position + Vector3.new(0, ghost.config.hoverHeight, 0)
+		ghost.root.CFrame = CFrame.lookAt(position, position + ghost.facing)
+	end
+end
+
+function Ghosts.begin(night: number)
+	Ghosts.finish()
+	speedScale = Rules.ghostSpeedScale(night)
+	for kind, count in Rules.ghostCounts(night) do
+		for _ = 1, count do
+			spawnGhost(kind :: any)
+		end
+	end
+end
+
+function Ghosts.finish()
+	table.clear(ghosts)
+	folder:ClearAllChildren()
+end
+
+function Ghosts.stunAround(center: Vector3, radius: number, seconds: number): number
+	local count = 0
+	local stunnedUntil = os.clock() + seconds
+	for _, ghost in ghosts do
+		if (ghost.position - flatten(center)).Magnitude <= radius then
+			ghost.stunnedUntil = stunnedUntil
+			ghost.chaseUntil = 0
+			count += 1
+		end
+	end
+	return count
+end
+
+function Ghosts.init()
+	folder.Parent = workspace
+	Players.PlayerRemoving:Connect(function(player)
+		lastHit[player] = nil
+	end)
+end
+
+function Ghosts.start()
+	local elapsed = 0
+	RunService.Heartbeat:Connect(function(dt)
+		elapsed += dt
+		if elapsed >= TICK then
+			if #ghosts > 0 then
+				step(math.min(elapsed, 0.25))
+			end
+			elapsed = 0
+		end
+	end)
+end
+
+return Ghosts
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="14">
+          <Properties>
+            <string name="Name">HolyWater</string>
+            <string name="Source"><![CDATA[--!strict
+-- น้ำมนต์: ทำให้ผีรอบตัวหยุดนิ่ง เซิร์ฟเวอร์เป็นคนคุมคูลดาวน์
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Rules = require(ReplicatedStorage.Shared.Util.Rules)
+local Ghosts = require(script.Parent.Ghosts)
+local Net = require(script.Parent.Net)
+local PlayerData = require(script.Parent.PlayerData)
+local Talismans = require(script.Parent.Talismans)
+
+local HolyWater = {}
+
+local readyAt: { [Player]: number } = {}
+
+local function use(player: Player)
+	local root = Talismans.rootOf(player)
+	local now = workspace:GetServerTimeNow()
+	if not root or workspace:GetAttribute("Phase") ~= "Night" or now < (readyAt[player] or 0) then
+		return
+	end
+	local cooldown = Rules.waterCooldown(PlayerData.level(player, "Water"))
+	readyAt[player] = now + cooldown
+	player:SetAttribute("WaterCooldown", cooldown)
+	player:SetAttribute("WaterReadyAt", now + cooldown)
+
+	local count = Ghosts.stunAround(root.Position, Config.Water.radius, Config.Water.stunSeconds)
+	Net.effectAll("Water", root.Position)
+	if count > 0 then
+		Net.notice(player, `น้ำมนต์สะกดผีได้ {count} ตน!`, "good")
+	end
+end
+
+function HolyWater.init()
+	Net.on("UseWater", 2, 3, use)
+	Players.PlayerRemoving:Connect(function(player)
+		readyAt[player] = nil
+	end)
+end
+
+return HolyWater
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="15">
+          <Properties>
+            <string name="Name">MapBuilder</string>
+            <string name="Source"><![CDATA[--!strict
+-- สร้างหมู่บ้านทั้งหมดด้วยโค้ด (วัดอยู่ที่จุด 0,0,0 พื้นอยู่ที่ Y = 0)
+local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+
+local MapBuilder = {}
+
+export type BuiltMap = { talismanPoints: { Vector3 } }
+
+local HALF = Config.Map.halfSize
+local WOOD = Color3.fromRGB(104, 70, 44)
+local DARK_WOOD = Color3.fromRGB(72, 47, 31)
+local ROOF = Color3.fromRGB(122, 52, 36)
+local GOLD = Color3.fromRGB(226, 176, 62)
+local STONE = Color3.fromRGB(150, 146, 138)
+
+type Look = {
+	color: Color3,
+	material: Enum.Material?,
+	shape: Enum.PartType?,
+	transparency: number?,
+	ghostly: boolean?, -- เดินทะลุได้
+}
+
+local function finish(part: BasePart, cframe: CFrame, size: Vector3, look: Look, parent: Instance)
+	part.Anchored = true
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	part.Size = size
+	part.CFrame = cframe
+	part.Color = look.color
+	part.Material = look.material or Enum.Material.SmoothPlastic
+	part.Transparency = look.transparency or 0
+	part.CanCollide = not look.ghostly
+	part.Parent = parent
+end
+
+local function block(parent: Instance, cframe: CFrame, size: Vector3, look: Look): Part
+	local part = Instance.new("Part")
+	if look.shape then
+		part.Shape = look.shape
+	end
+	finish(part, cframe, size, look, parent)
+	return part
+end
+
+-- เสากลมแนวตั้ง
+local function pole(parent: Instance, base: CFrame, height: number, width: number, look: Look): Part
+	look.shape = Enum.PartType.Cylinder
+	return block(
+		parent,
+		base * CFrame.new(0, height / 2, 0) * CFrame.Angles(0, 0, math.pi / 2),
+		Vector3.new(height, width, width),
+		look
+	)
+end
+
+-- หลังคาจั่ว สันหลังคาขนานแกน X, base = กลางขอบล่าง
+local function gable(
+	parent: Instance,
+	base: CFrame,
+	length: number,
+	width: number,
+	height: number,
+	look: Look
+)
+	for _, turn in { 0, math.pi } do
+		local wedge = Instance.new("WedgePart")
+		finish(
+			wedge,
+			base * CFrame.Angles(0, turn, 0) * CFrame.new(0, height / 2, -width / 4),
+			Vector3.new(length, height, width / 2),
+			look,
+			parent
+		)
+	end
+end
+
+local function glow(part: Instance, range: number, brightness: number, color: Color3)
+	local light = Instance.new("PointLight")
+	light.Range = range
+	light.Brightness = brightness
+	light.Color = color
+	light.Parent = part
+end
+
+local function folderIn(parent: Instance, name: string): Folder
+	local folder = Instance.new("Folder")
+	folder.Name = name
+	folder.Parent = parent
+	return folder
+end
+
+local FLAME = Color3.fromRGB(255, 164, 72)
+
+local function torch(parent: Instance, x: number, z: number)
+	pole(parent, CFrame.new(x, 0, z), 7, 0.6, { color = DARK_WOOD, material = Enum.Material.Wood })
+	local flame = block(parent, CFrame.new(x, 7.6, z), Vector3.new(1.2, 1.6, 1.2), {
+		color = FLAME,
+		material = Enum.Material.Neon,
+		shape = Enum.PartType.Ball,
+		ghostly = true,
+	})
+	glow(flame, 26, 1.4, FLAME)
+end
+
+local function buildGround(parent: Instance)
+	block(parent, CFrame.new(0, -2, 0), Vector3.new(HALF * 2 + 40, 4, HALF * 2 + 40), {
+		color = Color3.fromRGB(72, 92, 52),
+		material = Enum.Material.Grass,
+	})
+	local path: Look = { color = Color3.fromRGB(126, 98, 68), material = Enum.Material.Ground }
+	block(parent, CFrame.new(0, 0, 0), Vector3.new(12, 0.3, HALF * 2), path)
+	block(parent, CFrame.new(0, 0.02, 0), Vector3.new(HALF * 2, 0.3, 12), path)
+	-- กำแพงล่องหน + รั้วไผ่รอบหมู่บ้าน
+	for index = 0, 3 do
+		local side = CFrame.Angles(0, index * math.pi / 2, 0)
+		block(parent, side * CFrame.new(0, 40, HALF + 2), Vector3.new(HALF * 2 + 8, 80, 2), {
+			color = STONE,
+			transparency = 1,
+		})
+		for _, y in { 2, 4.5 } do
+			block(parent, side * CFrame.new(0, y, HALF), Vector3.new(HALF * 2, 0.5, 0.5), {
+				color = Color3.fromRGB(150, 130, 78),
+				material = Enum.Material.Wood,
+			})
+		end
+		for offset = -HALF, HALF, 14 do
+			block(parent, side * CFrame.new(offset, 3, HALF), Vector3.new(0.8, 6, 0.8), {
+				color = Color3.fromRGB(140, 120, 70),
+				material = Enum.Material.Wood,
+			})
+		end
+	end
+end
+
+local function buildTemple(parent: Instance)
+	for tier = 0, 2 do
+		block(parent, CFrame.new(0, tier + 0.5, 0), Vector3.new(46 - tier * 3, 1, 38 - tier * 3), {
+			color = if tier == 2 then Color3.fromRGB(196, 186, 168) else STONE,
+			material = Enum.Material.Slate,
+		})
+	end
+	for _, x in { -17, -6, 6, 17 } do
+		for _, z in { -13, 13 } do
+			pole(parent, CFrame.new(x, 3, z), 14, 2, { color = Color3.fromRGB(150, 38, 34) })
+			pole(parent, CFrame.new(x, 3, z), 1.5, 2.8, { color = GOLD, material = Enum.Material.Metal })
+			pole(parent, CFrame.new(x, 15.5, z), 1.5, 2.8, { color = GOLD, material = Enum.Material.Metal })
+		end
+	end
+	-- หลังคาซ้อนชั้น
+	block(
+		parent,
+		CFrame.new(0, 17.5, 0),
+		Vector3.new(44, 1, 34),
+		{ color = GOLD, material = Enum.Material.Metal }
+	)
+	for tier = 0, 2 do
+		local length = 44 - tier * 11
+		gable(parent, CFrame.new(0, 18 + tier * 3.2, 0), length, 36 - tier * 7, 12 - tier * 0.5, {
+			color = if tier % 2 == 0 then Color3.fromRGB(168, 62, 34) else Color3.fromRGB(38, 92, 62),
+			material = Enum.Material.Slate,
+		})
+		for _, side in { -1, 1 } do
+			-- ช่อฟ้า
+			block(
+				parent,
+				CFrame.new(side * length / 2, 31.5 + tier * 2.7, 0) * CFrame.Angles(0, 0, -side * 0.4),
+				Vector3.new(0.8, 5, 0.8),
+				{ color = GOLD, material = Enum.Material.Metal }
+			)
+		end
+	end
+	-- แท่นถวายผ้ายันต์
+	for tier = 0, 2 do
+		block(parent, CFrame.new(0, 3.4 + tier * 0.8, 0), Vector3.new(8 - tier * 2, 0.8, 8 - tier * 2), {
+			color = if tier == 1 then Color3.fromRGB(150, 38, 34) else GOLD,
+			material = Enum.Material.Metal,
+		})
+	end
+	local orb = block(parent, CFrame.new(0, 8, 0), Vector3.new(2.4, 2.4, 2.4), {
+		color = Color3.fromRGB(255, 220, 120),
+		material = Enum.Material.Neon,
+		shape = Enum.PartType.Ball,
+		ghostly = true,
+	})
+	orb.Name = "AltarOrb"
+	glow(orb, 45, 1.8, Color3.fromRGB(255, 206, 120))
+	-- ลำแสงบอกทางกลับวัด
+	local beam = pole(parent, CFrame.new(0, 40, 0), 220, 3, {
+		color = Color3.fromRGB(255, 214, 120),
+		material = Enum.Material.Neon,
+		transparency = 0.75,
+		ghostly = true,
+	})
+	beam.CastShadow = false
+
+	for _, x in { -12, 12 } do
+		for _, z in { -7, 7 } do
+			local spawnLocation = Instance.new("SpawnLocation")
+			finish(
+				spawnLocation,
+				CFrame.new(x, 3.05, z),
+				Vector3.new(5, 0.1, 5),
+				{ color = GOLD, transparency = 1 },
+				parent
+			)
+			spawnLocation.Neutral = true
+			spawnLocation.Duration = 0
+		end
+	end
+	-- เทียนล้อมเขตปลอดภัย
+	for index = 0, 31 do
+		local angle = index / 32 * math.pi * 2
+		local x, z = math.cos(angle) * Config.Map.safeRadius, math.sin(angle) * Config.Map.safeRadius
+		pole(parent, CFrame.new(x, 0, z), 1.6, 0.6, { color = Color3.fromRGB(240, 226, 190), ghostly = true })
+		local flame = block(parent, CFrame.new(x, 2, z), Vector3.new(0.6, 0.6, 0.6), {
+			color = FLAME,
+			material = Enum.Material.Neon,
+			shape = Enum.PartType.Ball,
+			ghostly = true,
+		})
+		if index % 4 == 0 then
+			glow(flame, 16, 1, FLAME)
+		end
+	end
+end
+
+-- บ้านใต้ถุนสูง หันหน้า (แกน -Z) ตาม at, คืนจุดบนพื้นบ้าน
+local function buildHouse(parent: Instance, at: CFrame, lit: boolean): Vector3
+	local model = Instance.new("Model")
+	model.Name = "House"
+	local wood: Look = { color = WOOD, material = Enum.Material.WoodPlanks }
+	for _, x in { -9, 0, 9 } do
+		for _, z in { -6, 6 } do
+			block(model, at * CFrame.new(x, 4, z), Vector3.new(1.2, 8, 1.2), {
+				color = DARK_WOOD,
+				material = Enum.Material.Wood,
+			})
+		end
+	end
+	block(model, at * CFrame.new(0, 8.4, -1.5), Vector3.new(21, 0.8, 18), wood)
+	-- ผนัง: หลัง ข้าง และหน้าเว้นประตูกว้าง 6
+	block(model, at * CFrame.new(0, 13.3, 7), Vector3.new(20, 9, 0.6), wood)
+	for _, side in { -1, 1 } do
+		block(model, at * CFrame.new(side * 10, 13.3, 1), Vector3.new(0.6, 9, 12.6), wood)
+		block(model, at * CFrame.new(side * 6.5, 13.3, -5), Vector3.new(7, 9, 0.6), wood)
+	end
+	block(model, at * CFrame.new(0, 17, -5), Vector3.new(6, 1.6, 0.6), wood)
+	gable(model, at * CFrame.new(0, 17.8, 0), 25, 23, 8, { color = ROOF, material = Enum.Material.Slate })
+	-- บันได 8 ขั้น ขั้นละ 1.1
+	for index = 1, 8 do
+		block(
+			model,
+			at * CFrame.new(0, index * 1.1 - 0.55, -10.5 - (8 - index) * 1.6 - 0.8),
+			Vector3.new(6, 1.1, 1.6),
+			wood
+		)
+	end
+	if lit then
+		local lantern = block(model, at * CFrame.new(5, 15.5, -7), Vector3.new(1.2, 1.6, 1.2), {
+			color = FLAME,
+			material = Enum.Material.Neon,
+			ghostly = true,
+		})
+		glow(lantern, 28, 1.2, FLAME)
+	end
+	model.Parent = parent
+	return (at * CFrame.new(0, 8.8, 2)).Position
+end
+
+local function buildTree(parent: Instance, random: Random, x: number, z: number)
+	local height = random:NextNumber(12, 20)
+	local base = CFrame.new(x, 0, z) * CFrame.Angles(0, random:NextNumber(0, 6), 0)
+	pole(parent, base, height, 1.8, { color = DARK_WOOD, material = Enum.Material.Wood })
+	if random:NextNumber() < 0.3 then
+		-- ต้นไม้ตาย
+		for index = 1, 4 do
+			local branch = base
+				* CFrame.new(0, height * (0.55 + index * 0.1), 0)
+				* CFrame.Angles(0, index * 1.9, 0)
+				* CFrame.Angles(0.7, 0, 0)
+			block(parent, branch * CFrame.new(0, 3, 0), Vector3.new(0.6, 7, 0.6), {
+				color = DARK_WOOD,
+				material = Enum.Material.Wood,
+				ghostly = true,
+			})
+		end
+		return
+	end
+	for index = 1, 3 do
+		local size = random:NextNumber(9, 13)
+		local angle = index * 2.1
+		block(
+			parent,
+			base * CFrame.new(math.cos(angle) * 3, height + index - 1, math.sin(angle) * 3),
+			Vector3.one * size,
+			{
+				color = Color3.fromRGB(38, random:NextInteger(62, 84), 40),
+				material = Enum.Material.Grass,
+				shape = Enum.PartType.Ball,
+				ghostly = true,
+			}
+		)
+	end
+end
+
+local function buildChedi(parent: Instance, x: number, z: number, scale: number)
+	local look: Look = { color = Color3.fromRGB(176, 170, 156), material = Enum.Material.Concrete }
+	local y = 0
+	for index, width in { 6, 4.8, 3.6, 2.4, 1.4, 0.7 } do
+		local height = (if index <= 3 then 1.2 else 2) * scale
+		block(
+			parent,
+			CFrame.new(x, y + height / 2, z),
+			Vector3.new(width * scale, height, width * scale),
+			look
+		)
+		y += height
+	end
+end
+
+local function buildSpiritHouse(parent: Instance, x: number, z: number)
+	pole(parent, CFrame.new(x, 0, z), 5, 0.9, { color = STONE, material = Enum.Material.Concrete })
+	block(parent, CFrame.new(x, 5.2, z), Vector3.new(4, 0.4, 4), { color = GOLD })
+	block(parent, CFrame.new(x, 6.6, z), Vector3.new(2.4, 2.4, 2.4), { color = Color3.fromRGB(150, 38, 34) })
+	gable(parent, CFrame.new(x, 7.8, z), 3.6, 3.8, 2.4, { color = GOLD })
+	local candle = block(parent, CFrame.new(x, 5.8, z - 1.6), Vector3.new(0.4, 0.8, 0.4), {
+		color = Color3.fromRGB(255, 70, 50),
+		material = Enum.Material.Neon,
+		ghostly = true,
+	})
+	glow(candle, 14, 1, Color3.fromRGB(255, 80, 60))
+end
+
+local function buildRiceField(parent: Instance, x: number, z: number)
+	block(parent, CFrame.new(x, 0.05, z), Vector3.new(44, 0.3, 34), {
+		color = Color3.fromRGB(70, 60, 44),
+		material = Enum.Material.Mud,
+	})
+	for row = -4, 4 do
+		block(parent, CFrame.new(x, 1.3, z + row * 3.6), Vector3.new(42, 2.4, 0.8), {
+			color = Color3.fromRGB(158, 148, 70),
+			material = Enum.Material.Grass,
+			ghostly = true,
+		})
+	end
+end
+
+local function setupAtmosphere()
+	local atmosphere = Instance.new("Atmosphere")
+	atmosphere.Density = 0.38
+	atmosphere.Haze = 1.6
+	atmosphere.Color = Color3.fromRGB(120, 126, 150)
+	atmosphere.Decay = Color3.fromRGB(60, 58, 80)
+	atmosphere.Parent = Lighting
+	local bloom = Instance.new("BloomEffect")
+	bloom.Intensity = 0.5
+	bloom.Size = 20
+	bloom.Threshold = 1.2
+	bloom.Parent = Lighting
+end
+
+function MapBuilder.build(parent: Instance): BuiltMap
+	local random = Random.new(Config.Map.seed)
+	local map = folderIn(parent, "Map")
+	local talismanPoints: { Vector3 } = {}
+	local occupied: { { x: number, z: number, radius: number } } = {}
+
+	local function isFree(x: number, z: number, radius: number): boolean
+		if math.abs(x) < 7 + radius or math.abs(z) < 7 + radius then
+			return false -- ถนน
+		end
+		if math.sqrt(x * x + z * z) < Config.Map.safeRadius + 6 + radius then
+			return false
+		end
+		for _, spot in occupied do
+			if math.sqrt((x - spot.x) ^ 2 + (z - spot.z) ^ 2) < spot.radius + radius then
+				return false
+			end
+		end
+		return true
+	end
+
+	-- สุ่มหาที่ว่าง ลองจำกัดครั้งเพื่อไม่ให้ค้าง
+	local function place(count: number, radius: number, builder: (x: number, z: number, index: number) -> ())
+		local limit = HALF - 8 - radius
+		for index = 1, count do
+			for _ = 1, 60 do
+				local x, z = random:NextNumber(-limit, limit), random:NextNumber(-limit, limit)
+				if isFree(x, z, radius) then
+					table.insert(occupied, { x = x, z = z, radius = radius })
+					builder(x, z, index)
+					break
+				end
+			end
+		end
+	end
+
+	setupAtmosphere()
+	buildGround(folderIn(map, "Ground"))
+	buildTemple(folderIn(map, "Temple"))
+
+	local torches = folderIn(map, "Torches")
+	for distance = 62, HALF - 10, 34 do
+		for _, sign in { -1, 1 } do
+			torch(torches, 8, sign * distance)
+			torch(torches, sign * distance, 8)
+		end
+	end
+
+	local houses = folderIn(map, "Houses")
+	place(12, 24, function(x, z, index)
+		-- หันหน้าเข้าหาวัด
+		local at = CFrame.lookAt(Vector3.new(x, 0, z), Vector3.zero)
+		table.insert(talismanPoints, buildHouse(houses, at, index % 2 == 0))
+	end)
+
+	local scenery = folderIn(map, "Scenery")
+	place(4, 28, function(x, z)
+		buildRiceField(scenery, x, z)
+	end)
+	place(9, 6, function(x, z)
+		buildChedi(scenery, x, z, random:NextNumber(0.8, 1.5))
+	end)
+	place(6, 4, function(x, z)
+		buildSpiritHouse(scenery, x, z)
+	end)
+	place(Config.Map.freePoints, 5, function(x, z)
+		table.insert(talismanPoints, Vector3.new(x, 0, z))
+	end)
+	place(70, 5, function(x, z)
+		buildTree(scenery, random, x, z)
+	end)
+
+	return { talismanPoints = talismanPoints }
+end
+
+return MapBuilder
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="16">
+          <Properties>
+            <string name="Name">Net</string>
+            <string name="Source"><![CDATA[--!strict
+-- สร้าง RemoteEvent และจำกัดความถี่การยิงของผู้เล่นแต่ละคน
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Types = require(ReplicatedStorage.Shared.Types)
+
+type Bucket = { tokens: number, last: number }
+
+local Net = {}
+
+local events: { [string]: RemoteEvent } = {}
+local buckets: { [Player]: { [string]: Bucket } } = {}
+
+local folder = Instance.new("Folder")
+folder.Name = Remotes.FOLDER
+for _, name in Remotes.NAMES do
+	local event = Instance.new("RemoteEvent")
+	event.Name = name
+	event.Parent = folder
+	events[name] = event
+end
+folder.Parent = ReplicatedStorage
+
+local function allow(player: Player, key: string, ratePerSecond: number, burst: number): boolean
+	local now = os.clock()
+	local mine = buckets[player]
+	if not mine then
+		if player.Parent ~= Players then
+			return false
+		end
+		mine = {}
+		buckets[player] = mine
+	end
+	local bucket = mine[key]
+	if not bucket then
+		bucket = { tokens = burst, last = now }
+		mine[key] = bucket
+	end
+	bucket.tokens = math.min(burst, bucket.tokens + (now - bucket.last) * ratePerSecond)
+	bucket.last = now
+	if bucket.tokens < 1 then
+		return false
+	end
+	bucket.tokens -= 1
+	return true
+end
+
+function Net.on(
+	name: Remotes.RemoteName,
+	ratePerSecond: number,
+	burst: number,
+	handler: (Player, unknown) -> ()
+)
+	events[name].OnServerEvent:Connect(function(player: Player, argument: unknown)
+		if allow(player, name, ratePerSecond, burst) then
+			handler(player, argument)
+		end
+	end)
+end
+
+function Net.notice(player: Player, text: string, kind: Types.NoticeKind)
+	events.Notice:FireClient(player, text, kind)
+end
+
+function Net.noticeAll(text: string, kind: Types.NoticeKind)
+	events.Notice:FireAllClients(text, kind)
+end
+
+function Net.effect(player: Player, kind: Types.EffectKind, position: Vector3?)
+	events.Effect:FireClient(player, kind, position)
+end
+
+function Net.effectAll(kind: Types.EffectKind, position: Vector3?)
+	events.Effect:FireAllClients(kind, position)
+end
+
+Players.PlayerRemoving:Connect(function(player)
+	buckets[player] = nil
+end)
+
+return Net
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="17">
+          <Properties>
+            <string name="Name">PlayerData</string>
+            <string name="Source"><![CDATA[--!strict
+-- โหลด/เซฟข้อมูลผู้เล่น: UpdateAsync + retry + session lock + autosave + BindToClose
+local DataStoreService = game:GetService("DataStoreService")
+local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Types = require(ReplicatedStorage.Shared.Types)
+
+type Profile = Types.Profile
+type Session = { profile: Profile, saving: boolean }
+
+local STORE_NAME = "PlayerData_v1"
+local VERSION = 1
+local AUTOSAVE_SECONDS = 60
+local LOCK_STALE_SECONDS = 180
+local LOAD_ATTEMPTS = 5
+
+-- ไม่ใช้ JobId เพราะใน Studio เป็นค่าว่าง
+local SERVER_ID = HttpService:GenerateGUID(false)
+
+local PlayerData = {}
+
+local sessions: { [Player]: Session } = {}
+local loadedCallbacks: { (Player) -> () } = {}
+local store: DataStore? = nil
+local closing = false
+
+local function keyFor(player: Player): string
+	return `player_{player.UserId}`
+end
+
+local function newProfile(): Profile
+	return { version = VERSION, coins = 0, bestNight = 0, levels = {} }
+end
+
+local function readNumber(value: unknown, default: number): number
+	if typeof(value) == "number" and value == value and value >= 0 then
+		return math.floor(value)
+	end
+	return default
+end
+
+local function decode(saved: any): Profile
+	local profile = newProfile()
+	if typeof(saved) ~= "table" then
+		return profile
+	end
+	profile.coins = readNumber(saved.coins, 0)
+	profile.bestNight = readNumber(saved.bestNight, 0)
+	if typeof(saved.levels) == "table" then
+		for id, upgrade in Config.Upgrades do
+			profile.levels[id] = math.min(readNumber(saved.levels[id], 0), upgrade.maxLevel)
+		end
+	end
+	return profile
+end
+
+-- คืน profile ถ้าจองสำเร็จ, nil ถ้าโหลดไม่ได้หรือเซิร์ฟเวอร์อื่นยังถืออยู่
+local function claim(dataStore: DataStore, player: Player): Profile?
+	for attempt = 1, LOAD_ATTEMPTS do
+		local claimed: Profile? = nil
+		local ok, err = pcall(function()
+			dataStore:UpdateAsync(keyFor(player), function(current: any)
+				claimed = nil
+				local record = if typeof(current) == "table" then current else {}
+				local lock = record.lock
+				if
+					typeof(lock) == "table"
+					and lock.server ~= SERVER_ID
+					and os.time() - readNumber(lock.time, 0) < LOCK_STALE_SECONDS
+				then
+					return nil
+				end
+				record.lock = { server = SERVER_ID, time = os.time() }
+				claimed = decode(record.data)
+				return record
+			end)
+		end)
+		if ok and claimed then
+			return claimed
+		end
+		if not ok then
+			warn(
+				`[PlayerData] โหลดครั้งที่ {attempt} ไม่สำเร็จ: {err}`
+			)
+		end
+		if attempt < LOAD_ATTEMPTS then
+			task.wait(2 ^ attempt)
+			if player.Parent ~= Players then
+				return nil
+			end
+		end
+	end
+	return nil
+end
+
+local function write(player: Player, profile: Profile, release: boolean)
+	local dataStore = store
+	if not dataStore then
+		return
+	end
+	for attempt = 1, 4 do
+		local ok, err = pcall(function()
+			dataStore:UpdateAsync(keyFor(player), function(current: any)
+				local record = if typeof(current) == "table" then current else {}
+				local lock = record.lock
+				if typeof(lock) == "table" and lock.server ~= SERVER_ID then
+					return nil -- เซิร์ฟเวอร์อื่นรับช่วงไปแล้ว ห้ามเขียนทับ
+				end
+				record.data = {
+					version = profile.version,
+					coins = profile.coins,
+					bestNight = profile.bestNight,
+					levels = table.clone(profile.levels),
+				}
+				record.lock = if release then nil else { server = SERVER_ID, time = os.time() }
+				return record
+			end)
+		end)
+		if ok then
+			return
+		end
+		warn(`[PlayerData] เซฟครั้งที่ {attempt} ไม่สำเร็จ: {err}`)
+		if attempt < 4 then
+			task.wait(2 ^ (attempt - 1))
+		end
+	end
+end
+
+-- ค่าที่ไคลเอนต์ใช้แสดงผล ส่งผ่าน Attribute (เซิร์ฟเวอร์ไม่เคยอ่านกลับ)
+local function publish(player: Player, profile: Profile)
+	player:SetAttribute("Coins", profile.coins)
+	for id in Config.Upgrades do
+		player:SetAttribute(`Level{id}`, profile.levels[id] or 0)
+	end
+	local stats = player:FindFirstChild("leaderstats")
+	if stats then
+		(stats:FindFirstChild("เหรียญ") :: IntValue).Value = profile.coins;
+		(stats:FindFirstChild("คืนสูงสุด") :: IntValue).Value = profile.bestNight
+	end
+end
+
+local function createLeaderstats(player: Player)
+	local stats = Instance.new("Folder")
+	stats.Name = "leaderstats"
+	for _, name in { "เหรียญ", "คืนสูงสุด" } do
+		local value = Instance.new("IntValue")
+		value.Name = name
+		value.Parent = stats
+	end
+	stats.Parent = player
+end
+
+local function onPlayerAdded(player: Player)
+	local profile: Profile?
+	if store then
+		profile = claim(store, player)
+	else
+		profile = newProfile()
+	end
+
+	if not profile then
+		-- ห้ามปล่อยให้เล่นด้วยข้อมูลเปล่า ไม่งั้นจะเซฟทับของจริง
+		if player.Parent == Players then
+			player:Kick(
+				"โหลดข้อมูลไม่สำเร็จ กรุณาเข้าเกมใหม่อีกครั้งในสักครู่"
+			)
+		end
+		return
+	end
+	if player.Parent ~= Players or closing then
+		write(player, profile, true)
+		return
+	end
+
+	sessions[player] = { profile = profile, saving = false }
+	createLeaderstats(player)
+	publish(player, profile)
+	for _, callback in loadedCallbacks do
+		task.spawn(callback, player)
+	end
+
+	while true do
+		task.wait(AUTOSAVE_SECONDS + player.UserId % 10)
+		local session = sessions[player]
+		if not session then
+			return
+		end
+		session.saving = true
+		write(player, session.profile, false)
+		session.saving = false
+	end
+end
+
+local function release(player: Player)
+	local session = sessions[player]
+	if not session then
+		return
+	end
+	sessions[player] = nil
+	-- รอ autosave ที่ค้างอยู่ก่อน ไม่งั้นมันอาจจองล็อกกลับหลังเราปล่อย
+	while session.saving do
+		task.wait(0.1)
+	end
+	write(player, session.profile, true)
+end
+
+function PlayerData.get(player: Player): Profile?
+	local session = sessions[player]
+	return if session then session.profile else nil
+end
+
+function PlayerData.level(player: Player, id: Types.UpgradeId): number
+	local profile = PlayerData.get(player)
+	return if profile then profile.levels[id] or 0 else 0
+end
+
+function PlayerData.addCoins(player: Player, amount: number)
+	local profile = PlayerData.get(player)
+	if profile then
+		profile.coins += amount
+		publish(player, profile)
+	end
+end
+
+function PlayerData.recordNight(player: Player, night: number)
+	local profile = PlayerData.get(player)
+	if profile and night > profile.bestNight then
+		profile.bestNight = night
+		publish(player, profile)
+	end
+end
+
+-- หักเงินและเพิ่มเลเวลในขั้นตอนเดียว ไม่มี yield คั่น
+function PlayerData.buyLevel(player: Player, id: Types.UpgradeId, cost: number): boolean
+	local profile = PlayerData.get(player)
+	if not profile or profile.coins < cost then
+		return false
+	end
+	profile.coins -= cost
+	profile.levels[id] = (profile.levels[id] or 0) + 1
+	publish(player, profile)
+	return true
+end
+
+function PlayerData.onLoaded(callback: (Player) -> ())
+	table.insert(loadedCallbacks, callback)
+end
+
+function PlayerData.start()
+	local ok, result = pcall(function()
+		return DataStoreService:GetDataStore(STORE_NAME)
+	end)
+	if ok and RunService:IsStudio() then
+		-- ใน Studio ถ้าไม่ได้เปิด API access จะอ่านไม่ได้ ให้เล่นแบบไม่เซฟแทน
+		ok, result = pcall(function()
+			local dataStore = result :: DataStore
+			dataStore:GetAsync("studio_probe")
+			return dataStore
+		end)
+	end
+	if ok then
+		store = result :: DataStore
+	elseif RunService:IsStudio() then
+		warn(
+			"[PlayerData] Studio ใช้ DataStore ไม่ได้ รอบนี้เล่นได้ปกติแต่จะไม่เซฟ"
+		)
+	else
+		error(`[PlayerData] เปิด DataStore ไม่ได้: {result}`)
+	end
+
+	Players.PlayerAdded:Connect(onPlayerAdded)
+	Players.PlayerRemoving:Connect(release)
+	for _, player in Players:GetPlayers() do
+		task.spawn(onPlayerAdded, player)
+	end
+
+	game:BindToClose(function()
+		closing = true
+		local pending = 0
+		for player in table.clone(sessions) do
+			pending += 1
+			task.spawn(function()
+				release(player)
+				pending -= 1
+			end)
+		end
+		local deadline = os.clock() + 25
+		while pending > 0 and os.clock() < deadline do
+			task.wait(0.1)
+		end
+	end)
+end
+
+return PlayerData
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="18">
+          <Properties>
+            <string name="Name">Round</string>
+            <string name="Source"><![CDATA[--!strict
+-- วงจรเกม: พัก -> กลางคืน -> ผลลัพธ์ (ชนะ = คืนถัดไปยากขึ้น, แพ้ = เริ่มคืนที่ 1 ใหม่)
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Rules = require(ReplicatedStorage.Shared.Util.Rules)
+local Types = require(ReplicatedStorage.Shared.Types)
+local Ghosts = require(script.Parent.Ghosts)
+local Net = require(script.Parent.Net)
+local PlayerData = require(script.Parent.PlayerData)
+local Talismans = require(script.Parent.Talismans)
+
+local Round = {}
+
+local SKY_INFO = TweenInfo.new(4, Enum.EasingStyle.Sine)
+local DUSK = {
+	ClockTime = 17.8,
+	Brightness = 1.5,
+	Ambient = Color3.fromRGB(110, 90, 95),
+	OutdoorAmbient = Color3.fromRGB(130, 105, 105),
+}
+local NIGHT = {
+	ClockTime = 23.9,
+	Brightness = 0.6,
+	Ambient = Color3.fromRGB(34, 38, 58),
+	OutdoorAmbient = Color3.fromRGB(44, 50, 78),
+}
+
+local night = 1
+
+local function setPhase(phase: Types.Phase, seconds: number)
+	workspace:SetAttribute("Night", night)
+	workspace:SetAttribute("EndsAt", workspace:GetServerTimeNow() + seconds)
+	workspace:SetAttribute("Phase", phase)
+end
+
+local function setSky(goal: { [string]: any })
+	TweenService:Create(Lighting, SKY_INFO, goal):Play()
+end
+
+local function playNight(): boolean
+	local quota = Rules.quota(night, #Players:GetPlayers())
+	workspace:SetAttribute("Quota", quota)
+	Talismans.begin(quota + Config.Round.extraTalismans)
+	Ghosts.begin(night)
+	setSky(NIGHT)
+	setPhase("Night", Config.Round.nightSeconds)
+	Net.noticeAll(
+		`คืนที่ {night} — หาผ้ายันต์ {quota} ผืนมาถวายที่วัดก่อนฟ้าสาง`,
+		"info"
+	)
+
+	local deadline = os.clock() + Config.Round.nightSeconds
+	while os.clock() < deadline do
+		task.wait(0.2)
+		local playerCount = #Players:GetPlayers()
+		if playerCount == 0 then
+			return false
+		end
+		-- มีคนออกกลางคัน เป้าลดตามคนที่เหลือ (คนเข้าเพิ่มไม่ทำให้เป้าสูงขึ้น)
+		local adjusted = math.min(quota, Rules.quota(night, playerCount))
+		if adjusted ~= quota then
+			quota = adjusted
+			workspace:SetAttribute("Quota", quota)
+		end
+		if Talismans.depositedCount() >= quota then
+			return true
+		end
+	end
+	return false
+end
+
+local function finishNight(won: boolean)
+	if won then
+		for _, player in Players:GetPlayers() do
+			local reward = Rules.winReward(night, Talismans.hasContributed(player))
+			PlayerData.addCoins(player, reward)
+			PlayerData.recordNight(player, night)
+			Net.notice(
+				player,
+				`รอดคืนที่ {night}! ได้ {reward} เหรียญ`,
+				"good"
+			)
+		end
+	else
+		Net.noticeAll(
+			`ผ้ายันต์ไม่ครบ หมู่บ้านถูกผียึดในคืนที่ {night}...`,
+			"bad"
+		)
+	end
+	Ghosts.finish()
+	Talismans.finish()
+	setSky(DUSK)
+	setPhase(if won then "Won" else "Lost", Config.Round.resultSeconds)
+	task.wait(Config.Round.resultSeconds)
+	night = if won then night + 1 else 1
+end
+
+function Round.start()
+	task.spawn(function()
+		while true do
+			if #Players:GetPlayers() == 0 then
+				night = 1
+				setPhase("Waiting", 0)
+				while #Players:GetPlayers() == 0 do
+					task.wait(0.5)
+				end
+			end
+			setSky(DUSK)
+			setPhase("Intermission", Config.Round.intermissionSeconds)
+			task.wait(Config.Round.intermissionSeconds)
+			if #Players:GetPlayers() > 0 then
+				finishNight(playNight())
+			end
+		end
+	end)
+end
+
+return Round
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="19">
+          <Properties>
+            <string name="Name">Shop</string>
+            <string name="Source"><![CDATA[--!strict
+-- ร้านค้า: ไคลเอนต์ส่งแค่ชื่ออัปเกรด ราคาคิดที่เซิร์ฟเวอร์
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Rules = require(ReplicatedStorage.Shared.Util.Rules)
+local Characters = require(script.Parent.Characters)
+local Net = require(script.Parent.Net)
+local PlayerData = require(script.Parent.PlayerData)
+
+local Shop = {}
+
+local function buy(player: Player, argument: unknown)
+	if typeof(argument) ~= "string" or not (Config.Upgrades :: any)[argument] then
+		return
+	end
+	local id = argument :: any
+	if not PlayerData.get(player) then
+		return
+	end
+	local cost = Rules.upgradeCost(id, PlayerData.level(player, id))
+	if not cost then
+		return
+	end
+	if not PlayerData.buyLevel(player, id, cost) then
+		Net.notice(player, "เหรียญไม่พอ", "bad")
+		return
+	end
+	Characters.applyUpgrades(player)
+	Net.effect(player, "Buy")
+	Net.notice(player, `อัปเกรด{(Config.Upgrades :: any)[id].displayName}แล้ว!`, "good")
+end
+
+function Shop.init()
+	Net.on("BuyUpgrade", 4, 6, buy)
+end
+
+return Shop
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="20">
+          <Properties>
+            <string name="Name">Talismans</string>
+            <string name="Source"><![CDATA[--!strict
+-- ผ้ายันต์: วางบนแผนที่, เก็บ, ตกเมื่อตาย, ส่งที่แท่น — เซิร์ฟเวอร์วัดระยะเองทั้งหมด
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Rules = require(ReplicatedStorage.Shared.Util.Rules)
+local Net = require(script.Parent.Net)
+local PlayerData = require(script.Parent.PlayerData)
+
+local Talismans = {}
+
+local random = Random.new()
+local points: { Vector3 } = {}
+local carrying: { [Player]: number } = {}
+local contributed: { [Player]: number } = {}
+local deposited = 0
+local active = false
+
+local folder = Instance.new("Folder")
+folder.Name = "Talismans"
+
+local function spawnAt(position: Vector3)
+	local part = Instance.new("Part")
+	part.Name = "Talisman"
+	part.Size = Vector3.new(1.4, 2.2, 0.1)
+	part.Color = Color3.fromRGB(255, 214, 92)
+	part.Material = Enum.Material.Neon
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanTouch = false
+	part.CanQuery = false
+	part.CFrame = CFrame.new(position + Vector3.new(0, 2.5, 0))
+
+	local light = Instance.new("PointLight")
+	light.Color = part.Color
+	light.Range = 14
+	light.Brightness = 1.6
+	light.Parent = part
+
+	part.Parent = folder
+end
+
+local function setCarrying(player: Player, amount: number)
+	carrying[player] = amount
+	player:SetAttribute("Carrying", amount)
+end
+
+local function rootOf(player: Player): BasePart?
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not character or not humanoid or humanoid.Health <= 0 then
+		return nil
+	end
+	local root = character:FindFirstChild("HumanoidRootPart")
+	return if root and root:IsA("BasePart") then root else nil
+end
+Talismans.rootOf = rootOf
+
+local function tryPickup(player: Player, root: BasePart)
+	local held = carrying[player] or 0
+	local capacity = Rules.bagSize(PlayerData.level(player, "Bag"))
+	for _, child in folder:GetChildren() do
+		if held >= capacity then
+			return
+		end
+		local talisman = child :: BasePart
+		if (talisman.Position - root.Position).Magnitude <= Config.Player.pickupRadius then
+			held += 1
+			local position = talisman.Position
+			talisman:Destroy()
+			setCarrying(player, held)
+			Net.effect(player, "Pickup", position)
+		end
+	end
+end
+
+local function tryDeposit(player: Player, root: BasePart)
+	local held = carrying[player] or 0
+	if held == 0 then
+		return
+	end
+	local flat = Vector3.new(root.Position.X, 0, root.Position.Z)
+	if flat.Magnitude > Config.Map.altarRadius then
+		return
+	end
+	setCarrying(player, 0)
+	contributed[player] = (contributed[player] or 0) + held
+	deposited += held
+	PlayerData.addCoins(player, held * Config.Rewards.perDeposit)
+	workspace:SetAttribute("Deposited", deposited)
+	Net.effectAll("Deposit", root.Position)
+	Net.noticeAll(`{player.DisplayName} ถวายผ้ายันต์ {held} ผืน`, "good")
+end
+
+function Talismans.dropAll(player: Player, position: Vector3)
+	local held = carrying[player] or 0
+	if held == 0 then
+		return
+	end
+	setCarrying(player, 0)
+	if not active then
+		return
+	end
+	local limit = Config.Map.halfSize - 5
+	for index = 1, held do
+		local angle = index / held * math.pi * 2
+		spawnAt(
+			Vector3.new(
+				math.clamp(position.X + math.cos(angle) * 4, -limit, limit),
+				math.max(position.Y - 3, 0),
+				math.clamp(position.Z + math.sin(angle) * 4, -limit, limit)
+			)
+		)
+	end
+end
+
+function Talismans.begin(count: number)
+	Talismans.finish()
+	active = true
+	local pool = table.clone(points)
+	for _ = 1, math.min(count, #pool) do
+		spawnAt(table.remove(pool, random:NextInteger(1, #pool)) :: Vector3)
+	end
+end
+
+function Talismans.finish()
+	active = false
+	deposited = 0
+	table.clear(contributed)
+	folder:ClearAllChildren()
+	workspace:SetAttribute("Deposited", 0)
+	for _, player in Players:GetPlayers() do
+		setCarrying(player, 0)
+	end
+end
+
+function Talismans.depositedCount(): number
+	return deposited
+end
+
+function Talismans.hasContributed(player: Player): boolean
+	return (contributed[player] or 0) > 0
+end
+
+function Talismans.init(talismanPoints: { Vector3 })
+	points = talismanPoints
+	folder.Parent = workspace
+	Players.PlayerRemoving:Connect(function(player)
+		local root = rootOf(player)
+		-- ออกกลางคันต้องไม่ทำให้ผ้ายันต์หายไปจากรอบ
+		Talismans.dropAll(player, if root then root.Position else points[1])
+		carrying[player] = nil
+		contributed[player] = nil
+	end)
+end
+
+function Talismans.start()
+	task.spawn(function()
+		while true do
+			task.wait(0.1)
+			if active then
+				for _, player in Players:GetPlayers() do
+					local root = rootOf(player)
+					if root then
+						tryPickup(player, root)
+						tryDeposit(player, root)
+					end
+				end
+			end
+		end
+	end)
+end
+
+return Talismans
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="21">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="22">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="LocalScript" referent="23">
+        <Properties>
+          <string name="Name">Client</string>
+          <string name="Source"><![CDATA[--!strict
+-- จุดเริ่มต้นฝั่งไคลเอนต์: แสดงผลและส่งคำขอเท่านั้น
+local Controllers = script.Controllers
+
+require(Controllers.HUD).start()
+require(Controllers.ShopUI).start()
+require(Controllers.GhostFX).start()
+require(Controllers.Effects).start()
+]]></string>
+        </Properties>
+        <Item class="Folder" referent="24">
+          <Properties>
+            <string name="Name">Controllers</string>
+          </Properties>
+          <Item class="ModuleScript" referent="25">
+            <Properties>
+              <string name="Name">Effects</string>
+              <string name="Source"><![CDATA[--!strict
+-- เสียงและเอฟเฟกต์ตอนเก็บ/ถวาย/ใช้น้ำมนต์/โดนผี + หมุนผ้ายันต์
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local UI = require(script.Parent.UI)
+
+local GOLD = UI.COLORS.gold
+
+local Effects = {}
+
+-- ใช้เสียงที่ติดมากับ Roblox ทั้งหมด จึงไม่ต้องอัปโหลดไฟล์
+local function makeSound(id: string, volume: number, speed: number): Sound
+	local sound = Instance.new("Sound")
+	sound.SoundId = `rbxasset://sounds/{id}`
+	sound.Volume = volume
+	sound.PlaybackSpeed = speed
+	sound.Parent = SoundService
+	return sound
+end
+
+local function ring(position: Vector3, radius: number, color: Color3)
+	local part = Instance.new("Part")
+	part.Shape = Enum.PartType.Ball
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanTouch = false
+	part.CanQuery = false
+	part.CastShadow = false
+	part.Material = Enum.Material.ForceField
+	part.Color = color
+	part.Size = Vector3.one
+	part.Position = position
+	part.Parent = workspace
+	local tween = TweenService:Create(part, TweenInfo.new(0.7, Enum.EasingStyle.Quad), {
+		Size = Vector3.one * radius * 2,
+		Transparency = 1,
+	})
+	tween.Completed:Once(function()
+		part:Destroy()
+	end)
+	tween:Play()
+end
+
+local function label(talisman: Instance)
+	if not talisman:IsA("BasePart") then
+		return
+	end
+	local billboard = Instance.new("BillboardGui")
+	billboard.Size = UDim2.fromOffset(110, 26)
+	billboard.StudsOffset = Vector3.new(0, 2.4, 0)
+	billboard.MaxDistance = 80
+	billboard.AlwaysOnTop = true
+	billboard.Parent = talisman
+	UI.label(billboard, UDim2.new(), UDim2.fromScale(1, 1), "ผ้ายันต์", 18).TextColor3 = GOLD
+end
+
+function Effects.start()
+	local pickup = makeSound("electronicpingshort.wav", 0.6, 1.3)
+	local deposit = makeSound("electronicpingshort.wav", 0.8, 0.7)
+	local water = makeSound("impact_water.mp3", 0.9, 1)
+	local hurt = makeSound("bass.wav", 1.5, 1.4)
+	local buy = makeSound("electronicpingshort.wav", 0.7, 1.7)
+
+	local flashGui = UI.screen("Flash", 5)
+	flashGui.IgnoreGuiInset = true
+	local flash = UI.frame(flashGui, UDim2.new(), UDim2.fromScale(1, 1), Color3.fromRGB(190, 0, 0), 1)
+
+	local handlers: { [string]: (Vector3?) -> () } = {
+		Pickup = function(position)
+			pickup:Play()
+			if position then
+				ring(position, 4, GOLD)
+			end
+		end,
+		Deposit = function(position)
+			deposit:Play()
+			if position then
+				ring(position, 14, GOLD)
+			end
+		end,
+		Water = function(position)
+			water:Play()
+			if position then
+				ring(position, Config.Water.radius, UI.COLORS.water)
+			end
+		end,
+		Hit = function()
+			hurt:Play()
+			flash.BackgroundTransparency = 0.45
+			TweenService:Create(flash, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
+		end,
+		Buy = function()
+			buy:Play()
+		end,
+	}
+	local effect = ReplicatedStorage:WaitForChild(Remotes.FOLDER):WaitForChild("Effect") :: RemoteEvent
+	effect.OnClientEvent:Connect(function(kind: string, position: Vector3?)
+		local handler = handlers[kind]
+		if handler then
+			handler(position)
+		end
+	end)
+
+	local talismans = workspace:WaitForChild("Talismans")
+	talismans.ChildAdded:Connect(label)
+	for _, talisman in talismans:GetChildren() do
+		label(talisman)
+	end
+	RunService.RenderStepped:Connect(function(dt: number)
+		for _, talisman in talismans:GetChildren() do
+			local part = talisman :: BasePart
+			part.CFrame *= CFrame.Angles(0, dt * 1.5, 0)
+		end
+	end)
+
+	-- กล้องไม่ซูมไกลเกินไปจนหมดความน่ากลัว
+	Players.LocalPlayer.CameraMaxZoomDistance = 40
+end
+
+return Effects
+]]></string>
+            </Properties>
+          </Item>
+          <Item class="ModuleScript" referent="26">
+            <Properties>
+              <string name="Name">GhostFX</string>
+              <string name="Source"><![CDATA[--!strict
+-- วาดตัวผีตามจุดล่องหนที่เซิร์ฟเวอร์ขยับ + จอแดง/เสียงหัวใจเมื่อผีเข้าใกล้
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+
+local GhostModels = require(script.Parent.GhostModels)
+local UI = require(script.Parent.UI)
+
+type Visual = {
+	root: BasePart,
+	model: Model,
+	parts: { BasePart },
+	pieces: { GhostModels.Piece },
+	cframe: CFrame,
+	phase: number,
+	stunned: boolean,
+}
+
+local DANGER_RANGE = 45
+local STUN_COLOR = Color3.fromRGB(120, 200, 255)
+
+local GhostFX = {}
+
+local visuals: { [Instance]: Visual } = {}
+
+local folder = Instance.new("Folder")
+folder.Name = "GhostVisuals"
+
+local function attach(root: Instance)
+	local kind = root:GetAttribute("Kind")
+	local builder = if typeof(kind) == "string" then (GhostModels :: any)[kind] else nil
+	if not builder or not root:IsA("BasePart") or visuals[root] then
+		return
+	end
+	local pieces: { GhostModels.Piece } = builder()
+	local model = Instance.new("Model")
+	model.Name = kind :: string
+	local parts: { BasePart } = {}
+	for index, piece in pieces do
+		local part = Instance.new("Part")
+		part.Anchored = true
+		part.CanCollide = false
+		part.CanTouch = false
+		part.CanQuery = false
+		part.CastShadow = false
+		part.Size = piece.size
+		part.Color = piece.color
+		part.Shape = piece.shape or Enum.PartType.Block
+		part.Material = if piece.neon then Enum.Material.Neon else Enum.Material.SmoothPlastic
+		part.Transparency = piece.transparency or 0
+		if piece.light then
+			local light = Instance.new("PointLight")
+			light.Range = piece.light
+			light.Brightness = 1.5
+			light.Color = piece.color
+			light.Parent = part
+		end
+		part.Parent = model
+		parts[index] = part
+	end
+	model.Parent = folder
+	visuals[root] = {
+		root = root,
+		model = model,
+		parts = parts,
+		pieces = pieces,
+		cframe = root.CFrame,
+		phase = math.random() * 10,
+		stunned = false,
+	}
+end
+
+local function detach(root: Instance)
+	local visual = visuals[root]
+	if visual then
+		visuals[root] = nil
+		visual.model:Destroy()
+	end
+end
+
+local function setStunned(visual: Visual, stunned: boolean)
+	visual.stunned = stunned
+	for index, part in visual.parts do
+		part.Color = if stunned then STUN_COLOR else visual.pieces[index].color
+	end
+end
+
+local function buildVignette(): { Frame }
+	local gui = UI.screen("Danger", 0)
+	gui.IgnoreGuiInset = true
+	local red = Color3.fromRGB(150, 0, 10)
+	local edges: { { any } } = {
+		{ UDim2.fromScale(0, 0), UDim2.fromScale(0.22, 1), 0 },
+		{ UDim2.fromScale(0.78, 0), UDim2.fromScale(0.22, 1), 180 },
+		{ UDim2.fromScale(0, 0), UDim2.fromScale(1, 0.25), 90 },
+		{ UDim2.fromScale(0, 0.75), UDim2.fromScale(1, 0.25), 270 },
+	}
+	local frames: { Frame } = {}
+	for _, edge in edges do
+		local frame = UI.frame(gui, edge[1], edge[2], red, 1)
+		local gradient = Instance.new("UIGradient")
+		gradient.Rotation = edge[3]
+		gradient.Transparency = NumberSequence.new(0, 1)
+		gradient.Parent = frame
+		table.insert(frames, frame)
+	end
+	return frames
+end
+
+function GhostFX.start()
+	folder.Parent = workspace
+	local ghosts = workspace:WaitForChild("Ghosts")
+	ghosts.ChildAdded:Connect(attach)
+	ghosts.ChildRemoved:Connect(detach)
+	for _, root in ghosts:GetChildren() do
+		attach(root)
+	end
+
+	local vignette = buildVignette()
+	local heartbeat = Instance.new("Sound")
+	heartbeat.Name = "Heartbeat"
+	heartbeat.SoundId = "rbxasset://sounds/bass.wav"
+	heartbeat.Volume = 0
+	heartbeat.Parent = SoundService
+
+	local nextBeat = 0
+	local danger = 0
+
+	RunService.RenderStepped:Connect(function(dt)
+		local time = os.clock()
+		local character = Players.LocalPlayer.Character
+		local myRoot = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		local nearest = math.huge
+		local alpha = 1 - math.exp(-10 * dt)
+
+		local parts: { BasePart } = {}
+		local cframes: { CFrame } = {}
+		for root, visual in visuals do
+			local state = root:GetAttribute("State")
+			local stunned = state == "Stunned"
+			if stunned ~= visual.stunned then
+				setStunned(visual, stunned)
+			end
+			visual.cframe = visual.cframe:Lerp(visual.root.CFrame, alpha)
+
+			local clock = if stunned
+				then visual.phase
+				else time * (if state == "Chase" then 2 else 1) + visual.phase
+			local bob = if stunned then 0 else math.sin(time * 2 + visual.phase) * 0.4
+			local base = visual.cframe * CFrame.new(0, bob, 0)
+			for index, piece in visual.pieces do
+				local target = base * piece.offset
+				if piece.sway then
+					target *= piece.sway(clock)
+				end
+				table.insert(parts, visual.parts[index])
+				table.insert(cframes, target)
+			end
+			if myRoot and not stunned then
+				local offset = visual.cframe.Position - myRoot.Position
+				nearest = math.min(nearest, Vector3.new(offset.X, 0, offset.Z).Magnitude)
+			end
+		end
+		if #parts > 0 then
+			workspace:BulkMoveTo(parts, cframes, Enum.BulkMoveMode.FireCFrameChanged)
+		end
+
+		danger += (math.clamp(1 - nearest / DANGER_RANGE, 0, 1) - danger) * math.min(dt * 5, 1)
+		for _, frame in vignette do
+			frame.BackgroundTransparency = 1 - danger * 0.75
+		end
+		if danger > 0.05 and time >= nextBeat then
+			nextBeat = time + 1.1 - danger * 0.75
+			heartbeat.Volume = 0.3 + danger
+			heartbeat.PlaybackSpeed = 0.6
+			heartbeat:Play()
+		end
+	end)
+end
+
+return GhostFX
+]]></string>
+            </Properties>
+          </Item>
+          <Item class="ModuleScript" referent="27">
+            <Properties>
+              <string name="Name">GhostModels</string>
+              <string name="Source"><![CDATA[--!strict
+-- รูปร่างผีแต่ละชนิด: รายการชิ้นส่วน + ฟังก์ชันขยับตามเวลา (จุดอ้างอิง = พื้นใต้ตัวผี หันหน้าไปทาง -Z)
+local Types = require(game:GetService("ReplicatedStorage").Shared.Types)
+
+export type Piece = {
+	size: Vector3,
+	color: Color3,
+	offset: CFrame,
+	shape: Enum.PartType?,
+	neon: boolean?,
+	transparency: number?,
+	light: number?, -- ระยะแสง
+	sway: ((time: number) -> CFrame)?,
+}
+
+local BALL = Enum.PartType.Ball
+local PALE = Color3.fromRGB(206, 214, 196)
+local HAIR = Color3.fromRGB(18, 14, 18)
+local BLOOD = Color3.fromRGB(196, 28, 34)
+local EYES = Color3.fromRGB(255, 70, 40)
+local GOLD = Color3.fromRGB(232, 184, 74)
+local SILK = Color3.fromRGB(150, 24, 60)
+
+local function eyes(pieces: { Piece }, height: number, forward: number, gap: number, size: number)
+	for _, side in { -1, 1 } do
+		table.insert(pieces, {
+			size = Vector3.one * size,
+			color = EYES,
+			offset = CFrame.new(side * gap, height, -forward),
+			shape = BALL,
+			neon = true,
+		})
+	end
+end
+
+-- กระสือ: หัวลอย + ไส้เรืองแสงแกว่ง
+local function krasue(): { Piece }
+	local pieces: { Piece } = {
+		{ size = Vector3.one * 2.4, color = PALE, offset = CFrame.new(0, 0, 0), shape = BALL },
+		{ size = Vector3.one * 2.8, color = HAIR, offset = CFrame.new(0, 0.35, 0.5), shape = BALL },
+		{ size = Vector3.new(2.6, 3.6, 0.7), color = HAIR, offset = CFrame.new(0, -1.3, 1.1) },
+		{ size = Vector3.new(0.9, 0.25, 0.3), color = BLOOD, offset = CFrame.new(0, -0.55, -1.05) },
+	}
+	eyes(pieces, 0.1, 1.05, 0.45, 0.4)
+	for index = 1, 7 do
+		local size = 1.3 - index * 0.12
+		table.insert(pieces, {
+			size = Vector3.one * size,
+			color = if index % 2 == 0 then Color3.fromRGB(255, 96, 60) else BLOOD,
+			offset = CFrame.new(0, -0.8 - index * 0.65, 0.2),
+			shape = BALL,
+			neon = true,
+			light = if index == 3 then 20 else nil,
+			sway = function(time)
+				return CFrame.new(math.sin(time * 3 - index * 0.7) * index * 0.13, 0, index * 0.12)
+			end,
+		})
+	end
+	return pieces
+end
+
+-- เปรต: สูงเท่าต้นตาล แขนยาวถึงพื้น ปากเท่ารูเข็ม
+local function pret(): { Piece }
+	local skin = Color3.fromRGB(74, 70, 66)
+	local pieces: { Piece } = {
+		{ size = Vector3.new(2.6, 8, 1.8), color = skin, offset = CFrame.new(0, 17, 0) },
+		{ size = Vector3.new(1, 3, 1), color = skin, offset = CFrame.new(0, 22, 0) },
+		{ size = Vector3.one * 3, color = skin, offset = CFrame.new(0, 24.4, 0), shape = BALL },
+		{ size = Vector3.new(3, 2, 2.8), color = HAIR, offset = CFrame.new(0, 25.4, 0.5) },
+		{
+			size = Vector3.one * 0.25,
+			color = BLOOD,
+			offset = CFrame.new(0, 23.7, -1.4),
+			shape = BALL,
+			neon = true,
+		},
+	}
+	eyes(pieces, 24.7, 1.3, 0.6, 0.55)
+	for index = 0, 3 do
+		table.insert(pieces, {
+			size = Vector3.new(2.9, 0.2, 2),
+			color = PALE,
+			offset = CFrame.new(0, 15.5 + index * 1.3, 0),
+		})
+	end
+	for _, side in { -1, 1 } do
+		table.insert(pieces, {
+			size = Vector3.new(0.9, 14, 0.9),
+			color = skin,
+			offset = CFrame.new(side * 0.9, 20, 0),
+			sway = function(time)
+				return CFrame.new(side * 1.2, 0, 0)
+					* CFrame.Angles(math.sin(time * 1.6) * side * 0.25, 0, 0)
+					* CFrame.new(0, -7, 0)
+			end,
+		})
+		table.insert(pieces, {
+			size = Vector3.new(1, 13.5, 1),
+			color = skin,
+			offset = CFrame.new(side * 0.8, 13.5, 0),
+			sway = function(time)
+				return CFrame.Angles(math.sin(time * 1.6) * -side * 0.3, 0, 0) * CFrame.new(0, -6.7, 0)
+			end,
+		})
+	end
+	return pieces
+end
+
+-- นางรำ: ชฎาทอง สไบแดง แขนตั้งวงรำช้า ๆ
+local function nangRam(): { Piece }
+	local pieces: { Piece } = {
+		{ size = Vector3.new(2.4, 3.4, 2), color = SILK, offset = CFrame.new(0, 1.8, 0) },
+		{ size = Vector3.new(2.5, 0.4, 2.1), color = GOLD, offset = CFrame.new(0, 0.5, 0) },
+		{ size = Vector3.new(2.5, 0.5, 2.1), color = GOLD, offset = CFrame.new(0, 3.5, 0) },
+		{ size = Vector3.new(1.9, 2.2, 1.1), color = SILK, offset = CFrame.new(0, 4.8, 0) },
+		{ size = Vector3.new(2.3, 0.4, 1.3), color = GOLD, offset = CFrame.new(0, 5.9, 0) },
+		{ size = Vector3.one * 1.5, color = PALE, offset = CFrame.new(0, 6.9, 0), shape = BALL },
+		{ size = Vector3.new(1.4, 3.4, 0.5), color = HAIR, offset = CFrame.new(0, 5.8, 0.75) },
+		{ size = Vector3.new(0.5, 0.15, 0.2), color = BLOOD, offset = CFrame.new(0, 6.5, -0.7) },
+	}
+	eyes(pieces, 7, 0.62, 0.3, 0.28)
+	for index, width in { 1.7, 1.3, 0.9, 0.5, 0.25 } do
+		table.insert(pieces, {
+			size = Vector3.new(width, 0.55, width),
+			color = GOLD,
+			offset = CFrame.new(0, 7.3 + index * 0.5, 0),
+			neon = index == 5,
+			light = if index == 5 then 14 else nil,
+		})
+	end
+	for _, side in { -1, 1 } do
+		local function arm(time: number): CFrame
+			return CFrame.Angles(0, 0, side * (0.25 + math.sin(time * 1.3 + side) * 0.35))
+		end
+		table.insert(pieces, {
+			size = Vector3.new(2.2, 0.5, 0.5),
+			color = PALE,
+			offset = CFrame.new(side * 0.9, 5.6, 0),
+			sway = function(time)
+				return arm(time) * CFrame.new(side * 1.1, 0, 0)
+			end,
+		})
+		table.insert(pieces, {
+			size = Vector3.new(0.45, 1.9, 0.45),
+			color = PALE,
+			offset = CFrame.new(side * 0.9, 5.6, 0),
+			sway = function(time)
+				return arm(time) * CFrame.new(side * 2.1, 0.8, 0)
+			end,
+		})
+		table.insert(pieces, {
+			size = Vector3.new(0.9, 0.25, 0.4),
+			color = GOLD,
+			offset = CFrame.new(side * 0.9, 5.6, 0),
+			sway = function(time)
+				return arm(time)
+					* CFrame.new(side * 2.4, 1.8, 0)
+					* CFrame.Angles(0, 0, side * math.sin(time * 2.6) * 0.5)
+			end,
+		})
+	end
+	return pieces
+end
+
+local builders: { [Types.GhostKind]: () -> { Piece } } = {
+	Krasue = krasue,
+	Pret = pret,
+	NangRam = nangRam,
+}
+
+return builders
+]]></string>
+            </Properties>
+          </Item>
+          <Item class="ModuleScript" referent="28">
+            <Properties>
+              <string name="Name">HUD</string>
+              <string name="Source"><![CDATA[--!strict
+-- แถบสถานะ, เวลา, ผ้ายันต์ที่ถือ, ปุ่มน้ำมนต์, ข้อความแจ้งเตือน
+local ContextActionService = game:GetService("ContextActionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Rules = require(ReplicatedStorage.Shared.Util.Rules)
+local UI = require(script.Parent.UI)
+
+local player = Players.LocalPlayer
+
+local HUD = {}
+
+local function numberOf(source: Instance, name: string): number
+	local value = source:GetAttribute(name)
+	return if typeof(value) == "number" then value else 0
+end
+
+local function setText(label: any, text: string)
+	if label.Text ~= text then
+		label.Text = text
+	end
+end
+
+local function phaseText(phase: unknown, night: number): (string, string)
+	if phase == "Night" then
+		return `🌙 คืนที่ {night}`,
+			"เก็บผ้ายันต์ แล้วนำกลับมาถวายที่วัด (ตามลำแสงสีทอง)"
+	elseif phase == "Intermission" then
+		return `🌅 ใกล้ค่ำ — คืนที่ {night}`,
+			"เตรียมตัว! ซื้ออัปเกรดในร้านได้ตอนนี้"
+	elseif phase == "Won" then
+		return "✨ รอดแล้ว!",
+			"คืนถัดไปผีจะดุกว่าเดิม"
+	elseif phase == "Lost" then
+		return "💀 ไม่รอด...",
+			"กลับไปเริ่มคืนที่ 1 ใหม่"
+	end
+	return "กำลังเตรียมหมู่บ้าน...", ""
+end
+
+local function buildNotices(gui: ScreenGui)
+	local list = UI.frame(gui, UDim2.fromScale(0.25, 0.23), UDim2.fromScale(0.5, 0.25), UI.COLORS.panel, 1)
+	local layout = Instance.new("UIListLayout")
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Padding = UDim.new(0.03, 0)
+	layout.Parent = list
+
+	local colors = { info = UI.COLORS.gold, good = UI.COLORS.good, bad = UI.COLORS.bad }
+	local active: { TextLabel } = {}
+	local order = 0
+
+	local notice = ReplicatedStorage:WaitForChild(Remotes.FOLDER):WaitForChild("Notice") :: RemoteEvent
+	notice.OnClientEvent:Connect(function(text: string, kind: string)
+		if #active >= 4 then
+			local oldest = table.remove(active, 1)
+			if oldest then
+				oldest:Destroy()
+			end
+		end
+		order += 1
+		local label = UI.label(list, UDim2.new(), UDim2.fromScale(1, 0.21), text, 24)
+		label.LayoutOrder = order
+		label.TextColor3 = colors[kind] or UI.COLORS.text
+		label.TextStrokeTransparency = 0.4
+		table.insert(active, label)
+		task.delay(4, function()
+			local index = table.find(active, label)
+			if not index then
+				return
+			end
+			local fade = TweenService:Create(label, TweenInfo.new(0.5), {
+				TextTransparency = 1,
+				TextStrokeTransparency = 1,
+			})
+			fade:Play()
+			fade.Completed:Wait()
+			index = table.find(active, label)
+			if index then
+				table.remove(active, index)
+				label:Destroy()
+			end
+		end)
+	end)
+end
+
+function HUD.start()
+	local gui = UI.screen("HUD", 1)
+
+	local top = UI.frame(gui, UDim2.fromScale(0.5, 0.02), UDim2.fromScale(0.46, 0.18), UI.COLORS.panel, 0.25)
+	top.AnchorPoint = Vector2.new(0.5, 0)
+	UI.round(top, 0.15)
+	local limit = Instance.new("UISizeConstraint")
+	limit.MaxSize = Vector2.new(560, 150)
+	limit.Parent = top
+	local title = UI.label(top, UDim2.fromScale(0.04, 0.06), UDim2.fromScale(0.62, 0.32), "", 28)
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	local timer = UI.label(top, UDim2.fromScale(0.68, 0.06), UDim2.fromScale(0.28, 0.32), "", 28)
+	timer.TextXAlignment = Enum.TextXAlignment.Right
+	local hint = UI.label(top, UDim2.fromScale(0.04, 0.4), UDim2.fromScale(0.92, 0.2), "", 17)
+	hint.TextColor3 = UI.COLORS.muted
+	local bar = UI.frame(top, UDim2.fromScale(0.04, 0.67), UDim2.fromScale(0.92, 0.24), UI.COLORS.card, 0)
+	UI.round(bar, 0.5)
+	local fill = UI.frame(bar, UDim2.new(), UDim2.fromScale(0, 1), UI.COLORS.gold, 0.25)
+	UI.round(fill, 0.5)
+	local progress = UI.label(bar, UDim2.new(), UDim2.fromScale(1, 1), "", 18)
+
+	local stats =
+		UI.frame(gui, UDim2.fromScale(0.02, 0.4), UDim2.fromScale(0.17, 0.14), UI.COLORS.panel, 0.25)
+	UI.round(stats, 0.15)
+	local bag = UI.label(stats, UDim2.fromScale(0.08, 0.08), UDim2.fromScale(0.84, 0.4), "", 24)
+	local coins = UI.label(stats, UDim2.fromScale(0.08, 0.52), UDim2.fromScale(0.84, 0.4), "", 24)
+	coins.TextColor3 = UI.COLORS.gold
+
+	-- วางเหนือปุ่มกระโดดของมือถือ
+	local water = UI.button(gui, UDim2.fromScale(0.98, 0.54), UDim2.fromScale(0.13, 0.13), "", 20)
+	water.AnchorPoint = Vector2.new(1, 1)
+	UI.round(water, 0.25)
+
+	local function refreshBar()
+		local quota = numberOf(workspace, "Quota")
+		local deposited = numberOf(workspace, "Deposited")
+		local isNight = workspace:GetAttribute("Phase") == "Night"
+		bar.Visible = isNight
+		progress.Text = `ถวายแล้ว {deposited} / {quota} ผืน`
+		TweenService:Create(fill, UI.BOUNCY, {
+			Size = UDim2.fromScale(if quota > 0 then math.min(deposited / quota, 1) else 0, 1),
+		}):Play()
+	end
+	local function refreshPhase()
+		title.Text, hint.Text = phaseText(workspace:GetAttribute("Phase"), numberOf(workspace, "Night"))
+		refreshBar()
+	end
+	local function refreshStats()
+		local held, size = numberOf(player, "Carrying"), Rules.bagSize(numberOf(player, "LevelBag"))
+		bag.Text = `📜 {held}/{size}{if held >= size then " เต็ม!" else ""}`
+		bag.TextColor3 = if held >= size then UI.COLORS.bad else UI.COLORS.text
+		coins.Text = `🪙 {numberOf(player, "Coins")}`
+	end
+	for _, name in { "Phase", "Night" } do
+		workspace:GetAttributeChangedSignal(name):Connect(refreshPhase)
+	end
+	for _, name in { "Quota", "Deposited" } do
+		workspace:GetAttributeChangedSignal(name):Connect(refreshBar)
+	end
+	for _, name in { "Carrying", "Coins", "LevelBag" } do
+		player:GetAttributeChangedSignal(name):Connect(refreshStats)
+	end
+	refreshPhase()
+	refreshStats()
+	buildNotices(gui)
+
+	local useWater = ReplicatedStorage:WaitForChild(Remotes.FOLDER):WaitForChild("UseWater") :: RemoteEvent
+	water.Activated:Connect(function()
+		useWater:FireServer()
+	end)
+	ContextActionService:BindAction("UseWater", function(_, state)
+		if state == Enum.UserInputState.Begin then
+			useWater:FireServer()
+		end
+		return Enum.ContextActionResult.Pass
+	end, false, Enum.KeyCode.Q, Enum.KeyCode.ButtonX)
+
+	task.spawn(function()
+		while true do
+			local now = workspace:GetServerTimeNow()
+			local phase = workspace:GetAttribute("Phase")
+			local left = math.max(math.ceil(numberOf(workspace, "EndsAt") - now), 0)
+			setText(timer, `{left // 60}:{string.format("%02d", left % 60)}`)
+			timer.TextColor3 = if phase == "Night" and left <= 30 then UI.COLORS.bad else UI.COLORS.text
+
+			local wait = math.ceil(numberOf(player, "WaterReadyAt") - now)
+			local ready = wait <= 0 and phase == "Night"
+			setText(water, if wait > 0 then `💧 {wait}` else "💧 น้ำมนต์ [Q]")
+			water.BackgroundColor3 = if ready then UI.COLORS.water else UI.COLORS.disabled
+			task.wait(0.1)
+		end
+	end)
+end
+
+return HUD
+]]></string>
+            </Properties>
+          </Item>
+          <Item class="ModuleScript" referent="29">
+            <Properties>
+              <string name="Name">ShopUI</string>
+              <string name="Source"><![CDATA[--!strict
+local ContextActionService = game:GetService("ContextActionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Rules = require(ReplicatedStorage.Shared.Util.Rules)
+local Types = require(ReplicatedStorage.Shared.Types)
+local UI = require(script.Parent.UI)
+
+local player = Players.LocalPlayer
+
+local ShopUI = {}
+
+local function numberOf(name: string): number
+	local value = player:GetAttribute(name)
+	return if typeof(value) == "number" then value else 0
+end
+
+local function addCard(list: Instance, id: Types.UpgradeId, buyRemote: RemoteEvent): () -> ()
+	local upgrade = Config.Upgrades[id]
+	local card = UI.frame(list, UDim2.new(), UDim2.fromScale(1, 0.225), UI.COLORS.card, 0)
+	card.LayoutOrder = upgrade.order
+	UI.round(card, 0.15)
+	UI.label(card, UDim2.fromScale(0.01, 0.15), UDim2.fromScale(0.13, 0.7), upgrade.icon, 40)
+	local name = UI.label(card, UDim2.fromScale(0.16, 0.1), UDim2.fromScale(0.5, 0.42), "", 22)
+	name.TextXAlignment = Enum.TextXAlignment.Left
+	local about =
+		UI.label(card, UDim2.fromScale(0.16, 0.54), UDim2.fromScale(0.5, 0.34), upgrade.description, 16)
+	about.TextXAlignment = Enum.TextXAlignment.Left
+	about.TextColor3 = UI.COLORS.muted
+	local buy = UI.button(card, UDim2.fromScale(0.69, 0.18), UDim2.fromScale(0.28, 0.64), "", 20)
+	UI.round(buy, 0.25)
+	buy.Activated:Connect(function()
+		buyRemote:FireServer(id)
+	end)
+
+	return function()
+		local level = numberOf(`Level{id}`)
+		local cost = Rules.upgradeCost(id, level)
+		name.Text = `{upgrade.displayName}  {level}/{upgrade.maxLevel}`
+		buy.Text = if cost then `🪙 {cost}` else "เต็มแล้ว"
+		local affordable = cost ~= nil and numberOf("Coins") >= cost
+		buy.BackgroundColor3 = if affordable then UI.COLORS.gold else UI.COLORS.disabled
+		buy.TextColor3 = if affordable then UI.COLORS.panel else UI.COLORS.muted
+	end
+end
+
+function ShopUI.start()
+	local gui = UI.screen("Shop", 2)
+	local buyRemote = ReplicatedStorage:WaitForChild(Remotes.FOLDER):WaitForChild("BuyUpgrade") :: RemoteEvent
+
+	local toggle = UI.button(
+		gui,
+		UDim2.fromScale(0.02, 0.28),
+		UDim2.fromScale(0.17, 0.1),
+		"🛒 ร้านค้า [B]",
+		22
+	)
+	UI.round(toggle, 0.25)
+
+	local panel = UI.frame(gui, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.6, 0.72), UI.COLORS.panel, 0.05)
+	panel.AnchorPoint = Vector2.new(0.5, 0.5)
+	panel.Visible = false
+	UI.round(panel, 0.05)
+	local limit = Instance.new("UISizeConstraint")
+	limit.MaxSize = Vector2.new(620, 540)
+	limit.Parent = panel
+	local scale = Instance.new("UIScale")
+	scale.Parent = panel
+
+	UI.label(
+		panel,
+		UDim2.fromScale(0.05, 0.03),
+		UDim2.fromScale(0.7, 0.11),
+		"ร้านของขลัง",
+		32
+	).TextXAlignment =
+		Enum.TextXAlignment.Left
+	local close = UI.button(panel, UDim2.fromScale(0.87, 0.03), UDim2.fromScale(0.1, 0.11), "✕", 26)
+	UI.round(close, 0.25)
+
+	local list = UI.frame(panel, UDim2.fromScale(0.04, 0.17), UDim2.fromScale(0.92, 0.8), UI.COLORS.panel, 1)
+	local layout = Instance.new("UIListLayout")
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Padding = UDim.new(0.03, 0)
+	layout.Parent = list
+
+	local refreshers: { () -> () } = {}
+	for id in Config.Upgrades do
+		local refresh = addCard(list, id :: any, buyRemote)
+		table.insert(refreshers, refresh)
+		player:GetAttributeChangedSignal(`Level{id}`):Connect(refresh)
+	end
+	local function refreshAll()
+		for _, refresh in refreshers do
+			refresh()
+		end
+	end
+	player:GetAttributeChangedSignal("Coins"):Connect(refreshAll)
+	refreshAll()
+
+	local function setOpen(open: boolean)
+		panel.Visible = open
+		if open then
+			scale.Scale = 0.7
+			TweenService:Create(scale, UI.BOUNCY, { Scale = 1 }):Play()
+		end
+	end
+	toggle.Activated:Connect(function()
+		setOpen(not panel.Visible)
+	end)
+	close.Activated:Connect(function()
+		setOpen(false)
+	end)
+	ContextActionService:BindAction("ToggleShop", function(_, state)
+		if state == Enum.UserInputState.Begin then
+			setOpen(not panel.Visible)
+		end
+		return Enum.ContextActionResult.Pass
+	end, false, Enum.KeyCode.B, Enum.KeyCode.ButtonY)
+end
+
+return ShopUI
+]]></string>
+            </Properties>
+          </Item>
+          <Item class="ModuleScript" referent="30">
+            <Properties>
+              <string name="Name">UI</string>
+              <string name="Source"><![CDATA[--!strict
+-- ชิ้นส่วน UI ที่ใช้ร่วมกัน
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local UI = {}
+
+UI.COLORS = {
+	panel = Color3.fromRGB(24, 20, 34),
+	card = Color3.fromRGB(40, 34, 54),
+	gold = Color3.fromRGB(255, 206, 96),
+	text = Color3.fromRGB(246, 238, 222),
+	muted = Color3.fromRGB(172, 162, 184),
+	good = Color3.fromRGB(128, 226, 150),
+	bad = Color3.fromRGB(255, 108, 100),
+	water = Color3.fromRGB(96, 190, 255),
+	disabled = Color3.fromRGB(84, 78, 98),
+}
+
+UI.FAST = TweenInfo.new(0.15, Enum.EasingStyle.Quad)
+UI.BOUNCY = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+
+function UI.screen(name: string, order: number): ScreenGui
+	local gui = Instance.new("ScreenGui")
+	gui.Name = name
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = order
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	return gui
+end
+
+function UI.round(target: GuiObject, scale: number)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(scale, 0)
+	corner.Parent = target
+end
+
+function UI.frame(parent: Instance, position: UDim2, size: UDim2, color: Color3, transparency: number): Frame
+	local frame = Instance.new("Frame")
+	frame.Position = position
+	frame.Size = size
+	frame.BackgroundColor3 = color
+	frame.BackgroundTransparency = transparency
+	frame.BorderSizePixel = 0
+	frame.Parent = parent
+	return frame
+end
+
+-- target เป็น TextLabel หรือ TextButton
+local function styleText(target: any, text: string, maxSize: number)
+	target.Text = text
+	target.TextColor3 = UI.COLORS.text
+	target.Font = Enum.Font.GothamBold
+	target.TextScaled = true
+	local limit = Instance.new("UITextSizeConstraint")
+	limit.MaxTextSize = maxSize
+	limit.MinTextSize = 8
+	limit.Parent = target
+end
+
+function UI.label(parent: Instance, position: UDim2, size: UDim2, text: string, maxSize: number): TextLabel
+	local label = Instance.new("TextLabel")
+	label.Position = position
+	label.Size = size
+	label.BackgroundTransparency = 1
+	styleText(label, text, maxSize)
+	label.Parent = parent
+	return label
+end
+
+function UI.button(parent: Instance, position: UDim2, size: UDim2, text: string, maxSize: number): TextButton
+	local button = Instance.new("TextButton")
+	button.Position = position
+	button.Size = size
+	button.BackgroundColor3 = UI.COLORS.card
+	button.BorderSizePixel = 0
+	styleText(button, text, maxSize)
+	button.Parent = parent
+
+	local scale = Instance.new("UIScale")
+	scale.Parent = button
+	button.MouseButton1Down:Connect(function()
+		TweenService:Create(scale, UI.FAST, { Scale = 0.92 }):Play()
+	end)
+	local function restore()
+		TweenService:Create(scale, UI.BOUNCY, { Scale = 1 }):Play()
+	end
+	button.MouseButton1Up:Connect(restore)
+	button.MouseLeave:Connect(restore)
+	return button
+end
+
+return UI
+]]></string>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="31">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+      <bool name="StreamingEnabled">false</bool>
+    </Properties>
+  </Item>
+</roblox>

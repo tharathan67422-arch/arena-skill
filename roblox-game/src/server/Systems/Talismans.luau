@@ -35,6 +35,7 @@ local function spawnAt(position: Vector3)
 	local light = Instance.new("PointLight")
 	light.Color = part.Color
 	light.Range = 14
+	light.Shadows = true
 	light.Brightness = 1.6
 	light.Parent = part
 

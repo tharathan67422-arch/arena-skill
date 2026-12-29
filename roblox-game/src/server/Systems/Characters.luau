@@ -21,20 +21,40 @@ function Characters.applyUpgrades(player: Player)
 	end
 	local root = character:FindFirstChild("HumanoidRootPart")
 	if root then
-		local light = root:FindFirstChild("Flashlight") :: SpotLight?
+		local lamp = root:FindFirstChild("Lamp")
+		local light = if lamp then lamp:FindFirstChildOfClass("SpotLight") else nil
 		if not light then
+			-- ไฟฉายอยู่หน้าอกนอกตัว ไม่งั้นตัวละครจะบังแสงของตัวเอง
+			local holder = Instance.new("Part")
+			holder.Name = "Lamp"
+			holder.Size = Vector3.one * 0.3
+			holder.Transparency = 1
+			holder.CanCollide = false
+			holder.CanTouch = false
+			holder.CanQuery = false
+			holder.CastShadow = false
+			holder.Massless = true
+			holder.CFrame = (root :: BasePart).CFrame
+				* CFrame.new(0.4, 0.8, -1.9)
+				* CFrame.Angles(-0.04, 0, 0)
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = root :: BasePart
+			weld.Part1 = holder
+			weld.Parent = holder
+			holder.Parent = root
+
 			local created = Instance.new("SpotLight")
-			created.Name = "Flashlight"
+			created.Shadows = true
 			created.Face = Enum.NormalId.Front
-			created.Angle = 75
+			created.Angle = 62
 			created.Color = Color3.fromRGB(255, 240, 205)
-			created.Parent = root
+			created.Parent = holder
 			light = created
 		end
 		if light then
 			local level = PlayerData.level(player, "Light")
-			light.Range = 36 + level * 6
-			light.Brightness = 2.5 + level * 0.8
+			light.Range = 44 + level * 4
+			light.Brightness = 4 + level * 1.2
 		end
 	end
 end

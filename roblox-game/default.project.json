@@ -2,13 +2,51 @@
   "name": "คืนผ้ายันต์",
   "tree": {
     "$className": "DataModel",
-    "ReplicatedStorage": { "Shared": { "$path": "src/shared" } },
-    "ServerScriptService": { "Server": { "$path": "src/server" } },
-    "StarterPlayer": {
-      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      }
     },
-    "Players": { "$properties": { "CharacterAutoLoads": false } },
-    "Workspace": { "$properties": { "StreamingEnabled": false } },
-    "Lighting": { "$properties": { "Technology": "Future", "ClockTime": 17.8, "Brightness": 1.5 } }
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "src/client"
+        }
+      }
+    },
+    "Players": {
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    },
+    "Workspace": {
+      "$properties": {
+        "StreamingEnabled": false
+      },
+      "Terrain": {
+        "$className": "Terrain",
+        "$properties": {
+          "Decoration": true
+        }
+      }
+    },
+    "Lighting": {
+      "$properties": {
+        "Technology": "Future",
+        "LightingStyle": "Realistic",
+        "PrioritizeLightingQuality": true,
+        "GlobalShadows": true,
+        "ShadowSoftness": 0.15,
+        "EnvironmentDiffuseScale": 0.4,
+        "EnvironmentSpecularScale": 1,
+        "ClockTime": 17.8,
+        "Brightness": 2
+      }
+    }
   }
 }

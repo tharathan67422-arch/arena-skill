@@ -46,6 +46,28 @@ local function block(parent: Instance, cframe: CFrame, size: Vector3, look: Look
 	return part
 end
 
+-- ก้อนทรงรี (ใบไม้ ผ้า หิน) ใช้ SpecialMesh เพราะ Ball ยืดไม่ได้
+local function blob(parent: Instance, cframe: CFrame, size: Vector3, look: Look): Part
+	local part = block(parent, cframe, size, look)
+	local mesh = Instance.new("SpecialMesh")
+	mesh.MeshType = Enum.MeshType.Sphere
+	mesh.Parent = part
+	return part
+end
+
+-- แท่งกลมจาก a ไป b
+local function rod(parent: Instance, a: Vector3, b: Vector3, width: number, look: Look): Part
+	local direction = b - a
+	local up = if math.abs(direction.Unit.Y) > 0.95 then Vector3.new(1, 0, 0) else Vector3.new(0, 1, 0)
+	look.shape = Enum.PartType.Cylinder
+	return block(
+		parent,
+		CFrame.lookAt(a:Lerp(b, 0.5), b, up) * CFrame.Angles(0, math.pi / 2, 0),
+		Vector3.new(direction.Magnitude, width, width),
+		look
+	)
+end
+
 -- เสากลมแนวตั้ง
 local function pole(parent: Instance, base: CFrame, height: number, width: number, look: Look): Part
 	look.shape = Enum.PartType.Cylinder
@@ -83,6 +105,7 @@ local function glow(part: Instance, range: number, brightness: number, color: Co
 	light.Range = range
 	light.Brightness = brightness
 	light.Color = color
+	light.Shadows = true
 	light.Parent = part
 end
 
@@ -95,25 +118,65 @@ end
 
 local FLAME = Color3.fromRGB(255, 164, 72)
 
+local function flicker(part: Instance, size: number)
+	local fire = Instance.new("ParticleEmitter")
+	fire.Texture = "rbxasset://textures/particles/fire_main.dds"
+	fire.Color = ColorSequence.new(Color3.fromRGB(255, 190, 90), Color3.fromRGB(220, 60, 20))
+	fire.LightEmission = 0.9
+	fire.Size = NumberSequence.new(size, 0)
+	fire.Transparency = NumberSequence.new(0.2, 1)
+	fire.Lifetime = NumberRange.new(0.4, 0.8)
+	fire.Speed = NumberRange.new(2, 3.5)
+	fire.Rate = 14
+	fire.Parent = part
+end
+
 local function torch(parent: Instance, x: number, z: number)
-	pole(parent, CFrame.new(x, 0, z), 7, 0.6, { color = DARK_WOOD, material = Enum.Material.Wood })
-	local flame = block(parent, CFrame.new(x, 7.6, z), Vector3.new(1.2, 1.6, 1.2), {
+	local base = Vector3.new(x, 0, z)
+	rod(parent, base, base + Vector3.new(0, 7, 0), 0.5, { color = DARK_WOOD, material = Enum.Material.Wood })
+	for index = 0, 2 do
+		local angle = index * math.pi * 2 / 3
+		local out = Vector3.new(math.cos(angle), 0, math.sin(angle))
+		rod(
+			parent,
+			base + out * 1.6,
+			base + Vector3.new(0, 3.4, 0),
+			0.3,
+			{ color = DARK_WOOD, material = Enum.Material.Wood }
+		)
+	end
+	pole(
+		parent,
+		CFrame.new(x, 6.7, z),
+		0.7,
+		1.3,
+		{ color = Color3.fromRGB(52, 48, 46), material = Enum.Material.Metal }
+	)
+	local flame = block(parent, CFrame.new(x, 7.9, z), Vector3.new(0.9, 0.9, 0.9), {
 		color = FLAME,
 		material = Enum.Material.Neon,
 		shape = Enum.PartType.Ball,
 		ghostly = true,
 	})
-	glow(flame, 26, 1.4, FLAME)
+	flame.CastShadow = false
+	flicker(flame, 1.8)
+	glow(flame, 30, 2, FLAME)
 end
 
 local function buildGround(parent: Instance)
-	block(parent, CFrame.new(0, -2, 0), Vector3.new(HALF * 2 + 40, 4, HALF * 2 + 40), {
-		color = Color3.fromRGB(72, 92, 52),
-		material = Enum.Material.Grass,
-	})
-	local path: Look = { color = Color3.fromRGB(126, 98, 68), material = Enum.Material.Ground }
-	block(parent, CFrame.new(0, 0, 0), Vector3.new(12, 0.3, HALF * 2), path)
-	block(parent, CFrame.new(0, 0.02, 0), Vector3.new(HALF * 2, 0.3, 12), path)
+	-- พื้นหลักเป็น Terrain เพื่อให้มีหญ้าและรับเงาสวย ขนาดลงตัวกับช่อง 4 studs ผิวจึงอยู่ที่ Y = 0
+	local terrain = workspace.Terrain
+	local span = math.ceil((HALF * 2 + 40) / 8) * 8
+	terrain:FillBlock(CFrame.new(0, -6, 0), Vector3.new(span, 12, span), Enum.Material.Grass)
+	terrain:FillBlock(CFrame.new(0, -2, 0), Vector3.new(16, 4, HALF * 2), Enum.Material.Ground)
+	terrain:FillBlock(CFrame.new(0, -2, 0), Vector3.new(HALF * 2, 4, 16), Enum.Material.Ground)
+	terrain.WaterColor = Color3.fromRGB(18, 34, 38)
+	terrain.WaterReflectance = 1
+	terrain.WaterTransparency = 0.55
+	terrain.WaterWaveSize = 0.05
+	terrain.WaterWaveSpeed = 4
+	-- พื้นสำรองกันตกโลก
+	block(parent, CFrame.new(0, -14, 0), Vector3.new(span, 4, span), { color = Color3.fromRGB(60, 50, 40) })
 	-- กำแพงล่องหน + รั้วไผ่รอบหมู่บ้าน
 	for index = 0, 3 do
 		local side = CFrame.Angles(0, index * math.pi / 2, 0)
@@ -173,6 +236,47 @@ local function buildTemple(parent: Instance)
 			)
 		end
 	end
+	-- โคมแขวน ทอดเงาเสาลงพื้นวัด
+	for _, x in { -11.5, 11.5 } do
+		for _, z in { -13, 13 } do
+			rod(
+				parent,
+				Vector3.new(x, 17, z),
+				Vector3.new(x, 13.6, z),
+				0.12,
+				{ color = DARK_WOOD, ghostly = true }
+			)
+			local lantern = blob(parent, CFrame.new(x, 12.6, z), Vector3.new(1.8, 2.2, 1.8), {
+				color = Color3.fromRGB(255, 120, 60),
+				material = Enum.Material.Neon,
+				ghostly = true,
+			})
+			lantern.CastShadow = false
+			glow(lantern, 26, 1.4, FLAME)
+		end
+	end
+	-- ราวบันไดนาคสองข้างทางขึ้น
+	for _, front in { -1, 1 } do
+		for _, side in { -1, 1 } do
+			local x = side * 5
+			rod(parent, Vector3.new(x, 3.4, front * 15), Vector3.new(x, 0.7, front * 21), 1.2, {
+				color = Color3.fromRGB(38, 92, 62),
+			})
+			rod(parent, Vector3.new(x, 0.7, front * 21), Vector3.new(x, 3.8, front * 22.4), 1.1, {
+				color = Color3.fromRGB(38, 92, 62),
+			})
+			blob(
+				parent,
+				CFrame.new(x, 4.2, front * 22.9),
+				Vector3.new(1.5, 1.5, 2.4),
+				{ color = GOLD, material = Enum.Material.Metal }
+			)
+			rod(parent, Vector3.new(x, 4.6, front * 22.5), Vector3.new(x, 6.8, front * 21.9), 0.4, {
+				color = GOLD,
+				material = Enum.Material.Metal,
+			})
+		end
+	end
 	-- แท่นถวายผ้ายันต์
 	for tier = 0, 2 do
 		block(parent, CFrame.new(0, 3.4 + tier * 0.8, 0), Vector3.new(8 - tier * 2, 0.8, 8 - tier * 2), {
@@ -187,6 +291,7 @@ local function buildTemple(parent: Instance)
 		ghostly = true,
 	})
 	orb.Name = "AltarOrb"
+	orb.CastShadow = false
 	glow(orb, 45, 1.8, Color3.fromRGB(255, 206, 120))
 	-- ลำแสงบอกทางกลับวัด
 	local beam = pole(parent, CFrame.new(0, 40, 0), 220, 3, {
@@ -235,7 +340,7 @@ local function buildHouse(parent: Instance, at: CFrame, lit: boolean): Vector3
 	local wood: Look = { color = WOOD, material = Enum.Material.WoodPlanks }
 	for _, x in { -9, 0, 9 } do
 		for _, z in { -6, 6 } do
-			block(model, at * CFrame.new(x, 4, z), Vector3.new(1.2, 8, 1.2), {
+			block(model, at * CFrame.new(x, 3.5, z), Vector3.new(1.2, 9, 1.2), {
 				color = DARK_WOOD,
 				material = Enum.Material.Wood,
 			})
@@ -259,51 +364,165 @@ local function buildHouse(parent: Instance, at: CFrame, lit: boolean): Vector3
 			wood
 		)
 	end
+	-- ร่องไม้ฝา คานใต้ถุน และราวระเบียง ให้เงาตกเป็นริ้ว
+	for index = -4, 4 do
+		block(
+			model,
+			at * CFrame.new(index * 2.3, 13.3, 7.4),
+			Vector3.new(0.3, 9, 0.3),
+			{ color = DARK_WOOD, material = Enum.Material.Wood }
+		)
+		for _, side in { -1, 1 } do
+			block(model, at * CFrame.new(side * 10.4, 13.3, 1 + index * 1.45), Vector3.new(0.3, 9, 0.3), {
+				color = DARK_WOOD,
+				material = Enum.Material.Wood,
+			})
+		end
+	end
+	for _, z in { -6, 6 } do
+		block(
+			model,
+			at * CFrame.new(0, 7.6, z),
+			Vector3.new(20, 0.8, 0.8),
+			{ color = DARK_WOOD, material = Enum.Material.Wood }
+		)
+	end
+	for _, side in { -1, 1 } do
+		block(
+			model,
+			at * CFrame.new(side * 6.8, 11.4, -10.2),
+			Vector3.new(7, 0.4, 0.4),
+			{ color = DARK_WOOD, material = Enum.Material.Wood }
+		)
+		for index = 0, 4 do
+			block(
+				model,
+				at * CFrame.new(side * (3.6 + index * 1.6), 10.1, -10.2),
+				Vector3.new(0.3, 2.6, 0.3),
+				{
+					color = DARK_WOOD,
+					material = Enum.Material.Wood,
+				}
+			)
+		end
+		-- กาแล ไขว้บนจั่ว
+		block(
+			model,
+			at * CFrame.new(side * 12.4, 26, 0) * CFrame.Angles(0.5, 0, 0),
+			Vector3.new(0.4, 5, 0.6),
+			{ color = DARK_WOOD, material = Enum.Material.Wood }
+		)
+		block(
+			model,
+			at * CFrame.new(side * 12.4, 26, 0) * CFrame.Angles(-0.5, 0, 0),
+			Vector3.new(0.4, 5, 0.6),
+			{ color = DARK_WOOD, material = Enum.Material.Wood }
+		)
+	end
+	-- โอ่งน้ำใต้ถุน
+	blob(
+		model,
+		at * CFrame.new(-6, 1.6, 2),
+		Vector3.new(3, 3.4, 3),
+		{ color = Color3.fromRGB(96, 58, 40), material = Enum.Material.Slate }
+	)
 	if lit then
-		local lantern = block(model, at * CFrame.new(5, 15.5, -7), Vector3.new(1.2, 1.6, 1.2), {
+		rod(
+			model,
+			(at * CFrame.new(5, 18, -7.5)).Position,
+			(at * CFrame.new(5, 15.6, -7.5)).Position,
+			0.12,
+			{ color = DARK_WOOD, ghostly = true }
+		)
+		local lantern = blob(model, at * CFrame.new(5, 14.8, -7.5), Vector3.new(1.4, 1.8, 1.4), {
 			color = FLAME,
 			material = Enum.Material.Neon,
 			ghostly = true,
 		})
-		glow(lantern, 28, 1.2, FLAME)
+		lantern.CastShadow = false
+		glow(lantern, 30, 1.8, FLAME)
+		-- แสงแดงริบหรี่ในบ้าน ลอดประตูออกมา
+		local ember = block(model, at * CFrame.new(-6, 9.4, 4.5), Vector3.new(0.5, 0.8, 0.5), {
+			color = Color3.fromRGB(255, 70, 40),
+			material = Enum.Material.Neon,
+			ghostly = true,
+		})
+		ember.CastShadow = false
+		glow(ember, 18, 1.4, Color3.fromRGB(255, 70, 40))
 	end
 	model.Parent = parent
 	return (at * CFrame.new(0, 8.8, 2)).Position
 end
 
 local function buildTree(parent: Instance, random: Random, x: number, z: number)
-	local height = random:NextNumber(12, 20)
-	local base = CFrame.new(x, 0, z) * CFrame.Angles(0, random:NextNumber(0, 6), 0)
-	pole(parent, base, height, 1.8, { color = DARK_WOOD, material = Enum.Material.Wood })
-	if random:NextNumber() < 0.3 then
-		-- ต้นไม้ตาย
-		for index = 1, 4 do
-			local branch = base
-				* CFrame.new(0, height * (0.55 + index * 0.1), 0)
-				* CFrame.Angles(0, index * 1.9, 0)
-				* CFrame.Angles(0.7, 0, 0)
-			block(parent, branch * CFrame.new(0, 3, 0), Vector3.new(0.6, 7, 0.6), {
-				color = DARK_WOOD,
-				material = Enum.Material.Wood,
-				ghostly = true,
-			})
-		end
-		return
-	end
-	for index = 1, 3 do
-		local size = random:NextNumber(9, 13)
-		local angle = index * 2.1
-		block(
+	local height = random:NextNumber(13, 21)
+	local base = Vector3.new(x, -0.5, z)
+	local bark: Look = { color = DARK_WOOD, material = Enum.Material.Wood }
+	local lean = Vector3.new(random:NextNumber(-2, 2), 0, random:NextNumber(-2, 2))
+	local fork = base + Vector3.new(0, height * 0.55, 0) + lean * 0.4
+	local top = base + Vector3.new(0, height, 0) + lean
+	rod(parent, base, fork, 2, bark)
+	rod(parent, fork - Vector3.new(0, 0.4, 0), top, 1.6, bark)
+	local turn = random:NextNumber(0, 6)
+	for index = 0, 3 do
+		local angle = turn + index * math.pi / 2
+		local out = Vector3.new(math.cos(angle), 0, math.sin(angle))
+		rod(
 			parent,
-			base * CFrame.new(math.cos(angle) * 3, height + index - 1, math.sin(angle) * 3),
-			Vector3.one * size,
-			{
-				color = Color3.fromRGB(38, random:NextInteger(62, 84), 40),
-				material = Enum.Material.Grass,
-				shape = Enum.PartType.Ball,
-				ghostly = true,
-			}
+			base + Vector3.new(0, 2.2, 0),
+			base + out * 2.8,
+			0.9,
+			{ color = DARK_WOOD, material = Enum.Material.Wood, ghostly = true }
 		)
+	end
+	local dead = random:NextNumber() < 0.4
+	for index = 0, 4 do
+		local angle = turn + 0.5 + index * 1.26
+		local out = Vector3.new(math.cos(angle), 0, math.sin(angle))
+		local start = fork:Lerp(top, index / 5)
+		local elbow = start + out * 3.4 + Vector3.new(0, 2.2, 0)
+		local tip = elbow + out * 2.2 + Vector3.new(0, if index % 2 == 0 then 3.4 else 1, 0)
+		local branch: Look = { color = DARK_WOOD, material = Enum.Material.Wood, ghostly = true }
+		rod(parent, start, elbow, 0.75, branch)
+		rod(parent, elbow, tip, 0.45, branch)
+		if dead then
+			-- กิ่งเล็กเหมือนนิ้วมือ
+			local across = Vector3.new(-out.Z, 0, out.X)
+			rod(parent, elbow, elbow + across * 2.4 + Vector3.new(0, 1.8, 0), 0.25, branch)
+			rod(parent, tip, tip + across * -1.6 + Vector3.new(0, 1.4, 0), 0.2, branch)
+		else
+			local size = random:NextNumber(6, 8.5)
+			blob(
+				parent,
+				CFrame.new(tip) * CFrame.Angles(0, angle, 0),
+				Vector3.new(size, size * 0.6, size * 1.15),
+				{
+					color = Color3.fromRGB(30, random:NextInteger(50, 70), 32),
+					material = Enum.Material.LeafyGrass,
+					ghostly = true,
+				}
+			)
+		end
+	end
+	if not dead then
+		blob(parent, CFrame.new(top + Vector3.new(0, 1.5, 0)), Vector3.new(9, 6, 9), {
+			color = Color3.fromRGB(34, 64, 34),
+			material = Enum.Material.LeafyGrass,
+			ghostly = true,
+		})
+	elseif random:NextNumber() < 0.5 then
+		-- ผ้าสามสีผูกโคนต้น
+		for index, color in
+			{ Color3.fromRGB(190, 40, 60), Color3.fromRGB(220, 180, 60), Color3.fromRGB(50, 120, 90) }
+		do
+			pole(
+				parent,
+				CFrame.new(x + lean.X * 0.1, 3 + index * 0.5, z + lean.Z * 0.1),
+				0.45,
+				2.5,
+				{ color = color, material = Enum.Material.Fabric }
+			)
+		end
 	end
 end
 
@@ -349,6 +568,61 @@ local function buildRiceField(parent: Instance, x: number, z: number)
 	end
 end
 
+-- บึงน้ำตื้น น้ำสะท้อนแสงคบเพลิงกับพระจันทร์
+local function buildPond(parent: Instance, random: Random, x: number, z: number)
+	local cx, cz = math.floor(x / 4) * 4, math.floor(z / 4) * 4
+	workspace.Terrain:FillCylinder(CFrame.new(cx, -2, cz), 4, 18, Enum.Material.Mud)
+	workspace.Terrain:FillCylinder(CFrame.new(cx, -2, cz), 4, 14, Enum.Material.Water)
+	for index = 1, 14 do
+		local angle = index * 0.45
+		local radius = random:NextNumber(14.5, 17)
+		local at = Vector3.new(cx + math.cos(angle) * radius, -0.5, cz + math.sin(angle) * radius)
+		rod(parent, at, at + Vector3.new(random:NextNumber(-0.6, 0.6), random:NextNumber(3, 5.5), 0), 0.18, {
+			color = Color3.fromRGB(92, 102, 52),
+			ghostly = true,
+		})
+	end
+	for _ = 1, 6 do
+		local angle, radius = random:NextNumber(0, 6.28), random:NextNumber(3, 11)
+		blob(
+			parent,
+			CFrame.new(cx + math.cos(angle) * radius, 0.05, cz + math.sin(angle) * radius),
+			Vector3.new(2.4, 0.16, 2.2),
+			{
+				color = Color3.fromRGB(44, 84, 46),
+				ghostly = true,
+			}
+		)
+	end
+end
+
+-- หมอกเรี่ยดิน
+local function buildMist(parent: Instance, x: number, z: number)
+	local source = block(parent, CFrame.new(x, 1, z), Vector3.new(50, 1, 50), {
+		color = STONE,
+		transparency = 1,
+		ghostly = true,
+	})
+	source.CastShadow = false
+	source.CanQuery = false
+	local mist = Instance.new("ParticleEmitter")
+	mist.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	mist.Color = ColorSequence.new(Color3.fromRGB(150, 165, 200))
+	mist.Size = NumberSequence.new(10, 18)
+	mist.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.5, 0.9),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	mist.Lifetime = NumberRange.new(8, 12)
+	mist.Speed = NumberRange.new(0.2, 0.8)
+	mist.SpreadAngle = Vector2.new(80, 80)
+	mist.RotSpeed = NumberRange.new(-6, 6)
+	mist.LightInfluence = 1
+	mist.Rate = 2
+	mist.Parent = source
+end
+
 local function setupAtmosphere()
 	local atmosphere = Instance.new("Atmosphere")
 	atmosphere.Density = 0.38
@@ -361,6 +635,11 @@ local function setupAtmosphere()
 	bloom.Size = 20
 	bloom.Threshold = 1.2
 	bloom.Parent = Lighting
+	local grading = Instance.new("ColorCorrectionEffect")
+	grading.Contrast = 0.14
+	grading.Saturation = -0.12
+	grading.TintColor = Color3.fromRGB(232, 238, 255)
+	grading.Parent = Lighting
 end
 
 function MapBuilder.build(parent: Instance): BuiltMap
@@ -422,6 +701,9 @@ function MapBuilder.build(parent: Instance): BuiltMap
 	place(4, 28, function(x, z)
 		buildRiceField(scenery, x, z)
 	end)
+	place(3, 20, function(x, z)
+		buildPond(scenery, random, x, z)
+	end)
 	place(9, 6, function(x, z)
 		buildChedi(scenery, x, z, random:NextNumber(0.8, 1.5))
 	end)
@@ -434,6 +716,13 @@ function MapBuilder.build(parent: Instance): BuiltMap
 	place(70, 5, function(x, z)
 		buildTree(scenery, random, x, z)
 	end)
+
+	local mist = folderIn(map, "Mist")
+	for _, x in { -150, -75, 75, 150 } do
+		for _, z in { -150, -75, 75, 150 } do
+			buildMist(mist, x, z)
+		end
+	end
 
 	return { talismanPoints = talismanPoints }
 end

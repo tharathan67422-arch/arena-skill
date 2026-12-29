@@ -18,15 +18,18 @@ local Round = {}
 local SKY_INFO = TweenInfo.new(4, Enum.EasingStyle.Sine)
 local DUSK = {
 	ClockTime = 17.8,
-	Brightness = 1.5,
-	Ambient = Color3.fromRGB(110, 90, 95),
-	OutdoorAmbient = Color3.fromRGB(130, 105, 105),
+	Brightness = 2.2,
+	Ambient = Color3.fromRGB(70, 56, 62),
+	OutdoorAmbient = Color3.fromRGB(112, 90, 96),
+	ExposureCompensation = 0,
 }
 local NIGHT = {
-	ClockTime = 23.9,
-	Brightness = 0.6,
-	Ambient = Color3.fromRGB(34, 38, 58),
-	OutdoorAmbient = Color3.fromRGB(44, 50, 78),
+	ClockTime = 22.4,
+	-- แสงจันทร์แรงพอให้เห็นเงา แต่แสงรอบข้างต่ำเพื่อให้เงาดำสนิท
+	Brightness = 1.6,
+	Ambient = Color3.fromRGB(14, 16, 26),
+	OutdoorAmbient = Color3.fromRGB(28, 34, 54),
+	ExposureCompensation = 0.15,
 }
 
 local night = 1

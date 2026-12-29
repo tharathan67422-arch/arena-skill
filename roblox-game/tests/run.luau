@@ -121,6 +121,20 @@ method("Workspace", "BulkMoveTo", function(_, parts, cframes)
 		part.CFrame = cframes[index]
 	end
 end)
+local fills = {}
+for _, name in { "FillBlock", "FillCylinder" } do
+	method("Terrain", name, function(_, cframe, ...)
+		local arguments = { ... }
+		table.insert(fills, {
+			at = { cframe.X, cframe.Y, cframe.Z },
+			size = if name == "FillBlock"
+				then { arguments[1].X, arguments[1].Y, arguments[1].Z }
+				else { arguments[2] * 2, arguments[1], arguments[2] * 2 },
+			round = name == "FillCylinder",
+			material = arguments[#arguments].Name,
+		})
+	end)
+end
 method("HttpService", "GenerateGUID", function()
 	return "server-A"
 end)
@@ -313,10 +327,25 @@ for _, name in
 		"UDim",
 		"UDim2",
 		"NumberSequence",
+		"NumberSequenceKeypoint",
+		"ColorSequence",
+		"NumberRange",
 	}
 do
 	environment[name] = (roblox :: any)[name]
 end
+-- CFrame.lookAt ของ lune 0.10 คืนเมทริกซ์กลับด้าน จึงคำนวณเองให้ตรงกับเอนจิน
+environment.CFrame = setmetatable({
+	lookAt = function(at, target, up)
+		local back = (at - target).Unit
+		local right = (up or roblox.Vector3.new(0, 1, 0)):Cross(back).Unit
+		return roblox.CFrame.fromMatrix(at, right, back:Cross(right), back)
+	end,
+}, {
+	__index = function(_, key)
+		return (roblox.CFrame :: any)[key]
+	end,
+})
 -- TweenInfo ไม่มีใน lune
 environment.TweenInfo = {
 	new = function()
@@ -614,12 +643,27 @@ guarded(function()
 	for _, root in workspace.Ghosts:GetChildren() do
 		workspace.Ghosts.ChildAdded:Fire(root)
 	end
-	game:GetService("RunService").RenderStepped:Fire(1 / 60)
+	-- สี่เฟรม เพราะผีที่อยู่ไกลอัปเดตทุก 4 เฟรม
+	for _ = 1, 4 do
+		game:GetService("RunService").RenderStepped:Fire(1 / 60)
+	end
 	task.wait(0.05)
+	-- วัดจากกล้องเหมือนที่ GhostFX ทำ: ใกล้ต้องเห็น ไกลเกินระยะต้องซ่อน
+	local eye = workspace.CurrentCamera.CFrame.Position
+	local near = 0
+	for _, root in workspace.Ghosts:GetChildren() do
+		if (root.CFrame.Position - eye).Magnitude < 190 then
+			near += 1
+		end
+	end
 	check(
-		#GhostFX:GetChildren() == #workspace.Ghosts:GetChildren(),
-		"วาดผีครบทุกตน"
+		near > 0 and #GhostFX:GetChildren() == near,
+		`วาดเฉพาะผีในระยะมองเห็น ({near} ตน)`
 	)
+	Ghosts.stunAround(roblox.Vector3.new(), 999, 5)
+	task.wait(0.15)
+	game:GetService("RunService").RenderStepped:Fire(1 / 60)
+	check(true, "เปลี่ยนสีผีตอนโดนน้ำมนต์ไม่ error")
 	check(bulkMoves > 0, "ขยับตัวผีได้")
 	check(
 		gui:FindFirstChild("HUD") and gui:FindFirstChild("Shop"),
@@ -638,6 +682,13 @@ guarded(function()
 				if part:IsA("BasePart") and part.Transparency < 1 then
 					table.insert(parts, {
 						group = group,
+						ellipsoid = part:FindFirstChildOfClass("SpecialMesh") ~= nil,
+						light = if part:FindFirstChildOfClass("PointLight")
+							then {
+								part:FindFirstChildOfClass("PointLight").Range,
+								part:FindFirstChildOfClass("PointLight").Brightness,
+							}
+							else nil,
 						wedge = part.ClassName == "WedgePart",
 						shape = if part.ClassName == "Part" then part.Shape.Name else "Block",
 						size = { part.Size.X, part.Size.Y, part.Size.Z },
@@ -650,10 +701,36 @@ guarded(function()
 			end
 		end
 		dump(map, "map")
-		for _, model in GhostFX:GetChildren() do
-			dump(model, model.Name)
+		-- ผีแต่ละชนิด ท่าปกติและท่าไล่ วางที่จุดศูนย์กลาง
+		for kind, builder in
+			load(game:GetService("StarterPlayer").StarterPlayerScripts.Client.Controllers.GhostModels)
+		do
+			local rig = builder()
+			for _, mode in { "idle", "chase" } do
+				local pose = rig.pose(2.2, mode == "chase")
+				local world = {}
+				for index, bone in rig.bones do
+					local base = if bone.parent == 0 then roblox.CFrame.new() else world[bone.parent]
+					world[index] = base * bone.rest * (pose[bone.name] or roblox.CFrame.new())
+				end
+				for _, piece in rig.pieces do
+					table.insert(parts, {
+						group = `{kind}_{mode}`,
+						wedge = false,
+						ellipsoid = piece.kind == "Ellipsoid",
+						shape = piece.kind,
+						size = { piece.size.X, piece.size.Y, piece.size.Z },
+						cf = { (world[piece.bone] * piece.offset):GetComponents() },
+						color = { piece.color.R, piece.color.G, piece.color.B },
+						neon = piece.neon == true,
+						alpha = 1,
+						light = if piece.light then { piece.light, 2 } else nil,
+						shine = piece.reflectance or 0,
+					})
+				end
+			end
 		end
-		fs.writeFile(process.args[2], serde.encode("json", parts))
+		fs.writeFile(process.args[2], serde.encode("json", { parts = parts, fills = fills }))
 	end
 
 	---------------------------------------------------------------- การเซฟ

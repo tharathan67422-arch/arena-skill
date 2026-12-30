@@ -6,6 +6,7 @@ from boat_assembly.config import CFG
 
 
 class CLIP:
+    FORMAT = "VERTICAL"         # "VERTICAL" 1080x1920 (TikTok/Shorts/Reels) | "WIDE" 1280x720
     LAST = 1440                 # 60 วินาที ที่ 24 fps
     FLY = 9                     # เฟรมที่ชิ้นใหญ่ใช้พุ่งเข้าที่ (น้อย = เร็ว)
     FLY_SMALL = 4               # ตะปู น็อต สลัก

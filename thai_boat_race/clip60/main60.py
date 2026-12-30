@@ -52,6 +52,8 @@ def build_clip():
         bpy.data.meshes.remove(me)
     configure_render(scene)
     scene.frame_end = CLIP.LAST
+    if CLIP.FORMAT == "VERTICAL":
+        scene.render.resolution_x, scene.render.resolution_y = 1080, 1920
     scene.render.use_motion_blur = False
     if scene.frame_current < 1:
         scene.frame_set(1)

@@ -93,7 +93,9 @@ def stroke_angle(f, phase=0.0):
 
 def crew_yaw(f):
     """แผ่น 2D เอียงเข้าหากล้องบางช็อต ให้ใบหน้าไม่แบน"""
-    for name, yaw in (("Front", .60), ("Start", .52), ("Win", .50), ("Crew", .22)):
+    tall = (("Front", 1.15), ("Start", 1.2), ("Win", 1.15), ("Crew", 1.2), ("Finish", 1.2), ("Stroke", .55))
+    wide = (("Front", .60), ("Start", .52), ("Win", .50), ("Crew", .22))
+    for name, yaw in (tall if CLIP.FORMAT == "VERTICAL" else wide):
         a, b = shot_range(name)
         if a <= f <= b:
             return yaw
@@ -120,7 +122,8 @@ def build_crew(tag, root, shirt, band, first_in, col, toon):
             land = first_in + 3 * n
             # โผล่ลงที่นั่งแบบปั๊บ
             for f, dz, s in ((land - 6, .9, 0), (land - 5, .75, .7), (land - 2, .2, 1), (land, 0, 1), (land + 1, -.03, 1), (land + 3, 0, 1)):
-                ob.location, ob.scale = hip + Vector((0, 0, dz)), (s, s, s)
+                flip = -1 if sg < 0 and crew_yaw(land) > 1 else 1
+                ob.location, ob.scale = hip + Vector((0, 0, dz)), (s * flip, s, s)
                 ob.keyframe_insert("location", frame=f)
                 ob.keyframe_insert("scale", frame=f)
             if tag == "Us":
@@ -139,8 +142,15 @@ def build_crew(tag, root, shirt, band, first_in, col, toon):
                     lean, lift, roll = lean * (1 - k) - .06 * k, lift * (1 - k) + .05 * abs(math.sin((f + n * 3) / 4)) * k, tilt * (1 - k)
                 elif f > win:
                     ang, lift, lean = .30, .10, .22 * smooth01((f - win) / 20)
-                ob.rotation_euler = (0, lean, crew_yaw(f))
+                yaw = crew_yaw(f)
+                front = yaw > 1.0       # มุมหน้าเรือ: กลับด้านแถวใกล้ ให้พายยื่นออกนอกลำทั้งสองข้าง
+                ob.rotation_euler = (0, lean * (-1 if front and sg < 0 else 1), yaw)
                 ob.keyframe_insert("rotation_euler", frame=f)
+                if f > land + 3 or f < land - 6:
+                    ob.scale = (-1 if front and sg < 0 else 1, 1, 1)
+                    ob.keyframe_insert("scale", frame=f)
+                if front:
+                    roll *= .25
                 arm.location = (.0, -.012 if sg < 0 else .012, .415 + lift)
                 arm.rotation_euler = (roll, -ang, 0)
                 arm.keyframe_insert("location", frame=f)

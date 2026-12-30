@@ -5,7 +5,7 @@
 2. เรนเดอร์เป็น PNG sequence ด้วย Ctrl+F12
 3. สร้างเสียง: รัน `run_clip60.py` เพื่อได้ `clip60_events.json` แล้ว `python3 clip60/sfx.py clip60_events.json sfx.wav [โฟลเดอร์คลังเสียง]`
 
-ปรับที่ `clip60/settings.py`: `FLY` (น้อย = เร็ว), `SHAKE`, `SHOTS`, `PAINT`, `STROKE`; จังหวะแต่ละชิ้นอยู่ใน `clip60/timeline.py`
+ปรับที่ `clip60/settings.py`: `FORMAT` (`VERTICAL` / `WIDE`), `FLY` (น้อย = เร็ว), `SHAKE`, `SHOTS`, `PAINT`, `STROKE`; จังหวะแต่ละชิ้นอยู่ใน `clip60/timeline.py`
 
 ประกอบของอย่างอื่น: เรียก `snap(object, เฟรมที่เข้าที่, "metal", น้ำหนัก, ทิศที่พุ่งมา)` เสียงจะตามวัสดุให้เอง
 

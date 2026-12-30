@@ -33,6 +33,46 @@ BENCH = {
 }
 
 
+# มุมกล้องแนวตั้ง: มองตามยาวลำเรือ ให้เรือพุ่งเข้าหาจอ เต็มความสูงภาพ
+BENCH_TALL = {
+    "Log": ((2.7, -2.7, 1.9), (2.4, -2.5, 1.75), (.1, 0, .85), (.1, 0, .95), 27, 5.6),
+    "Keel": ((7.6, -2.0, 2.45), (7.3, -1.8, 2.3), (2.2, 0, 1.0), (2.2, 0, 1.0), 25, 5.6),
+    "Bolts": ((2.84, -.78, 1.02), (2.94, -.66, .97), (3.20, 0, .77), (3.20, 0, .77), 36, 5.6),
+    "RibRun": ((-5.0, -.45, 2.1), (.9, -.45, 2.05), (-2.5, 0, .85), (3.2, 0, .95), 25, 5.6),
+    "PlankTop": ((-.2, 0, 5.3), (.5, 0, 5.0), (-.2, 0, .9), (.5, 0, .9), 25, 8),
+    "PlankSide": ((6.2, -1.9, 1.9), (5.8, -1.7, 1.75), (1.8, 0, .95), (1.6, 0, .95), 26, 5.6),
+    "Nails": ((-4.5, -1.30, 1.45), (2.0, -1.30, 1.40), (-2.9, -.45, 1.0), (3.3, -.40, 1.05), 29, 5.6),
+    "Inside": ((-3.9, -.40, 2.35), (-3.3, -.35, 2.2), (.2, 0, .80), (.6, 0, .85), 24, 6.3),
+    "Gunwale": ((4.3, -1.15, 2.15), (3.5, -1.05, 2.0), (.3, 0, 1.0), (-.3, 0, 1.0), 25, 5.6),
+    "Iron": ((4.00, -1.05, 1.72), (4.12, -.92, 1.70), (4.46, 0, 1.66), (4.47, 0, 1.68), 31, 6.3),
+    "Paint": ((7.5, -1.8, 2.25), (7.3, -1.7, 2.1), (1.9, 0, 1.0), (2.1, 0, 1.1), 27, 5.6),
+    "Cloth": ((3.75, -1.65, 1.62), (3.95, -1.45, 1.60), (4.62, 0, 1.76), (4.64, 0, 1.78), 30, 6.3),
+    "Paddles": ((2.6, -3.5, 1.75), (3.1, -3.4, 1.85), (-.6, -2.35, .35), (.4, -2.35, .35), 26, 6.3),
+    "Reveal": ((6.9, -1.0, .70), (8.0, -2.0, 1.95), (3.4, 0, 1.55), (2.5, 0, 1.20), 27, 5.6),
+}
+
+
+def river_tall(name, f, k):
+    p = boat_pose(f)[0]
+    bx, Y, V = p.x, CLIP.LANE_Y, Vector
+    # กล้องอยู่หน้าหัวเรือสูงเล็กน้อย: ลำเรือทอดยาวตามความสูงจอ เห็นหน้าฝีพายทุกแถว
+    if name == "Launch":
+        return V((14.0, 14.5 + 10.5 * k, 1.3)), V((12.0, p.y + 1.6, -.75)), 28, 8
+    if name == "Crew":
+        return V((bx + 7.0 - .6 * k, Y - 1.9, 1.75)), V((bx + .9, Y, -.95)), 26, 8
+    if name == "Start":
+        return V((CLIP.START_X + 9.0 + 1.2 * k, Y - .5, 1.9)), V((bx + 1.7, Y + 1.7, -1.0)), 23, 8
+    if name == "Track":
+        return V((bx - 1.6 + 3.4 * k, Y - 4.3, -.05)), V((bx - .6 + 2.2 * k, Y + .8, -.68)), 27, 8
+    if name == "Stroke":
+        return V((bx + 3.3 - .4 * k, Y - 1.75, -.45)), V((bx + .3, Y - .1, -.70)), 27, 6.3
+    if name == "Front":
+        return V((bx + 8.5 - 1.0 * k, Y - 1.7, 1.25)), V((bx + 2.0, Y + 1.3, -.90)), 24, 8
+    if name == "Finish":
+        return V((CLIP.LINE_X + 6.4, Y - .3, 1.55)), V((min(bx + 3.0, CLIP.LINE_X), Y + 1.4, -.35)), 22, 8
+    return V((bx + 6.8 - .8 * k, Y - 2.2, 1.5)), V((bx + .9, Y + .4, -.35)), 24, 8
+
+
 def river_cam(name, f, k):
     bx = boat_pose(f)[0].x
     Y, V = CLIP.LANE_Y, Vector
@@ -79,17 +119,18 @@ def build_clip_cameras(scene):
         prev = None
         for f in range(a, b + 1):
             t = (f - a) / max(b - a, 1)
+            tall = CLIP.FORMAT == "VERTICAL"
             if name in BENCH:
-                p0, p1, a0, a1, lens, stop = BENCH[name]
+                p0, p1, a0, a1, lens, stop = (BENCH_TALL if tall else BENCH)[name]
                 k = t if name in ("RibRun", "Nails", "Paint", "Paddles") else smooth01(t)
                 pos, aim = Vector(p0).lerp(Vector(p1), k), Vector(a0).lerp(Vector(a1), k)
                 amp = .010 * (pos - aim).length / 3
             else:
-                pos, aim, lens, stop = river_cam(name, f, smooth01(t))
+                pos, aim, lens, stop = (river_tall if tall else river_cam)(name, f, smooth01(t))
                 amp = .012
             s = shake_at(f) * amp
             aim = aim + Vector((s * .5, 0, s))
-            up = Vector((0, 1, 0)) if name == "PlankTop" else Vector((0, 0, 1))
+            up = Vector((1, 0, 0) if tall else (0, 1, 0)) if name == "PlankTop" else Vector((0, 0, 1))
             q = look_matrix(pos, aim, up).to_quaternion()
             if prev and prev.dot(q) < 0:
                 q.negate()

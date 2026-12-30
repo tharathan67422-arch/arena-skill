@@ -1777,6 +1777,7 @@ def build(stages=None):
 
 
 class CLIP:
+    FORMAT = "VERTICAL"         # "VERTICAL" 1080x1920 (TikTok/Shorts/Reels) | "WIDE" 1280x720
     LAST = 1440                 # 60 วินาที ที่ 24 fps
     FLY = 9                     # เฟรมที่ชิ้นใหญ่ใช้พุ่งเข้าที่ (น้อย = เร็ว)
     FLY_SMALL = 4               # ตะปู น็อต สลัก
@@ -2358,7 +2359,9 @@ def stroke_angle(f, phase=0.0):
 
 def crew_yaw(f):
     """แผ่น 2D เอียงเข้าหากล้องบางช็อต ให้ใบหน้าไม่แบน"""
-    for name, yaw in (("Front", .60), ("Start", .52), ("Win", .50), ("Crew", .22)):
+    tall = (("Front", 1.15), ("Start", 1.2), ("Win", 1.15), ("Crew", 1.2), ("Finish", 1.2), ("Stroke", .55))
+    wide = (("Front", .60), ("Start", .52), ("Win", .50), ("Crew", .22))
+    for name, yaw in (tall if CLIP.FORMAT == "VERTICAL" else wide):
         a, b = shot_range(name)
         if a <= f <= b:
             return yaw
@@ -2385,7 +2388,8 @@ def build_crew(tag, root, shirt, band, first_in, col, toon):
             land = first_in + 3 * n
             # โผล่ลงที่นั่งแบบปั๊บ
             for f, dz, s in ((land - 6, .9, 0), (land - 5, .75, .7), (land - 2, .2, 1), (land, 0, 1), (land + 1, -.03, 1), (land + 3, 0, 1)):
-                ob.location, ob.scale = hip + Vector((0, 0, dz)), (s, s, s)
+                flip = -1 if sg < 0 and crew_yaw(land) > 1 else 1
+                ob.location, ob.scale = hip + Vector((0, 0, dz)), (s * flip, s, s)
                 ob.keyframe_insert("location", frame=f)
                 ob.keyframe_insert("scale", frame=f)
             if tag == "Us":
@@ -2404,8 +2408,15 @@ def build_crew(tag, root, shirt, band, first_in, col, toon):
                     lean, lift, roll = lean * (1 - k) - .06 * k, lift * (1 - k) + .05 * abs(math.sin((f + n * 3) / 4)) * k, tilt * (1 - k)
                 elif f > win:
                     ang, lift, lean = .30, .10, .22 * smooth01((f - win) / 20)
-                ob.rotation_euler = (0, lean, crew_yaw(f))
+                yaw = crew_yaw(f)
+                front = yaw > 1.0       # มุมหน้าเรือ: กลับด้านแถวใกล้ ให้พายยื่นออกนอกลำทั้งสองข้าง
+                ob.rotation_euler = (0, lean * (-1 if front and sg < 0 else 1), yaw)
                 ob.keyframe_insert("rotation_euler", frame=f)
+                if f > land + 3 or f < land - 6:
+                    ob.scale = (-1 if front and sg < 0 else 1, 1, 1)
+                    ob.keyframe_insert("scale", frame=f)
+                if front:
+                    roll *= .25
                 arm.location = (.0, -.012 if sg < 0 else .012, .415 + lift)
                 arm.rotation_euler = (roll, -ang, 0)
                 arm.keyframe_insert("location", frame=f)
@@ -2829,6 +2840,46 @@ BENCH = {
 }
 
 
+# มุมกล้องแนวตั้ง: มองตามยาวลำเรือ ให้เรือพุ่งเข้าหาจอ เต็มความสูงภาพ
+BENCH_TALL = {
+    "Log": ((2.7, -2.7, 1.9), (2.4, -2.5, 1.75), (.1, 0, .85), (.1, 0, .95), 27, 5.6),
+    "Keel": ((7.6, -2.0, 2.45), (7.3, -1.8, 2.3), (2.2, 0, 1.0), (2.2, 0, 1.0), 25, 5.6),
+    "Bolts": ((2.84, -.78, 1.02), (2.94, -.66, .97), (3.20, 0, .77), (3.20, 0, .77), 36, 5.6),
+    "RibRun": ((-5.0, -.45, 2.1), (.9, -.45, 2.05), (-2.5, 0, .85), (3.2, 0, .95), 25, 5.6),
+    "PlankTop": ((-.2, 0, 5.3), (.5, 0, 5.0), (-.2, 0, .9), (.5, 0, .9), 25, 8),
+    "PlankSide": ((6.2, -1.9, 1.9), (5.8, -1.7, 1.75), (1.8, 0, .95), (1.6, 0, .95), 26, 5.6),
+    "Nails": ((-4.5, -1.30, 1.45), (2.0, -1.30, 1.40), (-2.9, -.45, 1.0), (3.3, -.40, 1.05), 29, 5.6),
+    "Inside": ((-3.9, -.40, 2.35), (-3.3, -.35, 2.2), (.2, 0, .80), (.6, 0, .85), 24, 6.3),
+    "Gunwale": ((4.3, -1.15, 2.15), (3.5, -1.05, 2.0), (.3, 0, 1.0), (-.3, 0, 1.0), 25, 5.6),
+    "Iron": ((4.00, -1.05, 1.72), (4.12, -.92, 1.70), (4.46, 0, 1.66), (4.47, 0, 1.68), 31, 6.3),
+    "Paint": ((7.5, -1.8, 2.25), (7.3, -1.7, 2.1), (1.9, 0, 1.0), (2.1, 0, 1.1), 27, 5.6),
+    "Cloth": ((3.75, -1.65, 1.62), (3.95, -1.45, 1.60), (4.62, 0, 1.76), (4.64, 0, 1.78), 30, 6.3),
+    "Paddles": ((2.6, -3.5, 1.75), (3.1, -3.4, 1.85), (-.6, -2.35, .35), (.4, -2.35, .35), 26, 6.3),
+    "Reveal": ((6.9, -1.0, .70), (8.0, -2.0, 1.95), (3.4, 0, 1.55), (2.5, 0, 1.20), 27, 5.6),
+}
+
+
+def river_tall(name, f, k):
+    p = boat_pose(f)[0]
+    bx, Y, V = p.x, CLIP.LANE_Y, Vector
+    # กล้องอยู่หน้าหัวเรือสูงเล็กน้อย: ลำเรือทอดยาวตามความสูงจอ เห็นหน้าฝีพายทุกแถว
+    if name == "Launch":
+        return V((14.0, 14.5 + 10.5 * k, 1.3)), V((12.0, p.y + 1.6, -.75)), 28, 8
+    if name == "Crew":
+        return V((bx + 7.0 - .6 * k, Y - 1.9, 1.75)), V((bx + .9, Y, -.95)), 26, 8
+    if name == "Start":
+        return V((CLIP.START_X + 9.0 + 1.2 * k, Y - .5, 1.9)), V((bx + 1.7, Y + 1.7, -1.0)), 23, 8
+    if name == "Track":
+        return V((bx - 1.6 + 3.4 * k, Y - 4.3, -.05)), V((bx - .6 + 2.2 * k, Y + .8, -.68)), 27, 8
+    if name == "Stroke":
+        return V((bx + 3.3 - .4 * k, Y - 1.75, -.45)), V((bx + .3, Y - .1, -.70)), 27, 6.3
+    if name == "Front":
+        return V((bx + 8.5 - 1.0 * k, Y - 1.7, 1.25)), V((bx + 2.0, Y + 1.3, -.90)), 24, 8
+    if name == "Finish":
+        return V((CLIP.LINE_X + 6.4, Y - .3, 1.55)), V((min(bx + 3.0, CLIP.LINE_X), Y + 1.4, -.35)), 22, 8
+    return V((bx + 6.8 - .8 * k, Y - 2.2, 1.5)), V((bx + .9, Y + .4, -.35)), 24, 8
+
+
 def river_cam(name, f, k):
     bx = boat_pose(f)[0].x
     Y, V = CLIP.LANE_Y, Vector
@@ -2875,17 +2926,18 @@ def build_clip_cameras(scene):
         prev = None
         for f in range(a, b + 1):
             t = (f - a) / max(b - a, 1)
+            tall = CLIP.FORMAT == "VERTICAL"
             if name in BENCH:
-                p0, p1, a0, a1, lens, stop = BENCH[name]
+                p0, p1, a0, a1, lens, stop = (BENCH_TALL if tall else BENCH)[name]
                 k = t if name in ("RibRun", "Nails", "Paint", "Paddles") else smooth01(t)
                 pos, aim = Vector(p0).lerp(Vector(p1), k), Vector(a0).lerp(Vector(a1), k)
                 amp = .010 * (pos - aim).length / 3
             else:
-                pos, aim, lens, stop = river_cam(name, f, smooth01(t))
+                pos, aim, lens, stop = (river_tall if tall else river_cam)(name, f, smooth01(t))
                 amp = .012
             s = shake_at(f) * amp
             aim = aim + Vector((s * .5, 0, s))
-            up = Vector((0, 1, 0)) if name == "PlankTop" else Vector((0, 0, 1))
+            up = Vector((1, 0, 0) if tall else (0, 1, 0)) if name == "PlankTop" else Vector((0, 0, 1))
             q = look_matrix(pos, aim, up).to_quaternion()
             if prev and prev.dot(q) < 0:
                 q.negate()
@@ -2943,6 +2995,8 @@ def build_clip():
         bpy.data.meshes.remove(me)
     configure_render(scene)
     scene.frame_end = CLIP.LAST
+    if CLIP.FORMAT == "VERTICAL":
+        scene.render.resolution_x, scene.render.resolution_y = 1080, 1920
     scene.render.use_motion_blur = False
     if scene.frame_current < 1:
         scene.frame_set(1)

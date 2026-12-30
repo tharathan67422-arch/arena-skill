@@ -6,29 +6,40 @@ import ast
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
-ORDER = ("config", "objects", "geometry", "materials", "boat", "environment", "lighting",
-         "animation", "camera", "render", "validation", "export", "main")
-out = ['# -*- coding: utf-8 -*-',
-       '"""PROTOTYPE 01: BOAT ASSEMBLY (ไฟล์เดียวจบ สร้างอัตโนมัติจากโมดูลใน boat_assembly/)',
-       'เป้าหมาย: Blender 4.5 LTS (ทดสอบบน 5.3 ด้วย)',
-       'วิธีรัน: Scripting Workspace > Text > Open หรือ New แล้ววาง > Run Script (Alt+P)"""', ""]
-seen = {}
-for name in ORDER:
-    src = (HERE / "boat_assembly" / (name + ".py")).read_text(encoding="utf-8")
-    tree, drop = ast.parse(src), set()
-    for node in ast.walk(tree):
-        if isinstance(node, ast.ImportFrom) and node.level:
-            drop.update(range(node.lineno, node.end_lineno + 1))
-    for node in tree.body:       # ชื่อซ้ำข้ามโมดูลจะทับกันเมื่อรวมไฟล์
-        names = [node.name] if isinstance(node, (ast.FunctionDef, ast.ClassDef)) else \
-            [t.id for t in node.targets if isinstance(t, ast.Name)] if isinstance(node, ast.Assign) else []
-        for n in names:
-            if n in seen:
-                raise SystemExit("ชื่อซ้ำ: %s ใน %s และ %s" % (n, seen[n], name))
-            seen[n] = name
-    out += [ln for i, ln in enumerate(src.splitlines(), 1) if i not in drop and "coding: utf-8" not in ln] + [""]
-out += ["", 'if __name__ == "__main__":', "    bap_scene = build()", "    validate(bap_scene)", ""]
-target = HERE / "dist" / "boat_assembly_prototype_01.py"
-target.write_text("\n".join(out), encoding="utf-8")
-compile(target.read_text(encoding="utf-8"), str(target), "exec")
-print("เขียนแล้ว", target, len(out), "บรรทัด")
+BOAT = ("config", "objects", "geometry", "materials", "boat", "environment", "lighting",
+        "animation", "camera", "render", "validation", "export", "main")
+CLIP = ("settings", "snap", "details", "crew", "race", "timeline", "cams", "main60")
+HEAD = """# -*- coding: utf-8 -*-
+\"\"\"%s (ไฟล์เดียวจบ สร้างอัตโนมัติจากโมดูล)
+เป้าหมาย: Blender 4.5 LTS
+วิธีรัน: Scripting Workspace > Text > Open หรือ New แล้ววาง > Run Script (Alt+P)\"\"\"
+"""
+
+
+def bundle(title, modules, tail, target):
+    out, seen = [HEAD % title], {}
+    for name in modules:
+        src = (HERE / (name + ".py")).read_text(encoding="utf-8")
+        tree, drop = ast.parse(src), set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and (node.level or node.module.startswith("boat_assembly")):
+                drop.update(range(node.lineno, node.end_lineno + 1))
+        for node in tree.body:       # ชื่อซ้ำข้ามโมดูลจะทับกันเมื่อรวมไฟล์
+            names = [node.name] if isinstance(node, (ast.FunctionDef, ast.ClassDef)) else \
+                [t.id for t in node.targets if isinstance(t, ast.Name)] if isinstance(node, ast.Assign) else []
+            for n in names:
+                if n in seen:
+                    raise SystemExit("ชื่อซ้ำ: %s ใน %s และ %s" % (n, seen[n], name))
+                seen[n] = name
+        out += [ln for i, ln in enumerate(src.splitlines(), 1) if i not in drop and "coding: utf-8" not in ln] + [""]
+    text = "\n".join(out + ["", 'if __name__ == "__main__":'] + ["    " + t for t in tail] + [""])
+    compile(text, target, "exec")
+    (HERE / "dist" / target).write_text(text, encoding="utf-8")
+    print("เขียนแล้ว dist/" + target, text.count("\n"), "บรรทัด")
+
+
+boat = ["boat_assembly/" + m for m in BOAT]
+bundle("PROTOTYPE 01: BOAT ASSEMBLY", boat, ["bap_scene = build()", "validate(bap_scene)"],
+       "boat_assembly_prototype_01.py")
+bundle("CLIP 60s: FAST BUILD + BOAT RACE", boat + ["clip60/" + m for m in CLIP], ["build_clip()"],
+       "clip60_boat_race.py")

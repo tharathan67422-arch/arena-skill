@@ -1,4 +1,15 @@
-# Thai Long Boat Race: Prototype 01 "Boat Assembly"
+# Thai Long Boat Race
+
+## คลิป 60 วินาที: ประกอบเร็ว แล้วไปแข่ง
+1. Blender 4.5 → Scripting → Text → Open → `dist/clip60_boat_race.py` → Run Script (หรือ `run_clip60.py` แบบแยกโมดูล)
+2. เรนเดอร์เป็น PNG sequence ด้วย Ctrl+F12
+3. สร้างเสียง: รัน `run_clip60.py` เพื่อได้ `clip60_events.json` แล้ว `python3 clip60/sfx.py clip60_events.json sfx.wav [โฟลเดอร์คลังเสียง]`
+
+ปรับที่ `clip60/settings.py`: `FLY` (น้อย = เร็ว), `SHAKE`, `SHOTS`, `PAINT`, `STROKE`; จังหวะแต่ละชิ้นอยู่ใน `clip60/timeline.py`
+
+ประกอบของอย่างอื่น: เรียก `snap(object, เฟรมที่เข้าที่, "metal", น้ำหนัก, ทิศที่พุ่งมา)` เสียงจะตามวัสดุให้เอง
+
+# Prototype 01 "Boat Assembly"
 
 แอนิเมชัน 15 วินาที (360 เฟรม, 24 fps): ไม้แต่ละชิ้นลอยแยกแล้วประกอบเป็นโครงเรือในโรงไม้ริมแม่น้ำ
 เป้าหมาย **Blender 4.5 LTS** (ทดสอบ 5.3 ด้วย) ไม่ต้องใช้ add-on หรือไฟล์ texture

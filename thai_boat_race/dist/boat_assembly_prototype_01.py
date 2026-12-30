@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""PROTOTYPE 01: BOAT ASSEMBLY (ไฟล์เดียวจบ สร้างอัตโนมัติจากโมดูลใน boat_assembly/)
-เป้าหมาย: Blender 4.5 LTS (ทดสอบบน 5.3 ด้วย)
+"""PROTOTYPE 01: BOAT ASSEMBLY (ไฟล์เดียวจบ สร้างอัตโนมัติจากโมดูล)
+เป้าหมาย: Blender 4.5 LTS
 วิธีรัน: Scripting Workspace > Text > Open หรือ New แล้ววาง > Run Script (Alt+P)"""
 
 # =============================================================================

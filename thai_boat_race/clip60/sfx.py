@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """สร้างเสียงประกอบจาก events.json ให้ตรงเฟรม (ใช้ numpy อย่างเดียว ไม่ต้องเปิด Blender)
-    python3 sfx.py events.json out.wav [โฟลเดอร์คลังเสียง mp3]
+    python3 sfx.py events.json out.wav [โฟลเดอร์คลังเสียง mp3] [river|house]
 เสียงกระทบสังเคราะห์ตามวัสดุ: ไม้ เหล็ก ปูน ผ้า แก้ว  ใช้ซ้ำกับการประกอบบ้าน/รถได้
 คลังเสียง (ถ้ามี) ใช้เฉพาะบรรยากาศ: น้ำ ฝูงชน"""
 import json
@@ -180,10 +180,59 @@ def seat(w):
     return norm(wood(.55)[:int(SR * .3)] + .35 * norm(cloth(1))[:int(SR * .3)])
 
 
-GAIN = dict(wood=.62, peg=.42, metal=.42, nail=.40, screw=.30, concrete=.7, cloth=.45, glass=.4, ratchet=.28,
+def brick(w):
+    """อิฐวางบนปูน: ก๊อกแห้ง สั้น"""
+    f = 760 * RNG.uniform(.85, 1.15)
+    b = modes(f * np.array([1, 1.83, 2.9, 4.4]), [.022, .016, .010, .007], [1, .7, .5, .3], .22)
+    return norm(b + .9 * norm(click(.22, 500, 4200, .008)) + .25 * norm(click(.22, 2500, 8000, .03)))
+
+
+def tile(w):
+    """กระเบื้องดินเผา: แก๊งสั้น สูงกว่าอิฐ"""
+    f = 1650 * RNG.uniform(.9, 1.12)
+    return norm(modes(f * np.array([1, 1.7, 2.6, 3.8]), [.055, .040, .024, .014], [1, .6, .45, .3], .3) + .6 * norm(click(.3, 1200, 7500, .004)))
+
+
+def plaster(w):
+    """ปูนฉาบ: แปะ แล้วปาดเกรียง"""
+    t = tt(.42)
+    slap = norm(click(.42, 140, 1500, .022))
+    sweep = norm(band(RNG.normal(size=len(t)), 1400, 6000)) * np.sin(np.pi * np.clip((t - .06) / .34, 0, 1)) ** 2
+    return norm(slap + .38 * sweep)
+
+
+def step(w):
+    return norm(modes([150 * RNG.uniform(.9, 1.1), 330], [.045, .02], [1, .4], .2) + .4 * norm(click(.2, 400, 2600, .012)))
+
+
+def dish(w):
+    f = 2500 * RNG.uniform(.9, 1.2)
+    return norm(modes(f * np.array([1, 1.58, 2.7]), [.16, .10, .05], [1, .5, .3], .5))
+
+
+def door(w):
+    out = np.zeros(int(SR * .7))
+    a, b = norm(bend(1)) * .4, wood(.9)
+    out[:len(a)] += a
+    i = int(.28 * SR)
+    b = b[:len(out) - i]
+    out[i:i + len(b)] += b
+    return norm(out)
+
+
+def switch(w):
+    out = np.zeros(int(SR * .2))
+    for i, g in ((0, 1), (int(.035 * SR), .6)):
+        c = norm(click(.05, 1500, 7000, .003))
+        out[i:i + len(c)] += c * g
+    return norm(out)
+
+
+GAIN = dict(brick=.50, tile=.36, plaster=.50, step=.38, dish=.20, door=.50, switch=.55, wood=.62, peg=.42, metal=.42, nail=.40, screw=.30, concrete=.7, cloth=.45, glass=.4, ratchet=.28,
             saw=.42, bend=.22, spray=.20, bell=.30, drum=.62, stroke=.40, bigsplash=.95, slide=.55,
             whistle=.34, finish=.50, seat=.50)
-SYNTH = dict(wood=wood, peg=peg, metal=metal, nail=nail, screw=ratchet, concrete=concrete, cloth=cloth, glass=glass,
+SYNTH = dict(brick=brick, tile=tile, plaster=plaster, step=step, dish=dish, door=door, switch=switch,
+             wood=wood, peg=peg, metal=metal, nail=nail, screw=ratchet, concrete=concrete, cloth=cloth, glass=glass,
              ratchet=ratchet, saw=saw, bend=bend, spray=spray, bell=bell, drum=drum, stroke=stroke, bigsplash=bigsplash,
              slide=slide, whistle=whistle, finish=finish, seat=seat)
 
@@ -200,12 +249,40 @@ def load(lib, name, sec):
     return np.tile(x, int(np.ceil(sec * SR / len(x))))[:int(sec * SR)]
 
 
+def birds(sec):
+    """นกร้องห่างๆ"""
+    out, p = np.zeros(int(sec * SR)), .4
+    while p < sec - 1:
+        base = RNG.uniform(2400, 4300)
+        for j in range(RNG.integers(2, 6)):
+            k = tt(RNG.uniform(.05, .11))
+            f = base * (1 + RNG.uniform(-.2, .25) * k / k[-1] + .04 * np.sin(2 * np.pi * 38 * k))
+            c = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * k / k[-1]) ** 2 * .1
+            i = int((p + j * .13) * SR)
+            c = c[:max(len(out) - i, 0)]
+            out[i:i + len(c)] += c
+        p += RNG.uniform(.7, 2.2)
+    return out
+
+
+def crickets(sec):
+    """จิ้งหรีด 3 ตัว จังหวะไม่ตรงกัน"""
+    t, out = tt(sec), 0
+    for f, rate, a in ((4300, 1.7, .05), (4750, 2.1, .035), (3900, 1.3, .03)):
+        ph = (t * rate + RNG.random()) % 1
+        out = out + a * np.sin(2 * np.pi * f * t) * (ph < .42) * np.abs(np.sin(2 * np.pi * 16 * t))
+    return out
+
+
 def fade(n, points):
     """ซองเสียงจาก [(วินาที, ระดับ)]"""
     return np.interp(np.arange(n) / SR, *zip(*points))
 
 
-def build(events, total, lib=None):
+def build(events, total, lib=None, place="river"):
+    missing = sorted({e[1] for e in events} - set(SYNTH))
+    if missing:
+        raise SystemExit("ไม่มีเสียงสำหรับวัสดุ: " + ", ".join(missing))
     n = int(total * SR)
     L, R = np.zeros(n), np.zeros(n)
     for f, kind, w in events:
@@ -224,6 +301,14 @@ def build(events, total, lib=None):
     L, R = L + .010 * wet[0], R + .010 * wet[1]
     # บรรยากาศ
     T = total
+    if place == "house":        # นกตอนกลางวัน จิ้งหรีดตอนค่ำ
+        for make, pts in ((birds, [(0, .35), (36, .35), (38, .6), (45, .5), (48.5, 0), (T, 0)]),
+                          (crickets, [(0, 0), (46, 0), (50, .55), (T - 1.2, .55), (T, 0)])):
+            x, e = make(T), fade(n, pts)
+            L, R = L + x * e, R + np.roll(x, SR // 2) * e
+        mix = np.stack([L, R], 1)
+        mix = np.tanh(mix * 1.15) / np.tanh(1.15)
+        return mix / np.abs(mix).max() * .89
     river = load(lib, "seawaves", T)
     if river is None:
         river = norm(band(RNG.normal(size=n), 150, 1500)) * .3
@@ -241,7 +326,7 @@ def build(events, total, lib=None):
 
 if __name__ == "__main__":
     ev = json.load(open(sys.argv[1], encoding="utf-8"))
-    out = build(ev, 60.0, sys.argv[3] if len(sys.argv) > 3 else None)
+    out = build(ev, 60.0, sys.argv[3] if len(sys.argv) > 3 else None, sys.argv[4] if len(sys.argv) > 4 else "river")
     raw = (out * 32767).astype("<i2").tobytes()
     import wave
     with wave.open(sys.argv[2], "wb") as fh:

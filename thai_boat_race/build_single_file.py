@@ -22,7 +22,7 @@ def bundle(title, modules, tail, target):
         src = (HERE / (name + ".py")).read_text(encoding="utf-8")
         tree, drop = ast.parse(src), set()
         for node in ast.walk(tree):
-            if isinstance(node, ast.ImportFrom) and (node.level or node.module.startswith("boat_assembly")):
+            if isinstance(node, ast.ImportFrom) and (node.level or node.module.split(".")[0] in ("boat_assembly", "clip60")):
                 drop.update(range(node.lineno, node.end_lineno + 1))
         for node in tree.body:       # ชื่อซ้ำข้ามโมดูลจะทับกันเมื่อรวมไฟล์
             names = [node.name] if isinstance(node, (ast.FunctionDef, ast.ClassDef)) else \
@@ -43,3 +43,7 @@ bundle("PROTOTYPE 01: BOAT ASSEMBLY", boat, ["bap_scene = build()", "validate(ba
        "boat_assembly_prototype_01.py")
 bundle("CLIP 60s: FAST BUILD + BOAT RACE", boat + ["clip60/" + m for m in CLIP], ["build_clip()"],
        "clip60_boat_race.py")
+HOUSE_MODS = ("settings", "snap", "details", "crew", "race", "cams")
+bundle("CLIP 60s: BUILD A HOUSE + MOVE IN", boat + ["clip60/" + m for m in HOUSE_MODS] +
+       ["house60/" + m for m in ("hsettings", "hparts", "hscene", "hmain")], ["build_house_clip()"],
+       "house60_build_house.py")

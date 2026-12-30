@@ -47,3 +47,9 @@ HOUSE_MODS = ("settings", "snap", "details", "crew", "race", "cams")
 bundle("CLIP 60s: BUILD A HOUSE + MOVE IN", boat + ["clip60/" + m for m in HOUSE_MODS] +
        ["house60/" + m for m in ("hsettings", "hparts", "hscene", "hmain")], ["build_house_clip()"],
        "house60_build_house.py")
+RTX = ["notebook/rtx_setup"]
+bundle("NOTEBOOK RTX: BOAT RACE 1080x1920", boat + ["clip60/" + m for m in CLIP] + RTX,
+       ['setup_rtx(build_clip(), "boat")'], "boat_RTX.py")
+bundle("NOTEBOOK RTX: BUILD A HOUSE 1080x1920", boat + ["clip60/" + m for m in HOUSE_MODS] +
+       ["house60/" + m for m in ("hsettings", "hparts", "hscene", "hmain")] + RTX,
+       ['setup_rtx(build_house_clip(), "house")'], "house_RTX.py")

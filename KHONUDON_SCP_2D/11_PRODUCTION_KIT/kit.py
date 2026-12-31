@@ -154,7 +154,7 @@ elif C in('mix','_reelmix'):
 for s in TL['shots']:
     for a in s['a']:
         y=sf.read(f"v/{a['k']}.wav")[0];y=y/max(1e-6,np.sqrt((y**2)[abs(y)>.01].mean()))*.12;f=VOX.get(a['v'])
-        if f=='radio':y=filt(np.tanh(filt(y,420,2900)*9)*.11,380,3200)
+        if f=='radio':y=filt(np.tanh(filt(y,420,2900)*9)*(.30 if f=='radio' and a['v']!=MAIN else .11),380,3200)
         if f=='far':y=filt(y,200,2400)
         if f=='whisper':
             y=filt(y,140,None);sd=1 if sum(map(ord,a['k']))%2 else -1;put(vo,y,a['t'],1.0,pan=.45*sd);put(vo,filt(y,900,None),a['t']+.055,.35,pan=-.8*sd)

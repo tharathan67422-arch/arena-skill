@@ -1,0 +1,4 @@
+const TT=(c,s,x,y,sz,col,o={})=>{c.save();c.translate(x,y);c.rotate(o.r||0);c.font=`800 ${sz}px KanitX`;c.textAlign='center';c.lineJoin='round';c.lineWidth=sz*.2;c.strokeStyle='#07080b';c.shadowColor='rgba(0,0,0,.9)';c.shadowBlur=36;c.strokeText(s,0,0);c.shadowBlur=0;c.strokeText(s,0,0);c.fillStyle=col;c.fillText(s,0,0);c.restore()};
+const P={A(c){Cv(c,'C',[[0,0,1.6,4.6,0,1.45,-8,54]],0,3,{blur:3,hh:0});DF(c,'C',1340,330,1.6,{T:3,eye:1});fc(c,'A',3,'phop',{x:500,y:480,s:2.6,nb:1,bk:0,st:{look:[.95,0],open:1.45,worry:1,m:.9,sweat:1}});TT(c,'คำสั้นๆ',1300,850,170,'#fff',{r:-.03});TT(c,'จุดหลอน!',1320,1030,200,'#ffd21f',{r:-.03})},
+B(c){Cv(c,'B',[[0,0,1.6,4.6,0,1.45,-8,54]],0,3,{hh:0});DF(c,'B',960,330,1.5,{T:3,eye:1});TT(c,'ข้อความปก',960,1010,220,'#fff',{r:-.02})}};
+const thumb=n=>{const k=document.createElement('canvas');k.width=1920;k.height=1080;const c=k.getContext('2d');P[n](c);return k.toDataURL('image/jpeg',.93).split(',')[1]};
